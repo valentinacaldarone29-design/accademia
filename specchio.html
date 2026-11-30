@@ -1,0 +1,215 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta http-equiv="Cache-Control" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3B2670"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lo Specchio Magico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@600;700&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1130b">
+<style>
+/* Lo Specchio Magico: autovalutazione di fine lezione, ogni giorno. Viola notte e oro come l'Accademia.
+   Una domanda per schermata, testi per i bambini in stampatello maiuscolo ad alta leggibilità. */
+:root{--vi:#3B2670;--vi2:#24164A;--gold:#F2C14E;--card:#FFFBF2;--ink:#24183F;--light:#FFF6E0;--gr:#2E9E5B}
+*{box-sizing:border-box;min-width:0}
+html{background:#24164A!important}
+html,body{min-height:100%}
+body.sp{margin:0;background:radial-gradient(120% 90% at 50% 0%,#4E3592,var(--vi2)) fixed;color:var(--light);font:18px/1.45 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1.3px,transparent 1.5px),radial-gradient(#F2C14E 1px,transparent 1.2px);background-size:97px 97px,61px 61px;background-position:0 0,30px 20px}
+.sm{position:relative;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,34px) max(4vw,14px) 90px;min-height:100vh;display:flex;flex-direction:column}
+.sm h1{font:700 clamp(28px,4.4vw,44px)/1.05 Fredoka,"Atkinson Hyperlegible",sans-serif;margin:0 0 clamp(8px,1.6vw,18px);color:var(--light)}
+@media(max-width:700px){.sm h1{padding-right:200px;font-size:26px}}
+h2.q{font:700 clamp(26px,4vw,40px)/1.15 "Atkinson Hyperlegible",sans-serif;margin:0;text-wrap:balance;text-transform:uppercase}
+.kid{text-transform:uppercase;letter-spacing:.02em}
+.scr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,246,224,.3)}.dots i.on{background:var(--gold)}.dots i.ok{background:#9FD9B3}
+.sb{font:700 clamp(19px,2.4vw,24px) "Atkinson Hyperlegible",sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:62px;padding:12px 30px;background:var(--gold);color:#3a2600;box-shadow:0 6px 0 #B88A1E;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sb:active{transform:translateY(4px);box-shadow:0 2px 0 #B88A1E}
+.sb.ghost{background:transparent;color:var(--light);border:3px solid rgba(255,246,224,.55);box-shadow:none}
+.sb[disabled]{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.row2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.mirror{width:min(52vw,230px);height:auto}
+@keyframes shine{0%,100%{opacity:.25}50%{opacity:.85}}
+.mirror .gl{animation:shine 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mirror .gl{animation:none}}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:900px}
+.opt{background:var(--card);color:var(--ink);border:4px solid transparent;border-radius:22px;min-height:170px;padding:16px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:700 clamp(17px,2vw,21px)/1.25 "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;box-shadow:0 7px 0 rgba(0,0,0,.3)}
+.opt .em{font-size:clamp(46px,6vw,64px);line-height:1}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#FFF1C9;transform:translateY(-3px)}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;width:100%;max-width:960px}
+.sub{border:0;border-radius:18px;min-height:84px;padding:12px;cursor:pointer;color:#fff;font:700 clamp(17px,2vw,20px)/1.2 "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.atts{display:grid;gap:14px;width:100%;max-width:900px}
+.att{background:var(--card);color:var(--ink);border-radius:20px;padding:14px 16px;text-align:left}
+.att p{margin:0 0 10px;font-weight:700;font-size:clamp(18px,2.1vw,22px);text-transform:uppercase}
+.att .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.att .lv button{border:3px solid #E5DCC8;background:#fff;border-radius:14px;min-height:64px;cursor:pointer;font:700 15px "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:6px}
+.att .lv button b{font-size:26px}
+.att .lv button[aria-pressed=true]{border-color:var(--gr);background:#DDF3E5}
+.write{width:100%;max-width:760px}
+.write textarea{width:100%;min-height:130px;border-radius:18px;border:3px solid var(--gold);padding:14px;font:700 22px/1.4 "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;color:var(--ink);background:var(--card)}
+.starts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.starts button{border:0;border-radius:99px;padding:8px 14px;min-height:44px;background:rgba(255,246,224,.15);color:var(--light);font:700 15px "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;cursor:pointer}
+.sum{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 22px;max-width:640px;width:100%;text-align:left;font-size:19px}
+.sum p{margin:6px 0}
+/* area maestra */
+.panel2{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px);width:100%;max-width:1040px;text-align:left;font-size:16px;margin:0 auto}
+.panel2 h2{font:700 clamp(24px,3vw,32px) Fredoka,sans-serif;color:var(--vi);margin:0 0 6px}
+.panel2 h3{font:700 20px Fredoka,sans-serif;color:var(--vi);margin:22px 0 8px}
+.help{font-size:15px;color:#5E5470;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #D8CDEE;background:#fff;border-radius:99px;padding:8px 14px;min-height:44px;font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--vi);border-color:var(--vi);color:#fff}
+.daynav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pb{font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:#EFE7FA;color:var(--ink)}
+.pb[disabled]{opacity:.4;cursor:default}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kpi{background:#F3EEFB;border-radius:14px;padding:10px 14px;min-width:120px}
+.kpi b{display:block;font:700 26px Fredoka,sans-serif;color:var(--vi)}
+.tw{overflow-x:auto}
+table.st{width:100%;border-collapse:collapse;font-size:15px}
+.st th,.st td{padding:8px 6px;border-bottom:1px solid #E6DEF3;text-align:left;vertical-align:top}
+.st th{font-size:13px;color:#5E5470}
+.st tr.help1 td{background:#FFF1E6}
+.st .em{font-size:20px}
+.miss{color:#8A7FA0}
+@media(max-width:600px){.st thead{display:none}.st tr{display:grid;padding:8px 0;border-bottom:1px solid #E6DEF3}.st td{border:0;padding:3px 0}.st td::before{content:attr(data-l);font-size:12px;color:#5E5470;display:block}}
+</style>
+</head><body class="sp">
+<div class="stars"></div>
+<div class="sm">
+  <h1>Lo Specchio Magico</h1>
+  <div id="app" class="scr"><p>Un momento…</p></div>
+</div>
+
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1130b"></script>
+<script>
+(function(){
+"use strict";
+const C=window.Cuccioli,esc=C.esc,$=id=>document.getElementById(id),host=$("app");
+const MIRROR=`<svg class="mirror" viewBox="0 0 200 260" aria-hidden="true"><ellipse cx="100" cy="250" rx="62" ry="8" fill="rgba(0,0,0,.3)"/><rect x="88" y="200" width="24" height="44" rx="6" fill="#B88A1E"/><ellipse cx="100" cy="108" rx="82" ry="100" fill="#F2C14E"/><ellipse cx="100" cy="108" rx="70" ry="88" fill="#BFD8F2"/><ellipse cx="100" cy="108" rx="70" ry="88" fill="url(#mg)"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="gl" d="M62 62 Q74 44 94 40" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="82" cy="104" r="7" fill="#24183F"/><circle cx="118" cy="104" r="7" fill="#24183F"/><path d="M78 132 Q100 152 122 132" stroke="#24183F" stroke-width="6" fill="none" stroke-linecap="round"/><path class="gl" d="M160 26 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#fff"/></svg>`;
+const CAP=[[1,"🌱","Non ho ancora capito bene"],[2,"🌿","Ho capito quasi tutto"],[3,"🌳","Ho capito e saprei spiegarlo"]];
+const LIKE=[[3,"😍","Tanto"],[2,"🙂","Abbastanza"],[1,"😐","Poco"]];
+const STARTS=["Oggi ho imparato che","Ho scoperto che","Adesso so","Vorrei sapere di più su"];
+const SUBJ=()=>C.SUBJ.filter(s=>s.k!=="imp");
+const subjN=k=>{const s=C.subjOf(k);return s?s.n:k};
+const pad=n=>("0"+n).slice(-2);
+const dayKey=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const fmtDay=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})};
+/* ogni giorno 3 dei 6 atteggiamenti, a turno: in due giorni li valutano tutti */
+function todayAtt(k){const [y,m,d]=k.split("-").map(Number);const n=Math.floor(new Date(y,m-1,d).getTime()/864e5);return n%2?C.ATT.slice(0,3):C.ATT.slice(3)}
+const preset=()=>{const s=C.settings.specchio;return s&&s.d===dayKey()&&C.subjOf(s.s)?s.s:null};
+
+let mode=null,me=null,st=null,fin=false,T={day:null,armed:null};
+
+/* ---------- bambino: una domanda per schermata ---------- */
+function steps(){return (preset()?[]:["mat"]).concat(["cap","att","like","write","end"])}
+function dots(cur){const s=steps().filter(x=>x!=="end");const i=s.indexOf(cur);return `<div class="dots" aria-label="Domanda ${i+1} di ${s.length}">${s.map((x,j)=>`<i class="${j<i?"ok":j===i?"on":""}"></i>`).join("")}</div>`}
+function go(step){st.step=step;draw()}
+function next(){const s=steps();go(s[s.indexOf(st.step)+1])}
+function startKid(){
+  const p=C.pupils[me];st={step:"hello",s:preset(),c:0,l:0,a:{},w:""};
+  draw();
+}
+function draw(){
+  const p=C.pupils[me];if(!p){host.innerHTML="<p>Un momento…</p>";return}
+  const k=dayKey(),done=(p.dg||[]).filter(e=>e.d===k);
+  if(st.step==="hello"){
+    host.innerHTML=`${MIRROR}<h2 class="q">Ciao ${esc(p.n)}!</h2><p class="kid" style="font-size:22px;max-width:700px;margin:0">Guardati nello specchio magico: com'è andata la lezione?</p>
+      ${done.length?`<p class="kid" style="font-size:17px;margin:0">Oggi hai già risposto per: ${done.map(e=>esc(subjN(e.s))).join(", ")}</p>`:""}
+      ${st.s?`<p class="kid" style="font-size:20px;margin:0">La lezione di adesso: <b>${esc(subjN(st.s))}</b></p>`:""}
+      <button class="sb" id="go" type="button">Comincio ✨</button>`;
+    $("go").onclick=()=>go(steps()[0]);return}
+  if(st.step==="mat"){
+    host.innerHTML=`${dots("mat")}<h2 class="q">Che lezione abbiamo fatto?</h2>
+      <div class="subs">${SUBJ().map(s=>`<button class="sub" type="button" data-s="${s.k}" style="background:${s.c}">${esc(s.n)}</button>`).join("")}</div>`;
+    host.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{st.s=b.dataset.s;next()});return}
+  if(st.step==="cap"){
+    host.innerHTML=`${dots("cap")}<h2 class="q">Ho capito la lezione di ${esc(subjN(st.s))}?</h2>
+      <div class="opts">${CAP.map(c=>`<button class="opt" type="button" data-v="${c[0]}" aria-pressed="${st.c===c[0]}"><span class="em" aria-hidden="true">${c[1]}</span>${esc(c[2])}</button>`).join("")}</div>`;
+    host.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{st.c=+b.dataset.v;C.tone&&C.tone([[660,.08]]);setTimeout(next,250);b.setAttribute("aria-pressed","true")});return}
+  if(st.step==="att"){
+    const list=todayAtt(k),all=list.every(x=>st.a[x.k]);
+    host.innerHTML=`${dots("att")}<h2 class="q">Come mi sono comportato?</h2>
+      <div class="atts">${list.map(x=>`<div class="att"><p><span aria-hidden="true">${x.i}</span> ${esc(C.ATT_SELF[x.k])}</p><div class="lv">${C.ASLV.map(l=>`<button type="button" data-a="${x.k}" data-v="${l[0]}" aria-pressed="${st.a[x.k]===l[0]}"><b aria-hidden="true">${l[1]}</b>${esc(l[2])}</button>`).join("")}</div></div>`).join("")}</div>
+      <button class="sb" id="nx" type="button"${all?"":" disabled"}>Avanti →</button>`;
+    host.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{st.a[b.dataset.a]=+b.dataset.v;draw()});
+    $("nx").onclick=next;return}
+  if(st.step==="like"){
+    host.innerHTML=`${dots("like")}<h2 class="q">Mi è piaciuta la lezione?</h2>
+      <div class="opts">${LIKE.map(c=>`<button class="opt" type="button" data-v="${c[0]}" aria-pressed="${st.l===c[0]}"><span class="em" aria-hidden="true">${c[1]}</span>${esc(c[2])}</button>`).join("")}</div>`;
+    host.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{st.l=+b.dataset.v;b.setAttribute("aria-pressed","true");setTimeout(next,250)});return}
+  if(st.step==="write"){
+    host.innerHTML=`${dots("write")}<h2 class="q">Una cosa che ho imparato oggi</h2>
+      <p class="kid" style="margin:0;font-size:17px">Puoi scrivere una frase oppure saltare.</p>
+      <div class="write"><div class="starts">${STARTS.map(s=>`<button type="button" data-t="${esc(s)}">${esc(s)}…</button>`).join("")}</div>
+      <textarea id="w" maxlength="140" aria-label="Una cosa che ho imparato oggi">${esc(st.w)}</textarea></div>
+      <div class="row2"><button class="sb ghost" id="skip" type="button">Salto</button><button class="sb" id="ok" type="button">Fatto ✓</button></div>`;
+    const ta=$("w");
+    host.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ta.value=b.dataset.t+" ";ta.focus()});
+    $("skip").onclick=()=>{st.w="";save()};$("ok").onclick=()=>{st.w=ta.value.trim().replace(/\s+/g," ").slice(0,140);save()};return}
+}
+function save(){
+  const p=C.pupils[me];if(!p)return;
+  const k=dayKey(),now=Date.now(),q=C.clone(p);
+  const e={d:k,s:st.s,c:st.c,l:st.l,a:st.a,w:st.w,t:now};
+  const list=(q.dg||[]).filter(x=>!(x.d===k&&x.s===st.s));
+  const first=!(q.dg||[]).some(x=>x.d===k);
+  q.dg=list.concat([e]).slice(-60);
+  /* media del mese nel registro degli atteggiamenti (quello che la maestra vede nei Risultati) */
+  q.as=q.as||{};const mk="specchio-"+k.slice(0,7),ag=Object.assign({n:{}},q.as[mk]);ag.n=Object.assign({},ag.n);
+  Object.keys(st.a).forEach(x=>{const n=ag.n[x]||0;ag[x]=((ag[x]||0)*n+st.a[x])/(n+1);ag.n[x]=n+1});ag.t=now;q.as[mk]=ag;
+  fin=true;
+  const w=C.put(me,q);
+  if(first)C.award([me],st.s,1,"specchio");
+  const cap=CAP.find(c=>c[0]===st.c),lk=LIKE.find(c=>c[0]===st.l);
+  host.innerHTML=`${MIRROR}<h2 class="q">Lo specchio ti ringrazia!</h2>
+    ${first?`<p class="kid" style="font-size:22px;margin:0">⭐ Hai guadagnato una stella!</p>`:""}
+    <div class="sum kid"><p><b>${esc(subjN(st.s))}</b></p><p>${cap[1]} ${esc(cap[2])}</p><p>${lk[1]} Mi è piaciuta: ${esc(lk[2])}</p>${st.w?`<p>✏️ ${esc(st.w)}</p>`:""}</div>
+    ${st.c===1?`<p class="kid" style="font-size:19px;margin:0;max-width:680px">La maestra lo saprà e ti aiuterà. Sbagliare e chiedere aiuto fa parte dell'imparare!</p>`:""}
+    <div class="row2"><button class="sb ghost" id="again" type="button">Un'altra lezione</button><button class="sb" id="end" type="button">Ho finito</button></div>`;
+  const out=()=>{try{C.logout()}catch(x){}};
+  $("end").onclick=()=>{Promise.resolve(w).then(out,out).then(()=>{location.href="index.html"})};
+  $("again").onclick=()=>{fin=false;st={step:"mat",s:null,c:0,l:0,a:{},w:""};draw()};
+  /* sul tablet condiviso il prossimo bambino entra con il suo codice: se nessuno tocca niente, esce da solo dopo un minuto e mezzo */
+  const tm=setTimeout(()=>{if($("end")){out();location.href="index.html"}},90000);
+  $("again").addEventListener("click",()=>clearTimeout(tm));
+}
+
+/* ---------- maestra ---------- */
+function teacher(){
+  const ids=C.sortedIds(),days={};
+  ids.forEach(id=>(C.pupils[id].dg||[]).forEach(e=>{days[e.d]=1}));
+  const today=dayKey(),list=Object.keys(days).concat([today]).filter((v,i,a)=>a.indexOf(v)===i).sort();
+  if(!T.day||list.indexOf(T.day)<0)T.day=today;
+  const di=list.indexOf(T.day),pre=preset();
+  const rows=[];ids.forEach(id=>{const es=(C.pupils[id].dg||[]).filter(e=>e.d===T.day);if(es.length)es.forEach(e=>rows.push([id,e]));else rows.push([id,null])});
+  const did=ids.filter(id=>(C.pupils[id].dg||[]).some(e=>e.d===T.day)),helpers=rows.filter(r=>r[1]&&r[1].c===1);
+  const capI=v=>{const c=CAP.find(x=>x[0]===v);return c?`<span class="em" aria-hidden="true">${c[1]}</span> ${esc(c[2])}`:""};
+  const likeI=v=>{const c=LIKE.find(x=>x[0]===v);return c?`<span class="em" aria-hidden="true">${c[1]}</span> ${esc(c[2])}`:""};
+  const attI=a=>C.ATT.filter(x=>a&&a[x.k]).map(x=>`${x.i} ${C.ASLV[a[x.k]-1][1]}`).join(" &nbsp;");
+  host.innerHTML=`<div class="panel2"><h2>Area maestra</h2>
+    <p class="help">A fine lezione ogni bambino entra con il suo codice e risponde a quattro domande: che lezione era, se ha capito, tre atteggiamenti (a turno, così in due giorni li valuta tutti e sei) e se gli è piaciuta. Può scrivere una cosa che ha imparato. Il primo specchio del giorno vale una stella. Alla fine l'app lo fa uscire, così il compagno dopo entra con il suo codice.</p>
+    <h3>La lezione di adesso</h3>
+    <p class="help">Se la scegli, i bambini saltano la domanda sulla materia. Vale solo per oggi.</p>
+    <div class="chips"><button class="chip" type="button" data-ps="" aria-pressed="${!pre}">Scelgono i bambini</button>${SUBJ().map(s=>`<button class="chip" type="button" data-ps="${s.k}" aria-pressed="${pre===s.k}">${esc(s.n)}</button>`).join("")}</div>
+    <h3>Le risposte</h3>
+    <div class="daynav"><button class="pb" id="dp" type="button"${di>0?"":" disabled"}>← Giorno prima</button><b style="font-size:18px">${esc(fmtDay(T.day))}${T.day===today?" (oggi)":""}</b><button class="pb" id="dn" type="button"${di<list.length-1?"":" disabled"}>Giorno dopo →</button></div>
+    <div class="kpis"><div class="kpi"><b>${did.length} su ${ids.length}</b>hanno risposto</div><div class="kpi"><b>${helpers.length}</b>non hanno ancora capito bene</div></div>
+    ${helpers.length?`<p class="help"><b>Da riprendere:</b> ${helpers.map(r=>esc(C.pupils[r[0]].n)+" ("+esc(subjN(r[1].s))+")").join(", ")}.</p>`:""}
+    <div class="tw"><table class="st"><thead><tr><th>Alunno</th><th>Materia</th><th>Ho capito?</th><th>Atteggiamenti (si valuta)</th><th>Mi è piaciuta?</th><th>Ho imparato</th></tr></thead><tbody>
+    ${rows.map(([id,e])=>e?`<tr class="${e.c===1?"help1":""}"><td data-l="Alunno"><b>${esc(C.pupils[id].n)}</b></td><td data-l="Materia">${esc(subjN(e.s))}</td><td data-l="Ho capito?">${capI(e.c)}</td><td data-l="Atteggiamenti">${attI(e.a)}</td><td data-l="Mi è piaciuta?">${likeI(e.l)}</td><td data-l="Ho imparato">${esc(e.w||"")}</td></tr>`:`<tr><td data-l="Alunno"><b>${esc(C.pupils[id].n)}</b></td><td class="miss" colspan="5" data-l="">Non ha ancora risposto</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="help">Legenda atteggiamenti: ${C.ATT.map(x=>x.i+" "+esc(x.n)).join(" · ")}. Gradini: 🌱 ci provo ancora · 🌿 ci sono quasi · 🌳 ci sono. Le medie del mese finiscono anche nel registro degli atteggiamenti dell'Accademia (Risultati, foglio «Atteggiamenti»).</p>
+    <div class="row2" style="justify-content:flex-start;margin-top:12px"><a class="pb" href="index.html#maestra" style="text-decoration:none;display:inline-flex;align-items:center">Torna all'Accademia</a></div></div>`;
+  host.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>C.saveSettings({specchio:b.dataset.ps?{d:dayKey(),s:b.dataset.ps}:null}));
+  $("dp").onclick=()=>{T.day=list[di-1];teacher()};$("dn").onclick=()=>{T.day=list[di+1];teacher()};
+}
+
+C.on(()=>{if(mode==="t")teacher();else if(mode==="k"&&!fin&&st&&st.step==="hello"){st.s=st.s||preset();draw()}});
+C.gate({title:"Lo Specchio Magico",subj:"imp",ask:true}).then(r=>{
+  if(r&&r.teacher){mode="t";teacher()}else if(r&&r.id){mode="k";me=r.id;startKid()}
+  try{C.navButtons()}catch(e){}
+});
+})();
+</script>
+</body></html>
