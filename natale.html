@@ -9,6 +9,8 @@
 :root{--rd:#b3172f;--rd2:#8f0f24;--gr:#1f6b45;--gr2:#14502f;--gold:#f2b632;--card:#fffaf0;--ink:#2a1a12;--light:#fff4dc}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
+html{background:#8f0f24!important}
+@media(max-width:700px){.sm h1{padding-right:200px;font-size:26px}}
 body.santa{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--rd),var(--rd2)) fixed;color:var(--light);font:18px/1.45 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 .snow{position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1.4px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.2px);background-size:90px 90px,53px 53px;background-position:0 0,25px 31px}
 .sm{position:relative;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,34px) max(4vw,14px) 90px;min-height:100vh;display:flex;flex-direction:column}
@@ -49,6 +51,26 @@ table.st{width:100%;border-collapse:collapse;font-size:16px}
 .blur{filter:blur(7px);user-select:none}
 .msg{font-weight:700;color:var(--gr2);min-height:1.4em}
 .tree{width:170px;height:170px}
+.sb.alt2{background:var(--card);color:var(--gr2);box-shadow:0 6px 0 var(--gr2)}
+.gtop{width:100%;max-width:1000px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.gcards{width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.gcard{background:var(--card);color:var(--ink);border:0;border-bottom:8px solid var(--gr);border-radius:18px;min-height:120px;padding:14px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 clamp(16px,1.9vw,19px)/1.2 "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;box-shadow:0 6px 0 var(--gr2)}
+.gcard:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gr2)}
+.gcard:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.gcard .em{font-size:40px;line-height:1}
+.gcard small{font-weight:400;color:#5b4636;font-size:14px}
+.gdet{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,32px);max-width:820px;width:100%;text-align:left;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.gdet h2{color:var(--rd2);display:flex;gap:12px;align-items:center}
+.gdet .em{font-size:44px}
+.gdet h3{font:700 19px "Atkinson Hyperlegible",sans-serif;color:var(--gr2);margin:16px 0 6px;text-transform:uppercase}
+.gdet p,.gdet li{font-size:clamp(17px,2vw,20px);line-height:1.5}
+.gdet ol{padding-left:1.6em;margin:6px 0}
+.gdet li{margin:6px 0}
+.vids{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.vbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 18px "Atkinson Hyperlegible",sans-serif;text-transform:uppercase;background:var(--rd);color:#fff;border-radius:14px;padding:12px 20px;min-height:56px;box-shadow:0 5px 0 var(--rd2)}
+.vbtn:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.vnote{font-size:16px;color:#5b4636;margin-top:10px}
+.gnav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:20px}
 </style>
 </head><body class="santa">
 <div class="snow"></div>
@@ -80,10 +102,85 @@ const seen=id=>{const s=S(),p=C.pupils[id];return !!(s&&p&&p.santa===s.ts)};
 function draw(ids){const a=ids.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   const to={};a.forEach((id,i)=>{const t=a[(i+1)%a.length];to[id]={id:t,n:nameOf(t)}});return to}
 
+
+/* ---------- i regali fatti a mano (dalla «Scheda regali fatti a mano») con un video tutorial per ognuno ---------- */
+const YT=id=>"https://www.youtube.com/watch?v="+id;
+const REGALI=[
+ {t:"Il segnalibro",e:"🔖",serve:"un rettangolo di cartoncino (5 x 15 cm), pennarelli o colori a cera, nastro adesivo trasparente, un pezzetto di lana o nastrino, un forellino già fatto dall'insegnante.",
+  p:["Pensa a cosa piace al tuo compagno: animali, sport, spazio, fiori.","Disegna e colora il tema su un lato del cartoncino. Lascia un po' di spazio in alto.","Scrivi in stampatello una frase gentile, per esempio \"Buona lettura!\".","Chiedi all'insegnante di coprire il segnalibro con il nastro adesivo trasparente, per proteggerlo.","Infila il nastrino nel forellino e fai un nodo.","Firma con un simbolo, non con il tuo nome: è un regalo segreto."],
+  v:[["Segnalibri colorati per bambini",YT("WWFG-HP_aLU")]]},
+ {t:"Il braccialetto di elastici colorati",e:"🌈",serve:"circa 30 elastici colorati piccoli, un gancetto a S o a C per chiudere.",
+  p:["Scegli i colori che piacciono al tuo compagno e metti gli elastici in un piattino.","Metti il primo elastico sull'indice e sul medio, incrociandolo a forma di 8.","Aggiungi sopra un altro elastico, senza incrociarlo. Prendi l'elastico di sotto, sollevalo sopra la punta delle dita e lascialo cadere nel mezzo. Ripeti con un elastico alla volta, seguendo uno schema (per esempio rosso, blu, rosso, blu) oppure a caso.","Controlla la lunghezza avvolgendo il braccialetto attorno al polso: deve passare la mano senza stringere.","Sfila con attenzione gli ultimi anelli dalle dita e uniscili al primo con il gancetto.","Chiedi all'insegnante di controllare la chiusura e sistema gli elastici che sporgono."],
+  v:[["Braccialetto di elastici con due dita",YT("iCzHkisCYvs")]],n:"Nel video lo spiega una bambina di seconda."},
+ {t:"Il biglietto per il compagno",e:"💌",serve:"un bigliettino, pennarelli, una bustina o un foglio di carta colorata.",
+  p:["Scrivi: «Mi piace di te che ______.» e completa con parole tue.","Scrivi: «Spero che questo regalo ti faccia ______.»","Scrivi: «Ti auguro un ______ inverno!»","Piega il biglietto, scrivi \"Per:\" e il nome del compagno, ma non il tuo.","Metti tutto in una bustina o avvolgilo in carta colorata."],
+  v:[["Biglietti di Natale facili",YT("1FdsrgHyIdw")]]},
+ {t:"Il magnete",e:"🧲",serve:"pasta di sale o Das, un mattarello o una bottiglietta, uno stampino o un bicchiere, tempere, una calamita adesiva.",
+  p:["Stendi la pasta con le mani o con il mattarello, alta circa 1 cm.","Taglia una forma con lo stampino: cuore, stella, albero o animale.","Lascia asciugare per un giorno intero (la pasta di sale si può anche cuocere in forno con l'aiuto di un adulto).","Dipingi con le tempere e aspetta che si asciughi.","Incolla la calamita dietro il magnete."],
+  v:[["Calamita di pasta di sale",YT("ef_FE-w7KAk")],["Come si fa la pasta di sale",YT("Lze_i9dJ0Cc")]]},
+ {t:"Il portachiavi con elastici colorati",e:"🔑",serve:"un anello portachiavi, circa 15 elastici colorati piccoli, un gancetto a S o a C.",
+  p:["Passa il primo elastico nell'anello portachiavi e piegalo a metà, così forma due occhielli.","Infila un nuovo elastico nei due occhielli, piegalo a metà e tira: si forma una catenella. Continua un elastico alla volta, seguendo uno schema o a caso.","Fermati quando la catenella è lunga circa 8 cm.","Chiudi l'ultimo elastico con il gancetto e chiedi all'insegnante di controllarlo."],
+  v:[["Catenella di elastici con una molletta",YT("kJlBkDNKWBg")]],n:"Il video mostra un braccialetto: per il portachiavi fai la stessa catenella, ma più corta, e agganciala all'anello."},
+ {t:"Gli origami: il cuore e la scatolina",e:"❤️",serve:"un foglio quadrato di carta colorata (15 x 15 cm), un pennarello.",
+  p:["Cuore: piega il foglio a metà in diagonale, poi riaprilo.","Porta i due angoli di sotto verso il centro, lasciando una punta in alto.","Piega la punta in basso e gira il foglio.","Arrotonda le due punte in alto con una piega e scrivi un messaggio dietro.","Scatolina: chiedi all'insegnante di mostrarti un modello e di aiutarti con le pieghe. Ci metti dentro il biglietto o una caramella."],
+  v:[["Cuore origami facilissimo",YT("SdOaOKf-paE")],["Scatolina origami facile",YT("kKC7FZp-vEU")]]},
+ {t:"La cornice decorata",e:"🖼️",serve:"cartoncino rigido o stecche di legno, colla vinilica, tempere o pennarelli, decorazioni (bottoni, stelline, brillantini).",
+  p:["Ritaglia due rettangoli di cartoncino, uno con una finestra al centro e uno pieno dietro.","Dipingi o colora il rettangolo con la finestra.","Incolla le decorazioni e lascia asciugare.","Incolla i due rettangoli lungo tre lati, lasciando il lato in alto aperto per mettere un disegno o una foto."],
+  v:[["Cornice portafoto per la primaria",YT("qFmcJJlSqlA")]]},
+ {t:"Il puzzle personalizzato",e:"🧩",serve:"un cartoncino rigido (A5), pennarelli o colori a cera, forbici, una bustina.",
+  p:["Disegna un paesaggio o i personaggi preferiti del tuo compagno e colora bene fino ai bordi.","Gira il cartoncino e disegna sul retro dei pezzi grandi, con linee morbide.","Ritaglia lungo le linee, con l'aiuto dell'insegnante se serve.","Metti i pezzi in una bustina con una scritta \"Puzzle per te\"."],
+  v:[["Come costruire un puzzle",YT("KMVf_i5YNzQ")]]},
+ {t:"Il coupon «Buono per...»",e:"🎟️",serve:"fogli di carta, forbici, pennarelli, una graffetta o un nastrino.",
+  p:["Ritaglia 4 o 5 rettangoli della stessa misura.","Su ognuno scrivi \"Buono per...\" e una cosa che puoi fare davvero: un gioco a ricreazione, un disegno su richiesta, un posto vicino a te a mensa.","Decora ogni buono con un disegno.","Riuniscili con la graffetta o con un nastrino, per fare un piccolo libretto."],
+  v:[["Libretto di buoni (in inglese)",YT("T642lPz4YoY")]],n:"Questo video è in inglese: guardate le immagini."},
+ {t:"La matita con pompon",e:"✏️",serve:"una matita, lana colorata, forbici, colla o nastro adesivo.",
+  p:["Avvolgi la lana intorno a 3 dita, circa 30 volte.","Fai passare un filo di lana al centro e stringi forte con un nodo.","Taglia le anse ai due lati e sistema con le forbici per renderlo rotondo.","Attacca il pompon in cima alla matita con colla o nastro adesivo."],
+  v:[["Pompon di lana solo con le mani",YT("0zZ6c9U-Img")]]},
+ {t:"Il sacchettino profumato",e:"🌿",serve:"un quadrato di stoffa (15 x 15 cm), lavanda secca o cannella, un nastrino.",
+  p:["Metti un cucchiaino di lavanda secca o di cannella al centro della stoffa.","Raccogli gli angoli verso l'alto, formando un sacchettino.","Chiudi con il nastrino e fai un fiocco.","Attacca un cartellino con scritto \"Per te\"."],
+  v:[["Sacchetto di stoffa senza cucire",YT("A8uYcaJyouQ")]]},
+ {t:"Il pupazzetto di pompon",e:"🐥",serve:"lana, forbici, due occhietti mobili o di carta, colla, un pezzetto di feltro.",
+  p:["Fai un pompon, come per la matita con pompon.","Incolla gli occhietti nella parte davanti.","Ritaglia un piccolo becco, un naso o delle orecchie dal feltro e incollali.","Lascia asciugare la colla prima di regalarlo."],
+  v:[["Pulcini di lana",YT("G6Pb5x-lUlQ")]]},
+ {t:"Il calendario da scrivania",e:"📅",serve:"12 cartoncini rettangolari uguali, 1 cartoncino più grande per la base, pennarelli, colla o nastro adesivo.",
+  p:["Su ogni cartoncino scrivi il nome di un mese e disegna qualcosa che lo ricorda (neve, fiori, mare, foglie).","Piega a metà la base, in modo che stia in piedi a forma di tenda.","Incolla i 12 cartoncini uno sopra l'altro, in ordine, alla base.","Scrivi \"Buon anno nuovo\" sulla base e firma con un simbolo."],
+  v:[["Calendario da tavolo fai da te",YT("XL7Sf2GPF0Y")]]},
+ {t:"Il sasso dipinto",e:"🪨",serve:"un sasso liscio e pulito, tempere acriliche o pennarelli indelebili, un pennello, vernice trasparente (facoltativa, solo con l'aiuto di un adulto).",
+  p:["Scegli un sasso della grandezza di un pugno e lavalo bene, poi lascialo asciugare.","Dipingi lo sfondo di un colore solo e aspetta che si asciughi.","Disegna sopra un animaletto, un cuore, una faccina o una frase breve come \"Sei speciale\".","Lascia asciugare bene. Si può usare come fermacarte o come portafortuna."],
+  v:[["Sasso coccinella facilissimo",YT("KTxF0fYxUvM")]]},
+ {t:"Il barattolo dei complimenti",e:"🫙",serve:"un vasetto di vetro con il coperchio, carta colorata, pennarelli, nastrino, colla.",
+  p:["Decora il vasetto con disegni, adesivi o un nastrino attorno al coperchio.","Ritaglia 8 o 10 striscioline di carta colorata.","Su ognuna scrivi una frase gentile sul compagno, per esempio \"Sei bravo a disegnare\" o \"Mi fai ridere\".","Arrotola o piega le strisce e mettile nel vasetto.","Scrivi sul coperchio \"Un complimento al giorno\"."],
+  v:[["Il barattolo delle parole gentili",YT("bykYL24nzug")]]}
+];
+let view=null,backTo=null;
+function openGifts(back){backTo=back;view="list";giftList()}
+function closeGifts(){view=null;const b=backTo;backTo=null;if(b)b();else render()}
+function giftList(){
+  const k=mode==="k"?" kid":"";
+  host.innerHTML=`<div class="gtop"><h2 class="${k}">Scegli il regalo da preparare</h2><button class="sb alt2" id="gback" type="button">← Indietro</button></div>
+    <p class="${k}" style="font-size:19px;max-width:1000px;width:100%;text-align:left;margin:0">Tocca un regalo: trovi che cosa serve, i passi e il video.</p>
+    <div class="gcards">${REGALI.map((r,i)=>`<button class="gcard" type="button" data-g="${i}"><span class="em" aria-hidden="true">${r.e}</span>${esc(r.t)}<small>${r.v.length>1?r.v.length+" video":"1 video"}</small></button>`).join("")}</div>`;
+  $("gback").onclick=closeGifts;
+  host.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{view=+b.dataset.g;giftOne(view)});
+  window.scrollTo(0,0);
+}
+function giftOne(i){
+  const r=REGALI[i],k=mode==="k"?" kid":"";
+  host.innerHTML=`<div class="gdet${k}"><h2><span class="em" aria-hidden="true">${r.e}</span>${esc(r.t)}</h2>
+    <h3>Ti serve</h3><p>${esc(r.serve)}</p>
+    <h3>Come si fa</h3><ol>${r.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <h3>Guarda il video</h3><div class="vids">${r.v.map(v=>`<a class="vbtn" href="${esc(v[1])}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span>${esc(v[0])}</a>`).join("")}</div>
+    ${r.n?`<p class="vnote">${esc(r.n)}</p>`:""}
+    <div class="gnav"><button class="sb alt2" id="glist" type="button">← Tutti i regali</button>${i<REGALI.length-1?`<button class="sb" id="gnext" type="button">Il prossimo →</button>`:""}</div></div>`;
+  $("glist").onclick=()=>{view="list";giftList()};
+  const n=$("gnext");if(n)n.onclick=()=>{view=i+1;giftOne(view)};
+  window.scrollTo(0,0);
+}
+
 /* ---------- bambino ---------- */
 function kid(){
   const s=S(),p=C.pupils[me],mine=s&&s.to&&s.to[me];
-  if(!s||!mine){host.innerHTML=`${TREE}<h2 class="kid">Ciao ${esc(p?p.n:"")}!</h2><p class="kid" style="font-size:22px">La maestra non ha ancora fatto l'estrazione. Torna più tardi!</p><a class="sb" href="index.html">Torna all'Accademia</a>`;return}
+  if(!s||!mine){host.innerHTML=`${TREE}<h2 class="kid">Ciao ${esc(p?p.n:"")}!</h2><p class="kid" style="font-size:22px">La maestra non ha ancora fatto l'estrazione. Torna più tardi!</p><div class="row2" style="justify-content:center"><button class="sb alt2" id="gidea" type="button">Idee per i regali</button><a class="sb" href="index.html">Torna all'Accademia</a></div>`;$("gidea").onclick=()=>openGifts(kid);return}
   if(opened)return reveal(mine.n);
   host.innerHTML=`<h2 class="kid">${seen(me)?"Vuoi rivedere il tuo bambino segreto?":"Tocca il pacco!"}</h2>
     <p class="kid" style="font-size:20px">Prima controlla che nessuno guardi 🙈</p>
@@ -96,13 +193,19 @@ function reveal(n){
   host.innerHTML=`<div class="rev"><p class="kid">Il tuo bambino segreto è:</p><div class="who kid">${esc(n)}</div>
     <p class="kid">🎁 Prepara per lui o per lei un regalo fatto con le tue mani.</p>
     <p class="kid">🤫 È un segreto: non dirlo a nessuno!</p>
-    <div class="ideas kid"><span>Un biglietto</span><span>Un disegno</span><span>Un segnalibro</span><span>Un portachiavi</span><span>Un addobbo</span></div></div>
-    <button class="sb" id="done" type="button">Ho memorizzato ✓</button>`;
+    </div>
+    <div class="row2" style="justify-content:center"><button class="sb alt2" id="gpick" type="button">Scegli il regalo</button><button class="sb" id="done" type="button">Ho memorizzato ✓</button></div>`;
+  $("gpick").onclick=()=>openGifts(()=>reveal(n));
   $("done").onclick=()=>{opened=false;fin=true;const p=C.pupils[me],s=S();let w=Promise.resolve();
     if(p&&s&&p.santa!==s.ts){const q=C.clone(p);q.santa=s.ts;w=C.put(me,q)}
-    host.innerHTML=`${TREE}<h2 class="kid">Perfetto, elfo segreto!</h2><p class="kid" style="font-size:22px">Ricordati: è un segreto. Puoi tornare qui quando vuoi per rivedere il nome.</p>
-    <div class="row2" style="justify-content:center"><a class="sb" href="index.html">Torna all'Accademia</a></div>`;
+    doneScreen();
     w.then(()=>{try{C.logout()}catch(e){}},()=>{});};
+}
+
+function doneScreen(){
+  host.innerHTML=`${TREE}<h2 class="kid">Perfetto, elfo segreto!</h2><p class="kid" style="font-size:22px">Ricordati: è un segreto. Puoi tornare qui quando vuoi per rivedere il nome.</p>
+    <div class="row2" style="justify-content:center"><button class="sb alt2" id="gpick2" type="button">Scegli il regalo</button><a class="sb" href="index.html">Torna all'Accademia</a></div>`;
+  $("gpick2").onclick=()=>openGifts(doneScreen);
 }
 
 /* ---------- maestra ---------- */
@@ -117,8 +220,9 @@ function teacher(){
       <div class="row2"><button class="pb alt" id="all" type="button">Tutti</button><button class="pb alt" id="none" type="button">Nessuno</button></div>
       <div class="picks">${ids.map(id=>`<label><input type="checkbox" value="${esc(id)}" checked> ${esc(nameOf(id))}</label>`).join("")}</div>
       <p class="help">Nessuno pesca sé stesso e non ci sono scambi a due: se A fa il regalo a B, B lo fa a qualcun altro.</p>
-      <div class="row2"><button class="pb" id="go" type="button">Fai l'estrazione segreta</button></div><p class="msg" id="msg"></p></div>`;
+      <div class="row2"><button class="pb" id="go" type="button">Fai l'estrazione segreta</button><button class="pb alt" id="tg1" type="button">Elenco dei regali</button></div><p class="msg" id="msg"></p></div>`;
     const boxes=()=>Array.from(host.querySelectorAll(".picks input"));
+    $("tg1").onclick=()=>openGifts(teacher);
     $("all").onclick=()=>boxes().forEach(b=>b.checked=true);
     $("none").onclick=()=>boxes().forEach(b=>b.checked=false);
     $("go").onclick=()=>{const sel=boxes().filter(b=>b.checked).map(b=>b.value);
@@ -129,7 +233,7 @@ function teacher(){
   host.innerHTML=`<div class="panel2"><h2>Area maestra</h2>
     <p class="help">${part.length} bambini partecipano · hanno già scoperto il nome: ${done}.</p>
     <p class="help">Ogni bambino entra con il suo codice, tocca il pacco e vede solo il suo bambino segreto. Può tornare a rivederlo quando vuole.</p>
-    <div class="row2"><button class="pb alt" id="tog" type="button">${showPairs?"Nascondi abbinamenti":"Mostra abbinamenti"}</button><button class="pb alt" id="copy" type="button">Copia elenco</button><a class="pb alt" href="index.html#maestra" style="text-decoration:none;display:inline-flex;align-items:center">Torna all'Accademia</a></div>
+    <div class="row2"><button class="pb alt" id="tog" type="button">${showPairs?"Nascondi abbinamenti":"Mostra abbinamenti"}</button><button class="pb alt" id="copy" type="button">Copia elenco</button><button class="pb alt" id="tg2" type="button">Elenco dei regali</button><a class="pb alt" href="index.html#maestra" style="text-decoration:none;display:inline-flex;align-items:center">Torna all'Accademia</a></div>
     <p class="msg" id="msg"></p>
     <h3>Chi fa il regalo a chi</h3>
     <table class="st"><thead><tr><th>Bambino</th><th>Fa il regalo a</th><th>Ha scoperto il nome</th></tr></thead><tbody>
@@ -139,14 +243,15 @@ function teacher(){
     <p class="help">«Nuova estrazione» cancella gli abbinamenti e fa ripartire la scelta dei bambini. Usala solo se nessuno ha ancora iniziato il regalo. A Natale passato, «Chiudi il Secret Santa» toglie tutto.</p>
     <div class="row2"><button class="pb alt" id="redo" type="button">Nuova estrazione</button><button class="pb warn" id="end" type="button">Chiudi il Secret Santa</button></div></div>`;
   $("tog").onclick=()=>{showPairs=!showPairs;teacher()};
+  $("tg2").onclick=()=>openGifts(teacher);
   $("copy").onclick=async()=>{const t="Secret Santa 3F\n"+part.map(id=>`${nameOf(id)} → ${s.to[id].n}`).join("\n");
     try{await navigator.clipboard.writeText(t);$("msg").textContent="Elenco copiato: incollalo in una nota."}catch(e){$("msg").textContent="Copia non riuscita qui: usa «Mostra abbinamenti»."}};
   $("redo").onclick=e=>twoStep(e.currentTarget,"Tocca ancora per confermare",()=>{showPairs=false;C.saveSettings({santa:null})});
   $("end").onclick=e=>twoStep(e.currentTarget,"Tocca ancora: si cancella tutto",()=>{showPairs=false;C.saveSettings({santa:null})});
 }
 
-function render(){if(mode==="t")teacher();else if(mode==="k")kid()}
-C.on(()=>{if(mode==="t"||(mode==="k"&&!opened&&!fin&&!host.querySelector(".gift.open")&&!$("done")))render()});
+function render(){if(view==="list")return giftList();if(view!=null)return giftOne(view);if(mode==="t")teacher();else if(mode==="k")kid()}
+C.on(()=>{if(view!=null)return;if(mode==="t"||(mode==="k"&&!opened&&!fin&&!host.querySelector(".gift.open")&&!$("done")))render()});
 C.gate({title:"Il Secret Santa della 3F",subj:"art",ask:true}).then(r=>{
   if(r&&r.teacher){mode="t"}else if(r&&r.id){mode="k";me=r.id}
   try{C.navButtons()}catch(e){}
