@@ -44,9 +44,10 @@ C.GAMES=[
   {k:"cervello",by:"t1",t:"La Palestra del Cervello",s:"mat",href:"cervello.html",d:"Hai finito prima? Sei sfide di numeri e logica a tre livelli: sequenze, piramidi, bilance magiche, indovinelli, Sudoku e bersagli."},
   {k:"geometria",by:"t1",t:"Il Regno della Geometria",s:"mat",href:"geometria.html",d:"Linee, rette, angoli, poligoni, perimetro e area con i quadretti, simmetria e solidi. La maestra sceglie gli argomenti."},
   {k:"problemi",by:"t1",t:"Gli Investigatori dei Problemi",s:"mat",href:"problemi.html",d:"Leggi il caso, trova dati e domanda, scegli l'operazione e risolvi. Con la domanda nascosta e i problemi da inventare."},
+  {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1127o";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1130a";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 var WORDS=["LUPO","ORSO","GATTO","VOLPE","TIGRE","PANDA","KOALA","DRAGO","FALCO","LEONE","ZEBRA","RICCIO","CERVO","FOCA","GUFO","TASSO","PUMA","LINCE","MERLO","PONY","DELFINO","AQUILA","CIGNO","LONTRA"];
 
 /* ---------- utilità ---------- */

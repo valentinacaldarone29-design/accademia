@@ -1,0 +1,157 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta http-equiv="Cache-Control" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8f0f24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il Secret Santa della 3F</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@600;700&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1130a">
+<style>
+/* Secret Santa della 3F: rosso natalizio, verde abete, oro. Testi per i bambini in stampatello maiuscolo ad alta leggibilità. */
+:root{--rd:#b3172f;--rd2:#8f0f24;--gr:#1f6b45;--gr2:#14502f;--gold:#f2b632;--card:#fffaf0;--ink:#2a1a12;--light:#fff4dc}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body.santa{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--rd),var(--rd2)) fixed;color:var(--light);font:18px/1.45 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1.4px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.2px);background-size:90px 90px,53px 53px;background-position:0 0,25px 31px}
+.sm{position:relative;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,34px) max(4vw,14px) 90px;min-height:100vh;display:flex;flex-direction:column}
+.sm h1{font:700 clamp(28px,4.4vw,44px)/1.05 Fredoka,"Atkinson Hyperlegible",sans-serif;margin:0 0 clamp(10px,2vw,22px);color:var(--light);text-wrap:balance}
+.sm h2{font:700 clamp(26px,4vw,40px)/1.1 Fredoka,"Atkinson Hyperlegible",sans-serif;margin:0 0 8px;text-wrap:balance;color:inherit}
+.kid{text-transform:uppercase;letter-spacing:.02em;font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+.scr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.sb{font:700 clamp(20px,2.6vw,26px) "Atkinson Hyperlegible",sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:64px;padding:14px 32px;background:var(--gold);color:#3a1d00;box-shadow:0 6px 0 #b47d0f;text-transform:uppercase}
+.sb:active{transform:translateY(4px);box-shadow:0 2px 0 #b47d0f}
+.sb:focus-visible,.pb:focus-visible,.gift:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.gift{width:min(72vw,340px);aspect-ratio:1;cursor:pointer;border-radius:24px}
+.gift svg{width:100%;height:100%;overflow:visible}
+#lid{transition:transform .9s cubic-bezier(.2,.8,.3,1.2),opacity .9s}
+.open #lid{transform:translate(120px,-260px) rotate(35deg);opacity:0}
+.wig #gbox,.wig #lid{animation:wig 1.6s ease-in-out infinite}
+#gbox{transform-origin:180px 330px}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}92%{transform:rotate(-2deg)}}
+.rev{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,34px);max-width:660px;width:100%;box-shadow:0 12px 0 rgba(0,0,0,.25);border:6px dashed var(--gr)}
+.rev .who{font:700 clamp(40px,8vw,74px)/1.05 "Atkinson Hyperlegible",sans-serif;color:var(--rd2);margin:8px 0 12px;overflow-wrap:anywhere}
+.rev p{margin:6px 0;font-size:clamp(18px,2.2vw,22px)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.ideas span{background:#e9f4ee;color:var(--gr2);border-radius:99px;padding:6px 14px;font-weight:700;font-size:16px}
+@media (prefers-reduced-motion:reduce){#lid{transition:none}.wig #gbox,.wig #lid{animation:none}}
+/* area maestra */
+.panel2{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px);width:100%;max-width:820px;text-align:left;font-size:17px;margin:0 auto}
+.panel2 h2{color:var(--rd2)}
+.panel2 h3{font:700 21px/1.2 Fredoka,sans-serif;margin:22px 0 8px;color:var(--gr2)}
+.help{font-size:15px;color:#5b4636;margin:6px 0}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.pb{font:700 16px "Atkinson Hyperlegible",sans-serif;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;background:var(--gr);color:#fff}
+.pb.alt{background:#efe5d2;color:var(--ink)}.pb.warn{background:var(--rd);color:#fff}
+.pb[disabled]{opacity:.5;cursor:default}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px}
+.picks label{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #e2d6bf;border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer;font-weight:700}
+.picks input{width:22px;height:22px;accent-color:var(--gr)}
+table.st{width:100%;border-collapse:collapse;font-size:16px}
+.st td,.st th{padding:9px 6px;border-bottom:1px solid #e2d6bf;text-align:left}
+.blur{filter:blur(7px);user-select:none}
+.msg{font-weight:700;color:var(--gr2);min-height:1.4em}
+.tree{width:170px;height:170px}
+</style>
+</head><body class="santa">
+<div class="snow"></div>
+<div class="sm">
+  <h1>Il Secret Santa della 3F</h1>
+  <div id="app" class="scr"><p>Un momento…</p></div>
+</div>
+
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1130a"></script>
+<script>
+(function(){
+"use strict";
+const C=window.Cuccioli,esc=C.esc,$=id=>document.getElementById(id);
+const host=$("app");
+let mode=null,me=null,showPairs=false,armed=null,opened=false,fin=false;
+
+const GIFT=`<svg viewBox="0 0 360 360" aria-hidden="true"><ellipse cx="180" cy="338" rx="140" ry="14" fill="rgba(0,0,0,.25)"/>
+<g id="gbox"><rect x="50" y="150" width="260" height="185" rx="14" fill="#1f6b45"/><rect x="50" y="150" width="130" height="185" rx="14" fill="#257a50"/><rect x="158" y="150" width="44" height="185" fill="#f2b632"/><rect x="158" y="150" width="14" height="185" fill="#ffd36b"/><circle cx="100" cy="220" r="7" fill="#fff4dc" opacity=".55"/><circle cx="255" cy="280" r="7" fill="#fff4dc" opacity=".55"/><circle cx="120" cy="300" r="5" fill="#fff4dc" opacity=".55"/><circle cx="270" cy="200" r="5" fill="#fff4dc" opacity=".55"/></g>
+<g id="lid"><rect x="36" y="112" width="288" height="50" rx="12" fill="#14502f"/><rect x="36" y="112" width="288" height="16" rx="8" fill="#2c8a5c"/><rect x="156" y="112" width="48" height="50" fill="#f2b632"/><path d="M180 112 C130 40 70 70 112 108 Z" fill="#f2b632"/><path d="M180 112 C230 40 290 70 248 108 Z" fill="#e0a21f"/><circle cx="180" cy="108" r="16" fill="#ffd36b"/></g></svg>`;
+const TREE=`<svg class="tree" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,12 172,150 28,150" fill="#1f6b45"/><polygon points="100,52 152,150 48,150" fill="#257a50"/><rect x="88" y="150" width="24" height="30" fill="#7a4a24"/><circle cx="100" cy="14" r="12" fill="#f2b632"/><circle cx="80" cy="110" r="7" fill="#f2b632"/><circle cx="122" cy="128" r="7" fill="#fff4dc"/><circle cx="104" cy="82" r="6" fill="#ff6b6b"/></svg>`;
+
+const S=()=>C.settings.santa||null;
+const nameOf=id=>C.pupils[id]?String(C.pupils[id].n):"";
+const seen=id=>{const s=S(),p=C.pupils[id];return !!(s&&p&&p.santa===s.ts)};
+
+/* un unico giro: nessuno pesca sé stesso e non ci sono scambi a due */
+function draw(ids){const a=ids.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const to={};a.forEach((id,i)=>{const t=a[(i+1)%a.length];to[id]={id:t,n:nameOf(t)}});return to}
+
+/* ---------- bambino ---------- */
+function kid(){
+  const s=S(),p=C.pupils[me],mine=s&&s.to&&s.to[me];
+  if(!s||!mine){host.innerHTML=`${TREE}<h2 class="kid">Ciao ${esc(p?p.n:"")}!</h2><p class="kid" style="font-size:22px">La maestra non ha ancora fatto l'estrazione. Torna più tardi!</p><a class="sb" href="index.html">Torna all'Accademia</a>`;return}
+  if(opened)return reveal(mine.n);
+  host.innerHTML=`<h2 class="kid">${seen(me)?"Vuoi rivedere il tuo bambino segreto?":"Tocca il pacco!"}</h2>
+    <p class="kid" style="font-size:20px">Prima controlla che nessuno guardi 🙈</p>
+    <div class="gift wig" id="gift" role="button" tabindex="0" aria-label="Apri il pacco">${GIFT}</div>`;
+  const g=$("gift");
+  const go=()=>{if(g.classList.contains("open"))return;g.classList.remove("wig");g.classList.add("open");try{C.tone([[523,.12],[659,.12],[784,.12],[1047,.3]])}catch(e){}setTimeout(()=>{opened=true;reveal(mine.n)},650)};
+  g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+}
+function reveal(n){
+  host.innerHTML=`<div class="rev"><p class="kid">Il tuo bambino segreto è:</p><div class="who kid">${esc(n)}</div>
+    <p class="kid">🎁 Prepara per lui o per lei un regalo fatto con le tue mani.</p>
+    <p class="kid">🤫 È un segreto: non dirlo a nessuno!</p>
+    <div class="ideas kid"><span>Un biglietto</span><span>Un disegno</span><span>Un segnalibro</span><span>Un portachiavi</span><span>Un addobbo</span></div></div>
+    <button class="sb" id="done" type="button">Ho memorizzato ✓</button>`;
+  $("done").onclick=()=>{opened=false;fin=true;const p=C.pupils[me],s=S();let w=Promise.resolve();
+    if(p&&s&&p.santa!==s.ts){const q=C.clone(p);q.santa=s.ts;w=C.put(me,q)}
+    host.innerHTML=`${TREE}<h2 class="kid">Perfetto, elfo segreto!</h2><p class="kid" style="font-size:22px">Ricordati: è un segreto. Puoi tornare qui quando vuoi per rivedere il nome.</p>
+    <div class="row2" style="justify-content:center"><a class="sb" href="index.html">Torna all'Accademia</a></div>`;
+    w.then(()=>{try{C.logout()}catch(e){}},()=>{});};
+}
+
+/* ---------- maestra ---------- */
+function twoStep(btn,label,fn){if(armed===btn.id){armed=null;fn();return}
+  armed=btn.id;const old=btn.textContent;btn.textContent=label;setTimeout(()=>{if(armed===btn.id){armed=null;btn.textContent=old}},4000)}
+function teacher(){
+  const s=S(),ids=C.sortedIds();
+  if(!ids.length){host.innerHTML=`<div class="panel2"><h2>Area maestra</h2><p>Non ci sono ancora alunni nell'Accademia.</p></div>`;return}
+  if(!s){
+    host.innerHTML=`<div class="panel2"><h2>Prepariamo l'estrazione</h2>
+      <p class="help">I nomi sono quelli degli alunni dell'Accademia. Togli la spunta a chi non partecipa (per esempio chi è assente a lungo).</p>
+      <div class="row2"><button class="pb alt" id="all" type="button">Tutti</button><button class="pb alt" id="none" type="button">Nessuno</button></div>
+      <div class="picks">${ids.map(id=>`<label><input type="checkbox" value="${esc(id)}" checked> ${esc(nameOf(id))}</label>`).join("")}</div>
+      <p class="help">Nessuno pesca sé stesso e non ci sono scambi a due: se A fa il regalo a B, B lo fa a qualcun altro.</p>
+      <div class="row2"><button class="pb" id="go" type="button">Fai l'estrazione segreta</button></div><p class="msg" id="msg"></p></div>`;
+    const boxes=()=>Array.from(host.querySelectorAll(".picks input"));
+    $("all").onclick=()=>boxes().forEach(b=>b.checked=true);
+    $("none").onclick=()=>boxes().forEach(b=>b.checked=false);
+    $("go").onclick=()=>{const sel=boxes().filter(b=>b.checked).map(b=>b.value);
+      if(sel.length<3){$("msg").textContent="Servono almeno 3 bambini.";return}
+      C.saveSettings({santa:{ts:Date.now(),to:draw(sel)}});};
+    return}
+  const part=ids.filter(id=>s.to[id]),done=part.filter(seen).length;
+  host.innerHTML=`<div class="panel2"><h2>Area maestra</h2>
+    <p class="help">${part.length} bambini partecipano · hanno già scoperto il nome: ${done}.</p>
+    <p class="help">Ogni bambino entra con il suo codice, tocca il pacco e vede solo il suo bambino segreto. Può tornare a rivederlo quando vuole.</p>
+    <div class="row2"><button class="pb alt" id="tog" type="button">${showPairs?"Nascondi abbinamenti":"Mostra abbinamenti"}</button><button class="pb alt" id="copy" type="button">Copia elenco</button><a class="pb alt" href="index.html#maestra" style="text-decoration:none;display:inline-flex;align-items:center">Torna all'Accademia</a></div>
+    <p class="msg" id="msg"></p>
+    <h3>Chi fa il regalo a chi</h3>
+    <table class="st"><thead><tr><th>Bambino</th><th>Fa il regalo a</th><th>Ha scoperto il nome</th></tr></thead><tbody>
+    ${part.map(id=>`<tr><td><b>${esc(nameOf(id))}</b></td><td class="${showPairs?"":"blur"}">${showPairs?esc(s.to[id].n):"••••••"}</td><td>${seen(id)?"Sì ✓":"Non ancora"}</td></tr>`).join("")}</tbody></table>
+    ${ids.filter(id=>!s.to[id]).length?`<p class="help">Non partecipano: ${ids.filter(id=>!s.to[id]).map(id=>esc(nameOf(id))).join(", ")}.</p>`:""}
+    <h3>Rifare o chiudere</h3>
+    <p class="help">«Nuova estrazione» cancella gli abbinamenti e fa ripartire la scelta dei bambini. Usala solo se nessuno ha ancora iniziato il regalo. A Natale passato, «Chiudi il Secret Santa» toglie tutto.</p>
+    <div class="row2"><button class="pb alt" id="redo" type="button">Nuova estrazione</button><button class="pb warn" id="end" type="button">Chiudi il Secret Santa</button></div></div>`;
+  $("tog").onclick=()=>{showPairs=!showPairs;teacher()};
+  $("copy").onclick=async()=>{const t="Secret Santa 3F\n"+part.map(id=>`${nameOf(id)} → ${s.to[id].n}`).join("\n");
+    try{await navigator.clipboard.writeText(t);$("msg").textContent="Elenco copiato: incollalo in una nota."}catch(e){$("msg").textContent="Copia non riuscita qui: usa «Mostra abbinamenti»."}};
+  $("redo").onclick=e=>twoStep(e.currentTarget,"Tocca ancora per confermare",()=>{showPairs=false;C.saveSettings({santa:null})});
+  $("end").onclick=e=>twoStep(e.currentTarget,"Tocca ancora: si cancella tutto",()=>{showPairs=false;C.saveSettings({santa:null})});
+}
+
+function render(){if(mode==="t")teacher();else if(mode==="k")kid()}
+C.on(()=>{if(mode==="t"||(mode==="k"&&!opened&&!fin&&!host.querySelector(".gift.open")&&!$("done")))render()});
+C.gate({title:"Il Secret Santa della 3F",subj:"art",ask:true}).then(r=>{
+  if(r&&r.teacher){mode="t"}else if(r&&r.id){mode="k";me=r.id}
+  try{C.navButtons()}catch(e){}
+  render();
+});
+})();
+</script>
+</body></html>
