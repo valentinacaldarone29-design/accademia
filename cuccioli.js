@@ -49,7 +49,18 @@ C.GAMES=[
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1201f";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1201g";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+/* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
+(function(){try{
+  if(!window.fetch||location.protocol==="file:")return;
+  function chk(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.v||j.v===C.BUILD)return;
+    try{if(sessionStorage.getItem("cq-upd")===j.v)return;sessionStorage.setItem("cq-upd",j.v)}catch(e){}
+    var u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString());
+  }).catch(function(){})}
+  setTimeout(chk,1200);
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});
+}catch(e){}})();
 var WORDS=["LUPO","ORSO","GATTO","VOLPE","TIGRE","PANDA","KOALA","DRAGO","FALCO","LEONE","ZEBRA","RICCIO","CERVO","FOCA","GUFO","TASSO","PUMA","LINCE","MERLO","PONY","DELFINO","AQUILA","CIGNO","LONTRA"];
 
 /* ---------- utilità ---------- */
