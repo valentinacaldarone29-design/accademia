@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201d">
-<link rel="stylesheet" href="land.css?v=1201d">
+<link rel="stylesheet" href="cuccioli.css?v=1201e">
+<link rel="stylesheet" href="land.css?v=1201e">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori della geometria: blu righello, arancio compasso */
@@ -78,8 +78,8 @@
   <div class="wrap"><div class="tabs">
     <a href="#lezione" data-teacher hidden>Lezione</a>
     <a href="#linee"><span class="ti" aria-hidden="true">〰️</span>Le linee</a>
-    <a href="#rette"><span class="ti" aria-hidden="true">📏</span>Rette</a>
-    <a href="#posrette"><span class="ti" aria-hidden="true">✖️</span>Parallele e perpendicolari</a>
+    <a href="#rette"><span class="ti" aria-hidden="true">📏</span>Parti di retta</a>
+    <a href="#posrette"><span class="ti" aria-hidden="true">✖️</span>Tipi di retta</a>
     <a href="#angoli"><span class="ti" aria-hidden="true">📐</span>Angoli</a>
     <a href="#poligoni"><span class="ti" aria-hidden="true">🔷</span>Poligoni</a>
     <a href="#misure"><span class="ti" aria-hidden="true">🟦</span>Perimetro e area</a>
@@ -155,15 +155,15 @@
 
 <!-- RETTE -->
 <section class="view" id="sec-rette" data-lp="on" hidden>
-  <div class="panel" data-lpt="Retta, semiretta, segmento">
+  <div class="panel" data-lpt="Le parti di retta">
     <p class="eyebrow">Scopri</p>
-    <h2>Retta, semiretta, segmento</h2>
+    <h2>Le parti di retta: retta, semiretta, segmento</h2>
     <div class="dcards" id="d-rette"></div>
     <p class="rule">La <b>retta</b> non ha inizio né fine. La <b>semiretta</b> ha un inizio ma non una fine. Il <b>segmento</b> ha un inizio e una fine: si può misurare!</p>
   </div>
-  <div class="panel" data-lpt="Gioca con le rette">
+  <div class="panel" data-lpt="Gioca con le parti di retta">
     <p class="eyebrow">Gioca</p>
-    <h2>Rette in gioco</h2>
+    <h2>Retta, semiretta o segmento?</h2>
     <div id="sort-rette"></div>
   </div>
 </section>
@@ -172,7 +172,7 @@
 <section class="view" id="sec-posrette" data-lp="on" hidden>
   <div class="panel" data-lpt="Come stanno due rette">
     <p class="eyebrow">Scopri</p>
-    <h2>Come stanno due rette</h2>
+    <h2>I tipi di retta: come stanno due rette</h2>
     <div class="dcards" id="d-pos"></div>
     <p class="rule">Le rette <b>parallele</b> non si incontrano mai: stanno sempre alla stessa distanza, come i binari del treno. Le rette <b>incidenti</b> si incontrano in un punto. Le rette <b>perpendicolari</b> sono incidenti speciali: si incontrano formando <b>4 angoli retti</b>, come il segno +.</p>
     <div class="dcards" id="d-pos-real"></div>
@@ -307,7 +307,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201d"></script>
+<script src="cuccioli.js?v=1201e"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -606,7 +606,7 @@ L.init({
   badges:[
     {id:"linee",n:"Esperto di linee",d:"Almeno 7 su 8 in un gioco delle linee",ok:S=>(S.best.linee||0)>=7||(S.best.chiuse||0)>=7},
     {id:"rette",n:"Signore delle rette",d:"Almeno 7 su 8 in «Retta, semiretta o segmento?»",ok:S=>(S.best.tratti||0)>=7},
-    {id:"parallele",n:"Re dei binari",d:"7 su 8 in un gioco delle rette parallele o 3 rette disegnate",ok:S=>(S.best.posizioni||0)>=7||(S.best.realta||0)>=7||((S.extra||{}).pos||0)>=3},
+    {id:"parallele",n:"Re dei binari",d:"7 su 8 in un gioco dei tipi di retta o 3 rette disegnate",ok:S=>(S.best.posizioni||0)>=7||(S.best.realta||0)>=7||((S.extra||{}).pos||0)>=3},
     {id:"angoli",n:"Cacciatore di angoli",d:"7 su 8 in «Che angolo è?» o 3 angoli costruiti",ok:S=>(S.best.angoli||0)>=7||((S.extra||{}).ang||0)>=3},
     {id:"poligoni",n:"Re dei poligoni",d:"Almeno 7 su 8 in un gioco dei poligoni",ok:S=>(S.best.poligono||0)>=7||(S.best.nomi||0)>=7},
     {id:"quadretti",n:"Mago dei quadretti",d:"3 figure misurate o costruite",ok:S=>(((S.extra||{}).pa||0)+((S.extra||{}).build||0))>=3},
@@ -615,7 +615,7 @@ L.init({
     {id:"riflessivo",n:"Geometra riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
   vq:["〰️ So riconoscere le linee: rette, curve, spezzate e miste.", "📏 So distinguere retta, semiretta e segmento.", "✖️ So riconoscere rette parallele, incidenti e perpendicolari.", "📐 So riconoscere gli angoli: acuto, retto, ottuso e piatto.", "🔷 So riconoscere un poligono e contare i suoi lati.", "🟩 So trovare perimetro e area contando i quadretti.", "🦋 So completare una figura simmetrica.", "🧊 So riconoscere i solidi negli oggetti di tutti i giorni."],
-  likes:["Le linee","Le rette","Parallele e perpendicolari","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi"],
+  likes:["Le linee","Parti di retta","Tipi di retta","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi"],
   imprevisti:[["Geometria muta","Per un minuto si risponde solo con i gesti delle mani."],["Squadra al contrario","Chi tocca la risposta è il compagno che di solito spiega."],["Caccia in classe","Trovate in classe tre oggetti con un angolo retto prima che scada il minuto."],["Righello magico","Ogni risposta giusta vale il doppio per un minuto!"]],
   onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=PG=null},
   onRoute:h=>{
@@ -632,6 +632,6 @@ L.init({
 renderScopri();
 })();
 </script>
-<script src="land.js?v=1201d"></script>
-<script src="valuta.js?v=1201d"></script>
+<script src="land.js?v=1201e"></script>
+<script src="valuta.js?v=1201e"></script>
 </body></html>
