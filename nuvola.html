@@ -1,0 +1,696 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta http-equiv="Cache-Control" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2E6FB7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Nuvola delle Idee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1201a">
+<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="lab.css">
+<style>
+:root{--nb:#2E6FB7;--nb-d:#1F4F86;--nb-soft:#E4F0FC;--ny:#F2B705}
+.nv-q{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#E4F0FC,#F4EEFF);border:3px solid var(--nb);border-radius:22px;padding:14px 18px}
+.nv-q .ico{font-size:46px;line-height:1}
+.nv-q b{display:block;font:700 clamp(22px,2.8vw,32px)/1.2 var(--font-display);color:var(--nb-d)}
+.nv-q small{font:700 13px var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fase{display:inline-block;padding:4px 12px;border-radius:99px;font:700 14px var(--font-display);background:var(--nb);color:#fff;margin-left:6px;text-transform:none;letter-spacing:0}
+.fase.vota{background:#C9A21B}.fase.chiusa{background:#56707A}
+.nv-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nv-in input{flex:1 1 240px;min-height:64px;border-radius:18px;border:3px solid var(--nb);padding:0 18px;font:700 28px var(--font-display);color:var(--ink);background:#fff;text-transform:uppercase}
+.nv-in input::placeholder{text-transform:none;font-weight:500;font-size:20px}
+.nv-in .btn{min-height:64px;font-size:22px;padding:0 24px;background:var(--nb);border-color:var(--nb)}
+.mine{display:flex;flex-wrap:wrap;gap:8px}
+.mine span{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:99px;background:var(--nb-soft);border:2px solid var(--nb);font:700 18px var(--font-display);color:var(--nb-d)}
+.mine button{appearance:none;border:0;background:#fff;border-radius:50%;width:30px;height:30px;font:700 16px var(--font-display);color:#B03030;cursor:pointer}
+.cloud{position:relative;width:100%;height:clamp(320px,56vh,680px);border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 0 45%,#EAF3FD 75%,#DCEAF9);border:2px solid #C7DCF2}
+.cloud .nv-w{position:absolute;appearance:none;border:0;background:transparent;padding:0 .12em;margin:0;font-family:var(--font-display);font-weight:700;line-height:1.08;white-space:nowrap;cursor:pointer;border-radius:.2em;transition:left .5s,top .5s,font-size .5s}
+.cloud .nv-w:hover,.cloud .nv-w:focus-visible{background:rgba(46,111,183,.1);outline:none}
+.cloud .nv-w sup{font-size:.38em;color:#B58900;margin-left:.1em}
+.cloud .nv-w.nv-new{animation:nvpop .7s ease-out}
+.cloud .nv-w.mine-w{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+@keyframes nvpop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.nv-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:600 22px var(--font-display);color:var(--muted)}
+.nv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.nv-bar .cnt{font:700 17px var(--font-display);color:var(--nb-d)}
+.nv-note{padding:10px 14px;border-radius:14px;background:#FFF4CC;border-left:6px solid var(--ny);font-weight:700}
+.pb{appearance:none;border:2px solid var(--nb);background:#fff;color:var(--nb-d);border-radius:99px;padding:8px 14px;font:700 15px var(--font-display);cursor:pointer;min-height:44px}
+.pb[aria-pressed="true"]{background:var(--nb);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.tset{display:grid;gap:12px}
+.tset label{font-weight:700}
+.tset input[type=text],.tset select{min-height:50px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:600 18px var(--font-display);width:100%;background:#fff;color:var(--ink)}
+.qrow{display:grid;grid-template-columns:90px 1fr;gap:8px}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank button{appearance:none;border:1.5px dashed var(--nb);background:var(--nb-soft);color:var(--nb-d);border-radius:12px;padding:6px 10px;font:600 14px var(--font-body);cursor:pointer;text-align:left}
+.who-l{display:flex;flex-wrap:wrap;gap:6px}
+.who-l span{padding:4px 10px;border-radius:99px;background:var(--surface2);font:600 14px var(--font-display)}
+.who-l span b{color:var(--nb)}
+.who-l.miss span{background:#FADDDD}
+.arch{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.arch li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--surface2)}
+.arch li span{font-weight:700}
+/* voto */
+.vgrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.vgrid button{appearance:none;min-height:58px;padding:6px 16px;border-radius:18px;border:3px solid var(--line);background:#fff;font:700 22px var(--font-display);color:var(--nb-d);cursor:pointer}
+.vgrid button[aria-pressed="true"]{border-color:#C9A21B;background:#FFF4CC}
+.vgrid button:disabled{opacity:.4;cursor:default}
+.podio{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.podio div{padding:12px;border-radius:16px;background:#FFF4CC;border:2px solid #E6C34D;text-align:center}
+.podio b{display:block;font:700 24px var(--font-display);color:var(--nb-d)}
+/* cesti */
+.cesti{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cesto{border-radius:20px;border:3px solid var(--gc);background:#fff;padding:10px;display:grid;gap:8px;align-content:start;min-height:120px;cursor:pointer}
+.cesto h4{margin:0;font:700 20px var(--font-display);color:var(--gc)}
+.cesto .ws{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{appearance:none;border:2px solid var(--wc,var(--nb));background:#fff;color:var(--ink);border-radius:99px;padding:6px 12px;font:700 17px var(--font-display);cursor:pointer}
+.wchip.sel{background:var(--ny);border-color:#B58900}
+#sec-gruppi:has(#sort-gruppi .bins) > .panel:first-child{display:none}
+.gedit{display:grid;gap:8px}
+.gedit .gr{display:flex;gap:8px;align-items:center}
+.gedit .gr i{width:22px;height:22px;border-radius:50%;flex:none}
+.gedit .gr input{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:600 18px var(--font-display)}
+.gedit .gr button{appearance:none;border:0;background:var(--surface2);border-radius:10px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer}
+/* frase */
+.fw{display:flex;flex-wrap:wrap;gap:8px}
+.fr textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid #BCD4EE;padding:10px 12px;font:400 26px/1.35 var(--font-hand);background:repeating-linear-gradient(#fff 0 34px,#DCEAF9 34px 36px)}
+.flist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.flist li{padding:8px 12px;border-radius:12px;background:var(--surface2);font:400 22px/1.3 var(--font-hand)}
+/* proiezione */
+.nv-proj{position:fixed;inset:0;z-index:9000;background:linear-gradient(180deg,#CFE4FA,#F6FAFF 40%,#EAF3FD);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+.nv-proj .ph{display:flex;align-items:center;gap:14px}
+.nv-proj .ph .ico{font-size:clamp(36px,5vw,64px)}
+.nv-proj .ph b{flex:1;font:700 clamp(26px,3.6vw,52px)/1.15 var(--font-display);color:var(--nb-d)}
+.nv-proj .cloud{flex:1;height:auto;margin:10px 0;border:0;background:transparent}
+.nv-proj .pf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.nv-proj .pf .cnt{font:700 20px var(--font-display);color:var(--nb-d)}
+.nv-x{appearance:none;border:0;background:#fff;border-radius:16px;min-width:56px;min-height:56px;font:700 24px var(--font-display);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+.nv-move{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:rgba(20,40,70,.88);text-align:center;color:#fff;padding:20px}
+.nv-move b{display:block;font:700 clamp(54px,11vw,150px)/1 var(--font-display);margin:10px 0 18px;color:#FFE27A}
+.nv-move span{font:600 clamp(22px,3vw,38px)/1.3 var(--font-display)}
+.nv-pop{position:fixed;z-index:9600;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:10px;display:grid;gap:6px;min-width:200px}
+.nv-pop b{font:700 20px var(--font-display);color:var(--nb-d)}
+.nv-pop .row{display:flex;flex-wrap:wrap;gap:6px}
+.howto{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.howto div{padding:12px;border-radius:16px;border:2px solid var(--nb);background:#fff}
+.howto b{display:block;font:400 24px/1.1 var(--font-hand);color:var(--nb-d)}
+</style>
+<link rel="stylesheet" href="gioco.css?v=1">
+</head><body>
+
+<header>
+  <svg class="deco" viewBox="0 0 200 170" aria-hidden="true">
+    <path d="M50 120a30 30 0 0 1 4-60 40 40 0 0 1 76-8 28 28 0 0 1 22 52 20 20 0 0 1-10 16z" fill="#E4F0FC" stroke="#2E6FB7" stroke-width="6" opacity=".9"/>
+    <text x="70" y="98" font-family="sans-serif" font-size="30" font-weight="700" fill="#F2B705">idea!</text>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="eyebrow">Brainstorming · Tutte le materie · Classe terza</p>
+        <h1>La Nuvola delle Idee</h1>
+        <p class="lead">Lancia le tue parole nella nuvola: più compagni le scrivono, più diventano grandi!</p>
+      </div>
+    </div>
+    <div class="board">
+      <div class="stars"><b id="stars">0</b><small>stelle</small></div>
+      <ul class="badges" id="badges" aria-label="Badge"></ul>
+    </div>
+    <div id="cq-chip"></div>
+    <div class="who" id="who" hidden><span>Pensatore: <b id="who-name"></b></span><button class="link" id="switch" type="button">Cambia alunno</button><a class="link" href="index.html">Accademia dei Talenti</a></div>
+  </div>
+</header>
+
+<nav aria-label="Argomenti" hidden>
+  <div class="wrap"><div class="tabs">
+    <a href="#lezione" data-teacher hidden>Regia</a>
+    <a href="#nuvola"><span aria-hidden="true">☁️ </span>Pioggia di idee</a>
+    <a href="#vota"><span aria-hidden="true">⭐ </span>Le idee migliori</a>
+    <a href="#gruppi"><span aria-hidden="true">🧺 </span>Raggruppa le idee</a>
+    <a href="#frase"><span aria-hidden="true">✍️ </span>Dalla nuvola alla frase</a>
+    <a href="#valuta"><span aria-hidden="true">🪞 </span>Come è andata?</a>
+  </div></div>
+</nav>
+<main class="wrap" hidden>
+<!-- REGIA (solo maestra) -->
+<section class="view" id="sec-lezione" data-lp="off" hidden>
+  <div class="panel">
+    <p class="eyebrow">Regia della maestra</p>
+    <h2>Prepara la nuvola</h2>
+    <div class="tset">
+      <div><label for="t-q">La domanda o la parola stimolo</label>
+        <div class="qrow"><select id="t-ico" aria-label="Simbolo"></select><input type="text" id="t-q" maxlength="90" placeholder="Es. Che cosa ti fa venire in mente l'acqua?"></div></div>
+      <div><label for="t-subj">Materia (le stelle vanno all'avatar in questa materia)</label><select id="t-subj"></select></div>
+      <div><b>Domande pronte</b><div class="bank" id="t-bank"></div></div>
+      <div><b>Parole per ogni bambino</b><div class="pills" id="t-max"></div></div>
+      <div><b>Come si vedono le parole</b><div class="pills" id="t-case"></div></div>
+      <div class="row"><button class="btn" id="t-new" type="button">☁️ Avvia una nuova nuvola</button><button class="btn ghost" id="t-upd" type="button">Aggiorna la domanda</button></div>
+      <p class="small" id="t-saved" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="panel" id="t-live">
+    <p class="eyebrow">In diretta</p>
+    <h3 id="t-cur">Nessuna nuvola attiva</h3>
+    <div><b>Fase</b><div class="pills" id="t-fase"></div></div>
+    <div class="row"><button class="btn" id="t-proj" type="button">⛶ Proietta alla LIM</button><button class="btn ghost" id="t-copy" type="button">📋 Copia l'elenco delle parole</button></div>
+    <div><b>Hanno scritto</b><div class="who-l" id="t-who"></div></div>
+    <div><b>Non hanno ancora scritto</b><div class="who-l miss" id="t-miss"></div></div>
+    <div><b>Parole nascoste</b> <span class="small">(tocca una parola nella nuvola per nasconderla)</span><div class="who-l" id="t-hid"></div></div>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Archivio</p>
+    <h3>Le nuvole passate</h3>
+    <ul class="arch" id="t-arch"></ul>
+  </div>
+  <div class="panel">
+    <dl class="facts">
+      <div><dt>Metodologia attiva</dt><dd>Brainstorming e Cooperative Learning, con Gamification. Ogni bambino lancia le sue idee dal tablet; la nuvola alla LIM le raccoglie tutte e fa crescere quelle condivise. Poi la classe vota, raggruppa e trasforma le idee in frasi.</dd></div>
+      <div><dt>Obiettivi</dt><dd>Attivare le conoscenze prima di un argomento; esprimere idee in modo libero e rispettoso; ascoltare e valorizzare le idee degli altri; classificare e scegliere; scrivere frasi con un lessico specifico.</dd></div>
+      <div><dt>Quando usarla</dt><dd>All'inizio di un argomento (che cosa sappiamo già?), alla fine (che cosa abbiamo imparato?), per un'uscita o un'emozione (come è andata?).</dd></div>
+      <div><dt>Competenze</dt><dd>Imparare a imparare (LifeComp: pensiero critico, collaborazione), Competenza digitale (DigComp: interagire con le tecnologie), Comunicazione.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">L'aggancio · 3 minuti</p>
+    <h3>La nuvola misteriosa</h3>
+    <p>La maestra soffia qualche bolla di sapone (o mostra una nuvola di cotone) e dice: «Questa è una nuvola magica: si nutre di idee! Più idee le diamo, più diventa grande». Poi scrive alla LIM solo la parola stimolo e chiede: «Che cosa vi viene in mente? Non ci sono risposte sbagliate!».</p>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Svolgimento a micro-step</p>
+    <ol class="lsteps">
+      <li class="lstep"><div class="mins"><b>5</b><small>min</small></div><div><span class="chip">Riflessione</span><h3>Pensiero in silenzio</h3><p>Un minuto a occhi chiusi per pensare, poi ognuno lancia le sue parole dal tablet. La nuvola alla LIM cresce in diretta.</p></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Movimento</span><h3>La parola in movimento</h3><p>Dal pulsante 🎲 della proiezione esce una parola della nuvola con una sfida: mimarla, saltare le sillabe, scriverla nell'aria.</p></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Cooperazione</span><h3>Raggruppa le idee</h3><p>Alla LIM si creano i cesti (es. «Dove si trova», «Come si usa») e si spostano le parole insieme, motivando la scelta.</p></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Gioco</span><h3>Vota e scrivi</h3><p>Ognuno dà 3 stelle alle idee dei compagni; poi sceglie due parole della nuvola e scrive una frase.</p></div></li>
+    </ol>
+  </div>
+  <div class="cols">
+    <div class="panel"><p class="eyebrow">Gamification</p><h3>Stelle, badge e imprevisti</h3>
+      <ul class="tight">
+        <li><b>Le prime 3 parole lanciate:</b> una stella ciascuna.</li>
+        <li><b>Idea originale</b> (l'ha scritta solo lui): una stella in più a pioggia chiusa.</li>
+        <li><b>Voto completato:</b> una stella. <b>Frasi:</b> una stella ciascuna (fino a 3).</li>
+        <li><b>Badge:</b> Pioggia di idee, Idea originale, Giudice gentile, Organizzatore, Scrittore di nuvole, Esploratore di idee, Pensatore riflessivo.</li>
+      </ul></div>
+    <div class="panel"><p class="eyebrow">Imprevisti</p><h3>Pesca una carta</h3>
+      <div class="imp" id="imp"><b>Pronti a pensare?</b><span>Ogni imprevisto cambia le regole per un minuto.</span></div>
+      <div class="row"><button class="btn" id="draw" type="button">Pesca un imprevisto</button></div></div>
+  </div>
+  <div class="panel"><p class="eyebrow">Variante di movimento</p><h3>La nuvola umana</h3>
+    <ul class="tight">
+      <li>Ogni bambino riceve un cartellino con una parola della nuvola. Al via cammina per la palestra e cerca i compagni con parole «parenti»: si forma un gruppo-cesto.</li>
+      <li>Ogni gruppo inventa un nome per il cesto e una statua che lo rappresenta. Le parole più votate stanno al centro, le altre intorno: la nuvola diventa una nuvola di bambini!</li>
+    </ul></div>
+</section>
+<!-- PIOGGIA DI IDEE -->
+<section class="view" id="sec-nuvola" data-lp="off" hidden>
+  <div class="panel">
+    <div id="nv-q"></div>
+    <div id="nv-in"></div>
+    <div class="nv-bar"><span class="cnt" id="nv-cnt"></span><span class="row" id="nv-tools"></span></div>
+    <div class="cloud" id="cloud" aria-live="polite"></div>
+    <p class="small">Tocca una parola per sentirla leggere. Le parole sottolineate sono le tue.</p>
+  </div>
+</section>
+<!-- VOTA -->
+<section class="view" id="sec-vota" data-lp="off" hidden>
+  <div class="panel">
+    <p class="eyebrow">Gioca</p>
+    <h2>Le idee migliori</h2>
+    <div id="vt"></div>
+  </div>
+</section>
+<!-- GRUPPI -->
+<section class="view" id="sec-gruppi" data-lp="off" hidden>
+  <div class="panel">
+    <p class="eyebrow">Organizza</p>
+    <h2>Raggruppa le idee</h2>
+    <div id="gr"></div>
+  </div>
+  <div class="panel" id="gr-play-p">
+    <p class="eyebrow">Gioca</p>
+    <h2>In quale cesto?</h2>
+    <div id="sort-gruppi"></div>
+  </div>
+</section>
+<!-- FRASE -->
+<section class="view" id="sec-frase" data-lp="off" hidden>
+  <div class="panel">
+    <p class="eyebrow">Crea</p>
+    <h2>Dalla nuvola alla frase</h2>
+    <div id="fr"></div>
+  </div>
+</section>
+<!-- VALUTAZIONE -->
+<section class="view" id="sec-valuta" data-lp="off" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda di autovalutazione</p>
+    <h2>Come è andata la mia pioggia di idee?</h2>
+    <p class="lead">Scegli il gradino giusto per te. Non ci sono risposte sbagliate.</p>
+    <form id="vform" autocomplete="off">
+      <div id="vitems"></div>
+      <fieldset class="item"><legend>Che cosa mi è piaciuto di più?</legend><div class="likes" id="vlikes"></div></fieldset>
+    </form>
+    <div class="row"><button class="btn" id="v-done" type="button" disabled>Ho finito</button></div>
+    <div class="summary" id="v-sum" hidden></div>
+  </div>
+</section>
+<p class="foot">Le stelle fanno crescere il tuo avatar dell'Accademia dei Talenti nella materia della nuvola.</p>
+</main>
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1201a"></script>
+<script src="lab.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const PAL=["#7A4FC4","#2E6FB7","#D2325F","#DD7A1F","#2E9E5B","#B58900","#1F8A8A","#B5523B"];
+const GCOL=["#2E6FB7","#D2325F","#2E9E5B","#DD7A1F","#7A4FC4","#1F8A8A"];
+const ICONS=["☁️","💡","💧","🌳","⛰️","🏙️","🔢","📏","🎨","🎵","⚽","🔧","🌍","❄️","🍂","🌸","☀️","❤️","🐾","🚀"];
+const SUBJ=[["mat","Matematica"],["geo","Geografia"],["sci","Scienze"],["mot","Scienze motorie"],["art","Arte"],["mus","Musica"],["tec","Tecnologia"],["ita","Italiano"],["sto","Storia"],["civ","Educazione civica"],["imp","Atteggiamenti (amicizia, emozioni)"]];
+const BANK={
+  mat:[["🔢","Dove troviamo i numeri intorno a noi?"],["📏","Che cosa possiamo misurare?"],["🔢","Che cosa ti fa venire in mente il numero 1000?"],["🔺","Dove vedi le figure geometriche nella tua casa?"]],
+  geo:[["⛰️","Che cosa c'è in un paesaggio di montagna?"],["🌊","Che cosa ti fa venire in mente il mare?"],["🏙️","Che cosa vedi andando a scuola?"],["🗺️","A che cosa serve una mappa?"]],
+  sci:[["💧","Che cosa ti fa venire in mente l'acqua?"],["🧱","Quali materiali conosci?"],["🌳","Che cosa serve a una pianta per vivere?"],["🧪","Che cosa fa uno scienziato?"]],
+  mot:[["⚽","Quali giochi si fanno con la palla?"],["🏃","Che cosa può fare il nostro corpo?"],["🤝","Che cosa vuol dire giocare in squadra?"]],
+  art:[["🎨","Quali colori ti fanno pensare all'autunno?"],["🖼️","Che cosa provi guardando questo quadro?"],["🖌️","Con che cosa si può dipingere?"]],
+  mus:[["🎵","Quali suoni senti in classe?"],["🥁","Quali strumenti musicali conosci?"],["🔇","Che cosa ti fa venire in mente il silenzio?"]],
+  tec:[["🔧","Quali oggetti usiamo per misurare?"],["💻","A che cosa serve un computer?"],["♻️","Quali oggetti possiamo riciclare?"]],
+  ita:[["❄️","Che cosa ti fa venire in mente l'inverno?"],["📚","Che cosa c'è in una fiaba?"]],
+  sto:[["⏳","Che cosa ti fa venire in mente la parola passato?"],["🦕","Che cosa sai dei dinosauri?"]],
+  civ:[["🤝","Che cosa vuol dire essere un buon compagno?"],["🌍","Come possiamo aiutare il nostro pianeta?"]],
+  imp:[["❤️","Che cos'è per te l'amicizia?"],["😊","Che cosa ti rende felice a scuola?"],["🚌","Come è andata la gita?"]]
+};
+const MOVES=["Mima la parola senza parlare!","Fai tanti salti quante sono le sillabe.","Scrivi la parola nell'aria con il gomito.","Diventa una statua che rappresenta la parola.","Batti le mani su ogni sillaba, poi siediti.","Dilla piano piano, poi fortissimo, poi a ritmo di marcia."];
+const BAD=["cacca","culo","merda","cazzo","stronzo","stronza","scemo","scema","stupido","stupida","idiota","deficiente","cretino","cretina","puzzone","puzzona","vaffanculo","fanculo","coglione","coglioni","bastardo","porco","porca","sfigato","sfigata","ciccione","ciccione","imbecille","tette","pipi","pupu"];
+
+/* ---------- parole ---------- */
+const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function key(s){
+  let k=deacc(String(s).toLowerCase()).replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+  k=k.replace(/^(?:(?:il|lo|la|i|gli|le|un|uno|una) |l'|un')/,"").replace(/'/g,"").trim();
+  return k;
+}
+const clean=s=>String(s||"").replace(/[’`]/g,"'").replace(/\s+/g," ").trim();
+function check(w){
+  if(!w)return "Scrivi una parola.";
+  if(w.length>24)return "La parola è troppo lunga: massimo 24 lettere.";
+  if(w.split(" ").length>3)return "Usa al massimo 3 parole.";
+  if(!/^[\p{L}\p{N}' ]+$/u.test(w))return "Usa solo lettere e numeri.";
+  const k=key(w);if(!k)return "Scrivi una parola vera.";
+  if(k.split(" ").some(t=>BAD.includes(t)))return "Questa parola non va bene nella nuvola. Prova con un'altra idea!";
+  return "";
+}
+const N=()=>CQ.settings.nuvola||null;
+const CASE=()=>((N()||{}).caso)||"up";
+const show=t=>CASE()==="up"?t.toUpperCase():CASE()==="low"?t.toLowerCase():t;
+function saveN(patch){const cur=N()||{};return CQ.saveSettings({nuvola:Object.assign({},cur,patch)})}
+const T=()=>!!(CQ.teacher&&CQ.teacher());
+const me=()=>T()?null:(CQ.who&&CQ.who());
+function mineOf(sid){const S=L.state(),nv=(S.extra.nv=S.extra.nv||{});return nv[sid]=nv[sid]||{w:[],v:[],f:[],s:0}}
+function hashc(k){let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return PAL[Math.abs(h)%PAL.length]}
+
+/* ---------- dati della classe ---------- */
+let DOCS={},readErr=false,unsub=null;
+function watch(){
+  if(!CQ.db){DOCS=localDocs();return}
+  if(unsub)return;
+  try{unsub=CQ.db.collection("nuvola").onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]=d.data()});DOCS=m;readErr=false;sched()},()=>{readErr=true;sched()})}catch(e){readErr=true}
+}
+function localDocs(){const m={};Object.keys(CQ.pupils).forEach(id=>{try{const o=JSON.parse(localStorage.getItem("nuvola-v1:"+id)||"null");if(o)m[id]=o}catch(e){}});return m}
+window.addEventListener("storage",e=>{if(!CQ.db&&e.key&&e.key.indexOf("nuvola-v1:")===0){DOCS=localDocs();sched()}});
+/* aggrega le parole di una nuvola */
+function agg(sid,cfg){
+  cfg=cfg||N()||{};
+  const m={},who={},hide=cfg.hide||[],my=me();
+  const docs=Object.assign({},CQ.db?DOCS:localDocs());
+  if(my&&sid===(N()||{}).id)docs[my]={extra:{nv:{[sid]:mineOf(sid)}}};
+  const addW=(w,pid)=>{const k=key(w);if(!k||hide.includes(k))return;const o=m[k]=m[k]||{k,forms:{},c:0,who:{},v:0};o.forms[w]=(o.forms[w]||0)+1;if(pid){if(o.who[pid])return;o.who[pid]=1}o.c++};
+  Object.keys(docs).forEach(pid=>{
+    const e=(((docs[pid]||{}).extra||{}).nv||{})[sid];if(!e)return;
+    const ws=e.w||[];if(ws.length&&CQ.pupils[pid])who[pid]=ws.length;
+    ws.forEach(w=>addW(w,pid));
+  });
+  if(sid===(cfg.id))(cfg.tw||[]).forEach(w=>addW(w,null));
+  Object.keys(docs).forEach(pid=>{const e=(((docs[pid]||{}).extra||{}).nv||{})[sid];if(!e)return;(e.v||[]).forEach(k=>{if(m[k])m[k].v++})});
+  const gm=cfg.gmap||{};
+  const items=Object.values(m).map(o=>{const f=Object.keys(o.forms).sort((a,b)=>o.forms[b]-o.forms[a])[0];const g=gm[o.k];return {k:o.k,t:show(f),c:o.c,v:o.v,g,col:g!=null&&(cfg.groups||[])[g]?GCOL[g%GCOL.length]:hashc(o.k),mine:!!(my&&o.who[my]),who:o.who}});
+  return {items,who};
+}
+
+/* ---------- disegno della nuvola ---------- */
+function drawCloud(box,items,o){
+  o=o||{};
+  const W=box.clientWidth,H=box.clientHeight;
+  if(!W||!H)return;
+  const old=box._pos&&box._pos.W===W&&box._pos.H===H?box._pos.m:{},seen=box._seen||{};
+  box.innerHTML="";
+  if(!items.length){box.innerHTML=`<p class="nv-empty">${esc(o.empty||"La nuvola è ancora vuota: lancia la prima idea! ☁️")}</p>`;box._pos=null;return}
+  const its=items.slice().sort((a,b)=>b.c-a.c||b.v-a.v||a.t.localeCompare(b.t)).slice(0,120);
+  const mx=Math.max(...its.map(x=>x.c+x.v*.5)),mn=Math.min(...its.map(x=>x.c+x.v*.5));
+  const fsMin=Math.max(16,Math.min(W,H)/20),fsMax=Math.max(fsMin*1.5,Math.min(W/(its.length<4?6:8),H/(its.length<4?3.5:5)));
+  const placed=[],pos={},cx=W/2,cy=H/2,ey=Math.min(1,H/W),ex=Math.min(1,W/H);
+  const fits=(x,y,w,h)=>x>=4&&y>=4&&x+w<=W-4&&y+h<=H-4&&placed.every(p=>x+w+8<p.x||p.x+p.w+8<x||y+h+2<p.y||p.y+p.h+2<y);
+  its.forEach(it=>{
+    const sc=it.c+it.v*.5;let fs=mx===mn?(its.length===1?fsMax:(fsMin+fsMax)/2):fsMin+(fsMax-fsMin)*Math.sqrt((sc-mn)/(mx-mn));
+    const el=document.createElement("button");el.type="button";el.className="nv-w"+(it.mine?" mine-w":"")+(!seen[it.k]&&box._seen?" nv-new":"");
+    el.dataset.k=it.k;el.style.color=it.col;el.innerHTML=esc(it.t)+(it.v&&o.votes?`<sup>★${it.v}</sup>`:"");
+    el.setAttribute("aria-label",it.t+(it.c>1?", scritta da "+it.c:""));
+    el.style.fontSize=fs+"px";el.style.left="-999px";el.style.top="0";box.appendChild(el);
+    for(let tr=0;tr<5;tr++){
+      const w=el.offsetWidth,h=el.offsetHeight;let p=null;const q=old[it.k];
+      if(q&&q.fs===fs&&fits(q.x,q.y,w,h))p=q;
+      const R=Math.hypot(W,H)/2;
+      for(let a=0,r=0;!p&&r<R;){const x=cx+r*Math.cos(a)*ex-w/2,y=cy+r*Math.sin(a)*ey-h/2;if(fits(x,y,w,h))p={x,y};const st=Math.min(.6,9/(r+1));a+=st;r=3*a}
+      if(p){el.style.left=p.x+"px";el.style.top=p.y+"px";placed.push({x:p.x,y:p.y,w,h});pos[it.k]={x:p.x,y:p.y,fs};break}
+      fs*=.8;el.style.fontSize=fs+"px";if(tr===4)el.remove();
+    }
+  });
+  box._pos={W,H,m:pos};const ns={};its.forEach(x=>ns[x.k]=1);box._seen=ns;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".cloud .nv-w");if(!b)return;
+  const t=b.firstChild?b.firstChild.textContent:b.textContent;
+  if(T())wordMenu(b,b.dataset.k,t);else CQ.speak(t.toLowerCase());
+});
+let pop=null;
+function closePop(){if(pop){pop.remove();pop=null}}
+function wordMenu(el,k,t){
+  closePop();const n=N();if(!n)return;
+  pop=document.createElement("div");pop.className="nv-pop";
+  const gs=n.groups||[],cur=(n.gmap||{})[k];
+  pop.innerHTML=`<b>${esc(t)}</b><div class="row"><button class="pb" data-pm="say">🔊 Leggi</button><button class="pb" data-pm="hide">🙈 Nascondi</button><button class="pb" data-pm="x">✕</button></div>${gs.length?`<small>Metti nel cesto:</small><div class="row">${gs.map((g,i)=>`<button class="pb" data-pg="${i}" aria-pressed="${cur===i}" style="border-color:${GCOL[i%GCOL.length]}">${esc(g)}</button>`).join("")}${cur!=null?'<button class="pb" data-pg="-1">Togli dal cesto</button>':""}</div>`:""}`;
+  document.body.appendChild(pop);
+  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2))+"px";
+  pop.style.top=(r.bottom+ph+8<innerHeight?r.bottom+6:Math.max(8,r.top-ph-6))+"px";
+  pop.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+    if(b.dataset.pm==="say")CQ.speak(t.toLowerCase());
+    else if(b.dataset.pm==="hide"){saveN({hide:(N().hide||[]).concat([k])});L.toast("Parola nascosta. La ritrovi nella Regia.");closePop()}
+    else if(b.dataset.pm==="x")closePop();
+    else if(b.dataset.pg!=null){const gm=Object.assign({},N().gmap||{}),g=+b.dataset.pg;if(g<0)delete gm[k];else gm[k]=g;saveN({gmap:gm});closePop()}
+  });
+}
+document.addEventListener("pointerdown",e=>{if(pop&&!pop.contains(e.target)&&!e.target.closest(".nv-w"))closePop()});
+
+/* ---------- pioggia di idee ---------- */
+const FASI=[["scrivi","✍️ Pioggia di idee"],["vota","⭐ Votazione"],["chiusa","🔒 Chiusa"]];
+const faseTxt=f=>({scrivi:"Si scrive",vota:"Si vota",chiusa:"Chiusa"})[f]||"";
+function qHTML(n){return `<div class="nv-q"><span class="ico" aria-hidden="true">${esc(n.ico||"☁️")}</span><div><small>${esc((SUBJ.find(s=>s[0]===n.subj)||["","Brainstorming"])[1])}<span class="fase ${esc(n.fase)}">${faseTxt(n.fase)}</span></small><b>${esc(n.q)}</b></div></div>`}
+function renderNuvola(){
+  const n=N();
+  if(!n){$("#nv-q").innerHTML=`<div class="nv-note">${T()?"Prepara la prima nuvola dalla Regia: scrivi la domanda e premi «Avvia una nuova nuvola».":"La maestra non ha ancora preparato la nuvola. Aspetta il suo segnale! ☁️"}</div>`;$("#nv-in").innerHTML="";$("#nv-cnt").textContent="";$("#nv-tools").innerHTML="";drawCloud($("#cloud"),[]);return}
+  $("#nv-q").innerHTML=qHTML(n);
+  const my=me(),mine=my?mineOf(n.id):null,max=n.max||5;
+  let h="";
+  if(n.fase==="scrivi"){
+    if(T())h=`<div class="nv-in"><input id="nv-w" maxlength="24" autocomplete="off" placeholder="La maestra aggiunge una parola per la classe"><button class="btn" id="nv-go" type="button">Lancia ☁️</button></div>`;
+    else if(mine.w.length<max)h=`<div class="nv-in"><input id="nv-w" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Scrivi una parola e lanciala!"><button class="btn" id="nv-go" type="button">Lancia ☁️</button></div><p class="small">Puoi lanciare ancora <b>${max-mine.w.length}</b> ${max-mine.w.length===1?"parola":"parole"}. Una parola (o al massimo tre) per volta.</p>`;
+    else h=`<div class="nv-note">Hai lanciato tutte le tue ${max} parole! 🎉 Guarda come cresce la nuvola. Puoi togliere una parola se vuoi cambiarla.</div>`;
+    if(mine&&mine.w.length)h+=`<div class="mine">${mine.w.map((w,i)=>`<span>${esc(show(w))}<button type="button" data-del="${i}" aria-label="Togli ${esc(w)}">✕</button></span>`).join("")}</div>`;
+  }else if(n.fase==="vota")h=`<div class="nv-note">La pioggia di idee è finita: ora si vota! Vai su «⭐ Le idee migliori».</div>`;
+  else h=`<div class="nv-note">La nuvola è chiusa. Puoi raggruppare le idee e scrivere una frase.</div>`;
+  if(readErr&&!T())h+=`<p class="small">La nuvola di tutta la classe si vede alla LIM.</p>`;
+  $("#nv-in").innerHTML=h;
+  const inp=$("#nv-w");if(inp){inp.addEventListener("keydown",e=>{if(e.key==="Enter")launch()});$("#nv-go").addEventListener("click",launch)}
+  $$("[data-del]",$("#nv-in")).forEach(b=>b.addEventListener("click",()=>{const m=mineOf(n.id);m.w.splice(+b.dataset.del,1);L.save();renderNuvola()}));
+  $("#nv-tools").innerHTML=(T()?`<button class="btn" type="button" data-proj>⛶ Proietta</button><button class="btn ghost" type="button" data-mv>🎲 Parola in movimento</button>`:"")+(window.Registro&&window.Registro.refresh?`<button class="btn ghost" type="button" data-rf>🔄 Aggiorna</button>`:"");
+  paintCloud();
+}
+function paintCloud(){
+  const n=N();if(!n)return;
+  const a=agg(n.id),np=Object.keys(a.who).length;
+  $("#nv-cnt").textContent=`☁️ ${a.items.length} ${a.items.length===1?"idea":"idee"}${np?" da "+np+" "+(np===1?"bambino":"bambini"):""}`;
+  drawCloud($("#cloud"),a.items,{votes:n.fase!=="scrivi"});
+  if(proj)paintProj();
+  checkOrig(a);
+}
+function launch(){
+  const n=N(),inp=$("#nv-w");if(!n||!inp)return;
+  const w=clean(inp.value),err=check(w);
+  if(err){L.toast(err);L.buzz();inp.focus();return}
+  const k=key(w);
+  if(T()){saveN({tw:(n.tw||[]).concat([w])});inp.value="";L.ding();setTimeout(renderNuvola,60);return}
+  const m=mineOf(n.id);
+  if(m.w.some(x=>key(x)===k)){L.toast("Hai già lanciato questa idea!");return}
+  if(m.w.length>=(n.max||5))return;
+  m.w.push(w);L.save();L.ding();
+  const others=agg(n.id).items.find(x=>x.k===k);
+  if(others&&others.c>1)L.toast(`Anche altri hanno pensato «${show(w)}»: la parola cresce! ☁️`);
+  if(m.s<3){m.s++;L.add(1)}else L.checkBadges();
+  renderNuvola();setTimeout(()=>{const i=$("#nv-w");if(i)i.focus()},50);
+}
+function checkOrig(a){
+  const n=N(),my=me();if(!n||!my||n.fase==="scrivi"||readErr)return;
+  const m=mineOf(n.id);if(m.o||Object.keys(a.who).length<4)return;
+  if(a.items.some(x=>x.mine&&x.c===1)){m.o=1;const S=L.state();S.extra.orig=(S.extra.orig||0)+1;L.save();L.add(1);L.toast("Hai avuto un'idea originale: solo tu l'hai pensata! ✨")}
+}
+
+/* ---------- proiezione alla LIM ---------- */
+let proj=null,projSid=null,projCfg=null;
+function openProj(sid,cfg){
+  closePop();projSid=sid||null;projCfg=cfg||null;
+  proj=document.createElement("div");proj.className="nv-proj";proj.innerHTML=`<div class="ph"><span class="ico"></span><b></b><button class="nv-x" type="button" data-close aria-label="Chiudi">✕</button></div><div class="cloud" id="pcloud"></div><div class="pf"><span class="cnt"></span><span class="row"><button class="btn ghost" type="button" data-mv>🎲 Parola in movimento</button><span class="pills pf-f"></span></span></div>`;
+  document.body.appendChild(proj);
+  const d=document.documentElement,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(!ios&&!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});
+  proj.addEventListener("click",e=>{
+    if(e.target.closest("[data-close]"))closeProj();
+    const f=e.target.closest("[data-pf]");if(f)saveN({fase:f.dataset.pf});
+  });
+  paintProj();
+}
+function closeProj(){if(!proj)return;proj.remove();proj=null;closePop();if(document.fullscreenElement&&document.exitFullscreen&&!document.querySelector(".lp-fs-on"))document.exitFullscreen().catch(()=>{})}
+function paintProj(){
+  if(!proj)return;
+  const live=!projSid,n=live?N():projCfg;if(!n){closeProj();return}
+  $(".ico",proj).textContent=n.ico||"☁️";$("b",$(".ph",proj)).textContent=n.q;
+  let items=agg(n.id,n).items;
+  if(!live&&!items.length&&n.top)items=n.top.map(t=>({k:key(t[0]),t:show(t[0]),c:t[1],v:0,col:hashc(key(t[0]))}));
+  const np=Object.keys(agg(n.id,n).who).length;
+  $(".cnt",proj).textContent=`☁️ ${items.length} idee${np?" · "+np+" bambini":""}${live?"":" · archivio"}`;
+  $(".pf-f",proj).innerHTML=live&&T()?FASI.map(f=>`<button class="pb" type="button" data-pf="${f[0]}" aria-pressed="${n.fase===f[0]}">${f[1]}</button>`).join(""):"";
+  proj._items=items;
+  requestAnimationFrame(()=>drawCloud($("#pcloud"),items,{votes:n.fase!=="scrivi",empty:"La nuvola aspetta le prime idee… ☁️"}));
+}
+window.addEventListener("resize",()=>{clearTimeout(window._nvr);window._nvr=setTimeout(()=>{if(proj)paintProj();else if(!$("#sec-nuvola").hidden)paintCloud()},200)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($(".nv-move"))$(".nv-move").remove();else closeProj()}});
+function moveWord(){
+  const items=proj?proj._items:(N()?agg(N().id).items:[]);
+  if(!items||!items.length){L.toast("La nuvola è ancora vuota.");return}
+  const it=pick(items),d=document.createElement("div");d.className="nv-move";d.setAttribute("role","dialog");
+  d.innerHTML=`<div><span>🎲 La parola in movimento</span><b>${esc(it.t)}</b><span>${esc(pick(MOVES))}</span><div class="row" style="justify-content:center;margin-top:24px"><button class="btn" type="button" data-again>Un'altra parola</button><button class="btn ghost" type="button" data-ok>Fatto!</button></div></div>`;
+  document.body.appendChild(d);CQ.tone([[523,.1],[784,.2]]);
+  d.addEventListener("click",e=>{if(e.target.closest("[data-again]")){d.remove();moveWord()}else if(e.target.closest("[data-ok]")||e.target===d)d.remove()});
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-proj]"))openProj();
+  else if(e.target.closest("[data-mv]"))moveWord();
+  else if(e.target.closest("[data-rf]")){window.Registro.refresh().catch(()=>{});L.toast("Aggiorno la nuvola…")}
+});
+
+/* ---------- votazione ---------- */
+let vsel=null;
+function renderVota(){
+  const n=N(),host=$("#vt");
+  if(!n){host.innerHTML=`<div class="nv-note">Non c'è ancora una nuvola.</div>`;return}
+  const a=agg(n.id),items=a.items.slice().sort((x,y)=>x.t.localeCompare(y.t));
+  const rank=a.items.filter(x=>x.v).sort((x,y)=>y.v-x.v||y.c-x.c).slice(0,5);
+  const podio=rank.length?`<h3>🏆 Le idee più votate</h3><div class="podio">${rank.map((x,i)=>`<div><small>${["🥇","🥈","🥉","4°","5°"][i]}</small><b>${esc(x.t)}</b><span>★ ${x.v}</span></div>`).join("")}</div>`:"";
+  if(T()){host.innerHTML=qHTML(n)+`<p class="lead">Quando la pioggia di idee è finita, metti la fase su «⭐ Votazione»: ogni bambino dà 3 stelle alle idee dei compagni.</p>`+(podio||`<p class="small">Nessun voto ancora.</p>`);return}
+  if(n.fase==="scrivi"){host.innerHTML=qHTML(n)+`<div class="nv-note">Si sta ancora scrivendo. Quando la maestra apre la votazione potrai dare 3 stelle alle idee dei compagni.</div>`;return}
+  const m=mineOf(n.id);
+  if(n.fase==="chiusa"||(m.v&&m.v.length)){host.innerHTML=qHTML(n)+(m.v&&m.v.length?`<div class="nv-note">Hai votato: ${m.v.map(k=>esc((a.items.find(x=>x.k===k)||{t:k}).t)).join(", ")}. Grazie! ⭐</div>`:`<div class="nv-note">La votazione è chiusa.</div>`)+podio;return}
+  if(!vsel)vsel=[];
+  const vot=items.filter(x=>!x.mine);
+  if(vot.length<3){host.innerHTML=qHTML(n)+`<div class="nv-note">Ci sono ancora poche idee dei compagni da votare.</div>`;return}
+  host.innerHTML=qHTML(n)+`<p class="lead">Scegli le <b>3 idee dei compagni</b> che ti sembrano più importanti o più belle. Tocca per scegliere, tocca ancora per togliere.</p>
+    <div class="vgrid">${vot.map(x=>`<button type="button" data-v="${esc(x.k)}" aria-pressed="${vsel.includes(x.k)}"${!vsel.includes(x.k)&&vsel.length>=3?" disabled":""}>${vsel.includes(x.k)?"⭐ ":""}${esc(x.t)}</button>`).join("")}</div>
+    <div class="row"><button class="btn" type="button" id="v-ok"${vsel.length<3?" disabled":""}>Conferma i miei 3 voti (${vsel.length}/3)</button></div>`;
+  $$("[data-v]",host).forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.v,i=vsel.indexOf(k);if(i>=0)vsel.splice(i,1);else if(vsel.length<3)vsel.push(k);renderVota()}));
+  $("#v-ok").addEventListener("click",()=>{m.v=vsel.slice();vsel=null;const S=L.state();S.extra.votes=(S.extra.votes||0)+1;L.save();L.fanfare();L.add(1);renderVota()});
+}
+
+/* ---------- gruppi ---------- */
+let gsel=null;const SETS={};
+function renderGruppi(){
+  const n=N(),host=$("#gr");
+  if(!n){host.innerHTML=`<div class="nv-note">Non c'è ancora una nuvola.</div>`;$("#gr-play-p").hidden=true;return}
+  const a=agg(n.id),gs=n.groups||[],gm=n.gmap||{};
+  const inG=i=>a.items.filter(x=>gm[x.k]===i).sort((x,y)=>x.t.localeCompare(y.t));
+  const free=a.items.filter(x=>gm[x.k]==null||gm[x.k]>=gs.length).sort((x,y)=>x.t.localeCompare(y.t));
+  let h=qHTML(n);
+  if(T()){
+    h+=`<p class="lead">Crea i cesti con la classe, poi tocca una parola e il cesto giusto. Tocca una parola dentro un cesto per toglierla.</p>
+      <div class="gedit">${gs.map((g,i)=>`<div class="gr"><i style="background:${GCOL[i%GCOL.length]}"></i><input value="${esc(g)}" data-gn="${i}" maxlength="30" aria-label="Nome del cesto ${i+1}"><button type="button" data-gdel="${i}" aria-label="Elimina il cesto">🗑️</button></div>`).join("")}
+      ${gs.length<6?`<div class="row"><button class="btn ghost" type="button" id="g-add">➕ Aggiungi un cesto</button></div>`:""}</div>`;
+  }else if(!gs.length)h+=`<div class="nv-note">La maestra e la classe creeranno insieme i cesti per raggruppare le idee.</div>`;
+  if(gs.length)h+=`<div class="cesti">${gs.map((g,i)=>`<div class="cesto" data-gi="${i}" style="--gc:${GCOL[i%GCOL.length]}"><h4>🧺 ${esc(g)}</h4><div class="ws">${inG(i).map(x=>`<button type="button" class="wchip" data-gw="${esc(x.k)}" style="--wc:${GCOL[i%GCOL.length]}">${esc(x.t)}</button>`).join("")||'<span class="small">Vuoto</span>'}</div></div>`).join("")}</div>`;
+  if(T()&&gs.length)h+=`<h3>Parole da sistemare</h3><div class="fw">${free.map(x=>`<button type="button" class="wchip${gsel===x.k?" sel":""}" data-fw="${esc(x.k)}">${esc(x.t)}</button>`).join("")||'<span class="small">Tutte le parole sono in un cesto. 🎉</span>'}</div>`;
+  host.innerHTML=h;
+  if(T()){
+    $$("[data-gn]",host).forEach(inp=>inp.addEventListener("change",()=>{const g=(N().groups||[]).slice();g[+inp.dataset.gn]=clean(inp.value)||"Cesto";saveN({groups:g})}));
+    $$("[data-gdel]",host).forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.gdel,g=(N().groups||[]).slice();g.splice(i,1);const gm2={};Object.entries(N().gmap||{}).forEach(([k,v])=>{if(v<i)gm2[k]=v;else if(v>i)gm2[k]=v-1});saveN({groups:g,gmap:gm2});setTimeout(renderGruppi,60)}));
+    const ad=$("#g-add",host);if(ad)ad.addEventListener("click",()=>{saveN({groups:(N().groups||[]).concat(["Cesto "+((N().groups||[]).length+1)])});setTimeout(renderGruppi,60)});
+    $$("[data-fw]",host).forEach(b=>b.addEventListener("click",()=>{gsel=gsel===b.dataset.fw?null:b.dataset.fw;renderGruppi()}));
+    $$("[data-gi]",host).forEach(c=>c.addEventListener("click",e=>{
+      const w=e.target.closest("[data-gw]");
+      const gm2=Object.assign({},N().gmap||{});
+      if(w){delete gm2[w.dataset.gw];saveN({gmap:gm2});setTimeout(renderGruppi,60);return}
+      if(!gsel){L.toast("Prima tocca una parola da sistemare.");return}
+      gm2[gsel]=+c.dataset.gi;gsel=null;saveN({gmap:gm2});L.ding();setTimeout(renderGruppi,60);
+    }));
+  }
+  /* gioco: in quale cesto? */
+  const its=a.items.filter(x=>gm[x.k]!=null&&gs[gm[x.k]]);
+  const pp=$("#gr-play-p");
+  if(T()||its.length<4||gs.length<2){pp.hidden=!(!T()&&gs.length);$("#sort-gruppi").innerHTML=`<p class="small">Il gioco si apre quando ci sono almeno 2 cesti e 4 parole sistemate.</p>`;return}
+  pp.hidden=false;
+  SETS.gruppi={t:"In quale cesto?",emo:"🧺",c:"#2E6FB7",d:"Rimetti ogni parola nel suo cesto",ask:"In quale cesto avete messo questa parola?",n:8,
+    move:"Alzati e fai il gesto del cesto: braccia a cerchio davanti a te!",
+    bins:gs.map((g,i)=>({k:"g"+i,t:g,c:GCOL[i%GCOL.length],i:"🧺"})),
+    items:its.map(x=>({i:"☁️",t:x.t,a:"g"+gm[x.k],w:`«${x.t}» sta nel cesto «${gs[gm[x.k]]}».`}))};
+  if(!$("#sort-gruppi .bins")&&!$("#sort-gruppi [data-q=again]"))L.sortChooser($("#sort-gruppi"),["gruppi"]);
+}
+
+/* ---------- frase ---------- */
+let fsel=[],fFb="";
+const stem=k=>k.slice(0,Math.max(3,Math.min(5,k.length-1)));
+function hasW(text,k){const tk=key(text).split(" "),parts=k.split(" ");return parts.every(p=>tk.some(t=>t.indexOf(stem(p))===0))}
+function renderFrase(){
+  const n=N(),host=$("#fr");
+  if(!n){host.innerHTML=`<div class="nv-note">Non c'è ancora una nuvola.</div>`;return}
+  const a=agg(n.id),items=a.items.slice().sort((x,y)=>(y.c+y.v)-(x.c+x.v)).slice(0,30);
+  if(items.length<2){host.innerHTML=qHTML(n)+`<div class="nv-note">Servono almeno due parole nella nuvola.</div>`;return}
+  fsel=fsel.filter(k=>items.some(x=>x.k===k));
+  const m=me()?mineOf(n.id):{f:[]};
+  host.innerHTML=qHTML(n)+`<p class="lead">Scegli <b>due parole</b> della nuvola e scrivi una frase che le usi tutte e due.</p>
+    <div class="fw">${items.map(x=>`<button type="button" class="wchip${fsel.includes(x.k)?" sel":""}" data-fk="${esc(x.k)}" style="--wc:${x.col}">${esc(x.t)}</button>`).join("")}</div>
+    <div class="row"><button class="btn ghost" type="button" id="f-rnd">🎲 Due parole a caso</button></div>
+    <div class="fr"><textarea id="f-t" placeholder="${fsel.length===2?"Scrivi qui la tua frase con «"+esc(items.find(x=>x.k===fsel[0]).t)+"» e «"+esc(items.find(x=>x.k===fsel[1]).t)+"»":"Prima scegli due parole"}"${fsel.length<2?" disabled":""}></textarea></div>
+    <div class="row"><button class="btn" type="button" id="f-ok"${fsel.length<2?" disabled":""}>Salva la frase</button></div><div id="f-fb">${fFb}</div>
+    ${m.f&&m.f.length?`<h3>Le mie frasi</h3><ul class="flist">${m.f.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}`;
+  $$("[data-fk]",host).forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.fk,i=fsel.indexOf(k);if(i>=0)fsel.splice(i,1);else{if(fsel.length>=2)fsel.shift();fsel.push(k)}const v=$("#f-t").value;fFb="";renderFrase();$("#f-t").value=v}));
+  $("#f-rnd").addEventListener("click",()=>{const s=L.shuffle(items);fsel=[s[0].k,s[1].k];fFb="";renderFrase()});
+  $("#f-ok").addEventListener("click",()=>{
+    const t=clean($("#f-t").value),fb=$("#f-fb");
+    if(t.split(" ").length<4){fb.innerHTML=L.fb("bad","La frase è troppo corta.",["Scrivi almeno 4 parole."]);return}
+    const miss=fsel.filter(k=>!hasW(t,k)).map(k=>items.find(x=>x.k===k).t);
+    if(miss.length){L.buzz();fb.innerHTML=L.fb("bad","Manca una parola della nuvola.",["Nella frase deve esserci: "+miss.map(esc).join(" e ")+"."]);return}
+    if(BAD.some(b=>key(t).split(" ").includes(b))){fb.innerHTML=L.fb("bad","Usa parole gentili.",[]);return}
+    if(!me()){fb.innerHTML=L.fb("good","Bella frase!",["In modalità maestra la frase non viene salvata."]);return}
+    m.f.push(t);const S=L.state();S.extra.frasi=(S.extra.frasi||0)+1;L.save();L.fanfare();
+    fsel=[];fFb=L.fb("good","Frase salvata!",["Rileggila: hai messo la maiuscola all'inizio e il punto alla fine?"]);renderFrase();
+    if(m.f.length<=3)L.add(1);else L.checkBadges();
+  });
+}
+
+/* ---------- regia ---------- */
+function setUI(){
+  if(!T())return;
+  const n=N();
+  if(!$("#t-ico").options.length){
+    $("#t-ico").innerHTML=ICONS.map(i=>`<option>${i}</option>`).join("");
+    $("#t-subj").innerHTML=SUBJ.map(s=>`<option value="${s[0]}">${esc(s[1])}</option>`).join("");
+    $("#t-subj").addEventListener("change",bank);
+    if(n){$("#t-q").value=n.q||"";$("#t-ico").value=n.ico||"☁️";$("#t-subj").value=n.subj||"mat"}
+    bank();
+  }
+  const mx=(n&&n.max)||5,cs=CASE();
+  $("#t-max").innerHTML=[3,5,10].map(v=>`<button class="pb" type="button" data-tmax="${v}" aria-pressed="${mx===v}">${v} parole</button>`).join("");
+  $("#t-case").innerHTML=[["up","MAIUSCOLO (stampatello)"],["low","minuscolo"],["as","Come le scrivono"]].map(c=>`<button class="pb" type="button" data-tcase="${c[0]}" aria-pressed="${cs===c[0]}">${c[1]}</button>`).join("");
+  $("#t-live").hidden=!n;
+  if(n){
+    $("#t-cur").textContent=(n.ico||"☁️")+" "+n.q;
+    $("#t-fase").innerHTML=FASI.map(f=>`<button class="pb" type="button" data-tf="${f[0]}" aria-pressed="${n.fase===f[0]}">${f[1]}</button>`).join("");
+    const a=agg(n.id),ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils);
+    $("#t-who").innerHTML=Object.keys(a.who).map(id=>`<span>${esc((CQ.pupils[id]||{}).n||"?")} <b>${a.who[id]}</b></span>`).join("")||'<span>Nessuno</span>';
+    $("#t-miss").innerHTML=ids.filter(id=>!a.who[id]).map(id=>`<span>${esc(CQ.pupils[id].n)}</span>`).join("")||'<span style="background:#D8F0E3">Tutti hanno scritto! 🎉</span>';
+    $("#t-hid").innerHTML=(n.hide||[]).map(k=>`<span>${esc(show(k))} <button class="link" type="button" data-unhide="${esc(k)}">Mostra</button></span>`).join("")||'<span>Nessuna</span>';
+  }
+  const ar=CQ.settings.nuvArch||[];
+  $("#t-arch").innerHTML=ar.slice().reverse().map((x,i)=>`<li><span>${esc(x.ico||"☁️")} ${esc(x.q)}</span><small>${new Date(x.d).toLocaleDateString("it-IT")} · ${x.n||0} idee</small><span class="row"><button class="pb" type="button" data-av="${ar.length-1-i}">Vedi</button><button class="pb" type="button" data-ar="${ar.length-1-i}">Riapri</button></span></li>`).join("")||'<li><span class="small">Ancora nessuna nuvola in archivio.</span></li>';
+}
+function bank(){const s=$("#t-subj").value;$("#t-bank").innerHTML=(BANK[s]||[]).map(b=>`<button type="button" data-bq="${esc(b[1])}" data-bi="${b[0]}">${b[0]} ${esc(b[1])}</button>`).join("")}
+function archiveCur(){
+  const n=N();if(!n)return CQ.settings.nuvArch||[];
+  const a=agg(n.id);const ar=(CQ.settings.nuvArch||[]).filter(x=>x.id!==n.id);
+  if(a.items.length)ar.push({id:n.id,q:n.q,ico:n.ico,d:n.d||Date.now(),n:a.items.length,top:a.items.sort((x,y)=>y.c-x.c).slice(0,40).map(x=>[x.t,x.c]),cfg:Object.assign({},n)});
+  return ar.slice(-15);
+}
+function said(t){$("#t-saved").textContent=t;setTimeout(()=>{if($("#t-saved").textContent===t)$("#t-saved").textContent=""},3500)}
+document.addEventListener("click",e=>{
+  if(!T())return;const b=e.target.closest("[data-tmax],[data-tcase],[data-tf],[data-bq],[data-unhide],[data-av],[data-ar],#t-new,#t-upd,#t-proj,#t-copy");if(!b)return;
+  const n=N();
+  if(b.dataset.tmax){if(n)saveN({max:+b.dataset.tmax});else CQ.saveSettings({nuvMax:+b.dataset.tmax});said("Salvato.")}
+  else if(b.dataset.tcase){saveN({caso:b.dataset.tcase});said("Salvato.")}
+  else if(b.dataset.tf){saveN({fase:b.dataset.tf});said("Fase cambiata per tutta la classe.")}
+  else if(b.dataset.bq){$("#t-q").value=b.dataset.bq;$("#t-ico").value=b.dataset.bi}
+  else if(b.dataset.unhide){saveN({hide:(n.hide||[]).filter(k=>k!==b.dataset.unhide)})}
+  else if(b.dataset.av){const x=(CQ.settings.nuvArch||[])[+b.dataset.av];if(x)openProj(x.id,Object.assign({},x.cfg||{},{id:x.id,q:x.q,ico:x.ico,top:x.top,fase:"chiusa"}))}
+  else if(b.dataset.ar){const ar=archiveCur(),x=(CQ.settings.nuvArch||[])[+b.dataset.ar];if(!x||!x.cfg)return;CQ.saveSettings({nuvArch:ar.filter(y=>y.id!==x.id),nuvola:Object.assign({},x.cfg,{fase:"chiusa"})});said("Nuvola riaperta (fase: chiusa).")}
+  else if(b.id==="t-new"){
+    const q=clean($("#t-q").value);if(!q){said("Scrivi prima la domanda.");$("#t-q").focus();return}
+    if(n&&agg(n.id).items.length&&!confirmNew())return;
+    CQ.saveSettings({nuvArch:archiveCur(),nuvola:{id:"n"+Date.now().toString(36),q,ico:$("#t-ico").value,subj:$("#t-subj").value,fase:"scrivi",max:(n&&n.max)||CQ.settings.nuvMax||5,caso:CASE(),d:Date.now(),tw:[],hide:[],groups:[],gmap:{}}});
+    said("Nuvola avviata! I bambini possono scrivere.");L.fanfare();
+  }
+  else if(b.id==="t-upd"){if(!n){said("Prima avvia una nuvola.");return}const q=clean($("#t-q").value);if(!q)return;saveN({q,ico:$("#t-ico").value,subj:$("#t-subj").value});said("Domanda aggiornata.")}
+  else if(b.id==="t-proj")openProj();
+  else if(b.id==="t-copy"&&n){const a=agg(n.id).items.sort((x,y)=>y.c-x.c),gs=n.groups||[];const txt=n.q+"\n\n"+a.map(x=>x.t+(x.c>1?" ("+x.c+")":"")+(x.v?" ★"+x.v:"")+(x.g!=null&&gs[x.g]?" · "+gs[x.g]:"")).join("\n");
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>said("Elenco copiato: puoi incollarlo in un documento."),()=>{window.prompt("Copia l'elenco:",txt)})}
+  setTimeout(()=>{setUI();sched()},60);
+});
+function confirmNew(){return window.confirm("La nuvola attuale va nell'archivio e ne parte una nuova. Continuo?")}
+
+/* ---------- aggiornamenti ---------- */
+let cur="",lastSig="",raf=0;
+function sched(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;refresh()})}
+function sigNow(){const n=N();return JSON.stringify([n,CQ.settings.nuvArch&&CQ.settings.nuvArch.length,Object.keys(DOCS).map(k=>JSON.stringify(((DOCS[k].extra||{}).nv||{})[n&&n.id])).join("|"),readErr])}
+function refresh(){
+  const n=N();
+  if(n&&conf.subj!==(n.subj||"tec"))conf.subj=n.subj||"tec";
+  if(!CQ.db)DOCS=localDocs();
+  const sig=sigNow();
+  if(sig===lastSig)return;
+  const prevN=JSON.parse(lastSig||"[null]")[0];lastSig=sig;
+  const live=document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if(cur==="nuvola"){if(live&&$("#nv-w")&&JSON.stringify(prevN&&[prevN.fase,prevN.id,prevN.q,prevN.max,prevN.caso])===JSON.stringify(n&&[n.fase,n.id,n.q,n.max,n.caso]))paintCloud();else renderNuvola()}
+  else if(proj)paintProj();
+  if(cur==="vota")renderVota();
+  if(cur==="gruppi"&&!live)renderGruppi();
+  if(cur==="frase"&&!live)renderFrase();
+  if(cur==="lezione")setUI();
+}
+CQ.on&&CQ.on(sched);
+
+const conf={
+  key:"nuvola-v1",col:"nuvola",subj:"tec",src:"nuvola",title:"La Nuvola delle Idee",
+  tabs:["lezione","nuvola","vota","gruppi","frase","valuta"],home:"nuvola",sets:SETS,
+  badges:[
+    {id:"pioggia",n:"Pioggia di idee",d:"Lancia 10 parole",ok:S=>Object.values(S.extra.nv||{}).reduce((t,e)=>t+((e.s||0)),0)>=10||Object.values(S.extra.nv||{}).reduce((t,e)=>t+((e.w||[]).length),0)>=10},
+    {id:"originale",n:"Idea originale",d:"Pensa un'idea che nessun altro ha avuto",ok:S=>(S.extra.orig||0)>=1},
+    {id:"giudice",n:"Giudice gentile",d:"Vota in 2 nuvole",ok:S=>(S.extra.votes||0)>=2},
+    {id:"organizzatore",n:"Organizzatore",d:"Almeno 6 giuste in «In quale cesto?»",ok:S=>(S.best.gruppi||0)>=6},
+    {id:"scrittore",n:"Scrittore di nuvole",d:"Scrivi 3 frasi",ok:S=>(S.extra.frasi||0)>=3},
+    {id:"esploratore",n:"Esploratore di idee",d:"Partecipa a 3 nuvole",ok:S=>Object.values(S.extra.nv||{}).filter(e=>(e.w||[]).length).length>=3},
+    {id:"riflessivo",n:"Pensatore riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
+  ],
+  vq:["Ho scritto le mie idee senza paura di sbagliare.","Ho scritto parole chiare e legate alla domanda.","Ho letto e rispettato le idee dei compagni.","Ho saputo scegliere le idee più importanti.","Ho capito come si possono raggruppare le idee.","Ho usato le parole della nuvola per scrivere una frase."],
+  likes:["Lanciare le parole","Votare le idee","Raggruppare le idee","Scrivere la frase","La parola in movimento"],
+  imprevisti:[["Parola lampo","Avete 30 secondi per lanciare una parola nuova!"],["Idea al contrario","Pensa al contrario di una parola della nuvola e lanciala."],["Parola colorata","La prossima parola deve contenere un colore o un oggetto colorato."],["Silenzio di nuvola","Un minuto di pensiero in silenzio, poi tutti lanciano insieme."],["Staffetta","Chi lancia una parola tocca la spalla di un compagno: ora tocca a lui."],["Parola lunga","Vale solo una parola con almeno 3 sillabe."],["Caccia al gemello","Trova chi ha scritto una parola uguale alla tua e dagli il cinque."]],
+  onEnter:()=>{vsel=null;gsel=null;fsel=[];fFb="";lastSig="";watch();setUI()},
+  onLeave:()=>{closeProj()},
+  onRoute:h=>{
+    cur=h;closePop();if(!CQ.db)DOCS=localDocs();lastSig=sigNow();
+    if(h==="lezione")setUI();
+    if(h==="nuvola")requestAnimationFrame(renderNuvola);
+    if(h==="vota")renderVota();
+    if(h==="gruppi"){$("#sort-gruppi").innerHTML="";renderGruppi()}
+    if(h==="frase")renderFrase();
+  }
+};
+L.init(conf);
+})();
+</script>
+<script src="land.js?v=1201a"></script>
+</body></html>

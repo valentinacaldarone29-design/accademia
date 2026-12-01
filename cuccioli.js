@@ -46,9 +46,10 @@ C.GAMES=[
   {k:"problemi",by:"t1",t:"Gli Investigatori dei Problemi",s:"mat",href:"problemi.html",d:"Leggi il caso, trova dati e domanda, scegli l'operazione e risolvi. Con la domanda nascosta e i problemi da inventare."},
   {k:"specchio",by:"t1",t:"Lo Specchio Magico",s:"imp",href:"specchio.html",d:"A fine lezione, ogni giorno: ho capito? Come mi sono comportato? Mi è piaciuta? Una stella al giorno."},
   {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
+  {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1130b";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1201a";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 var WORDS=["LUPO","ORSO","GATTO","VOLPE","TIGRE","PANDA","KOALA","DRAGO","FALCO","LEONE","ZEBRA","RICCIO","CERVO","FOCA","GUFO","TASSO","PUMA","LINCE","MERLO","PONY","DELFINO","AQUILA","CIGNO","LONTRA"];
 
 /* ---------- utilità ---------- */
@@ -269,7 +270,7 @@ C.saveSettings=function(patch){
 C.newId=function(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
 
 /* ===== backup: copia di tutti i dati della classe e di tutte le app ===== */
-var BKCOLS=["pupils","meta","alunni","mondo","calcolo","tabelline","materia","stati","metodo","labirinto","suoni","cervello","verifica","geometria","problemi"],BKLS="accademia-backup-v1",BKCHUNK=200000,BKKEEP=25,BKEVERY=20*60*1000;
+var BKCOLS=["pupils","meta","alunni","mondo","calcolo","tabelline","materia","stati","metodo","labirinto","suoni","cervello","verifica","geometria","problemi","nuvola"],BKLS="accademia-backup-v1",BKCHUNK=200000,BKKEEP=25,BKEVERY=20*60*1000;
 C.BK_EVERY_MIN=BKEVERY/60000;C.BK_KEEP=BKKEEP;
 function colDocs(col){
   return new Promise(function(res,rej){
