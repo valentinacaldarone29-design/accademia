@@ -3,15 +3,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201c">
-<link rel="stylesheet" href="land.css?v=1201c">
+<link rel="stylesheet" href="cuccioli.css?v=1201d">
+<link rel="stylesheet" href="land.css?v=1201d">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori della geometria: blu righello, arancio compasso */
 :root{--gb:#2F6FDE;--gb-d:#1B4BA8;--gb-soft:#E4EEFF;--go:#F2862E;--go-soft:#FFEBD9}
 .gsv{width:100%;height:auto;display:block}
 .scard .emo .gsv{width:min(240px,60vw)}
-.scard .emo{line-height:0}
+.scard .emo{line-height:1}
+.scard .emo .gsv{display:block}
 .dcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .dc{display:grid;gap:6px;align-content:start;padding:12px;border-radius:18px;border:2px solid var(--gb);background:var(--surface)}
 .dc .gsv{background:var(--gb-soft);border-radius:12px}
@@ -37,6 +38,11 @@
 .target{display:inline-block;padding:8px 16px;border-radius:14px;background:var(--gb-soft);color:var(--gb-d);font:700 20px var(--font-display)}
 /* angolo da costruire */
 .angbox{display:grid;justify-items:center;gap:8px}
+.pgbox{display:grid;justify-items:center;gap:10px}
+.pgbox svg{width:min(560px,92vw);max-height:56vh;background:#fff;border:2px solid var(--gb-soft);border-radius:18px;touch-action:manipulation}
+.pgbox .pt{cursor:pointer}
+.pgbox .pt circle.h{fill:transparent}
+.bigl{display:inline-grid;place-items:center;width:64px;height:64px;font:700 54px/1 var(--font-display);color:var(--gb-d)}
 .angbox svg{width:min(420px,90vw);touch-action:none;background:var(--gb-soft);border-radius:18px}
 .angctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .angctl button{min-width:64px;min-height:54px;font-size:22px}
@@ -73,6 +79,7 @@
     <a href="#lezione" data-teacher hidden>Lezione</a>
     <a href="#linee"><span class="ti" aria-hidden="true">〰️</span>Le linee</a>
     <a href="#rette"><span class="ti" aria-hidden="true">📏</span>Rette</a>
+    <a href="#posrette"><span class="ti" aria-hidden="true">✖️</span>Parallele e perpendicolari</a>
     <a href="#angoli"><span class="ti" aria-hidden="true">📐</span>Angoli</a>
     <a href="#poligoni"><span class="ti" aria-hidden="true">🔷</span>Poligoni</a>
     <a href="#misure"><span class="ti" aria-hidden="true">🟦</span>Perimetro e area</a>
@@ -154,16 +161,38 @@
     <div class="dcards" id="d-rette"></div>
     <p class="rule">La <b>retta</b> non ha inizio né fine. La <b>semiretta</b> ha un inizio ma non una fine. Il <b>segmento</b> ha un inizio e una fine: si può misurare!</p>
   </div>
-  <div class="panel" data-lpt="Come stanno due rette">
-    <p class="eyebrow">Scopri</p>
-    <h2>Come stanno due rette</h2>
-    <div class="dcards" id="d-pos"></div>
-    <p class="rule">Le rette <b>parallele</b> non si incontrano mai. Le rette <b>incidenti</b> si incontrano in un punto. Le <b>perpendicolari</b> si incontrano formando 4 angoli retti.</p>
-  </div>
   <div class="panel" data-lpt="Gioca con le rette">
     <p class="eyebrow">Gioca</p>
     <h2>Rette in gioco</h2>
     <div id="sort-rette"></div>
+  </div>
+</section>
+
+<!-- PARALLELE, INCIDENTI, PERPENDICOLARI -->
+<section class="view" id="sec-posrette" data-lp="on" hidden>
+  <div class="panel" data-lpt="Come stanno due rette">
+    <p class="eyebrow">Scopri</p>
+    <h2>Come stanno due rette</h2>
+    <div class="dcards" id="d-pos"></div>
+    <p class="rule">Le rette <b>parallele</b> non si incontrano mai: stanno sempre alla stessa distanza, come i binari del treno. Le rette <b>incidenti</b> si incontrano in un punto. Le rette <b>perpendicolari</b> sono incidenti speciali: si incontrano formando <b>4 angoli retti</b>, come il segno +.</p>
+    <div class="dcards" id="d-pos-real"></div>
+    <p class="rule">🏃 <b>Muoviti:</b> a coppie, camminate uno accanto all'altro senza mai avvicinarvi (parallele); poi incrociate i percorsi (incidenti); infine uno cammina dritto e l'altro lo attraversa «a squadra» (perpendicolari).</p>
+  </div>
+  <div class="panel" data-lpt="Disegna la retta">
+    <p class="eyebrow">Costruisci</p>
+    <h2>Disegna la retta</h2>
+    <p class="lead">Tocca due puntini per disegnare la retta rossa. Deve stare come chiede la sfida rispetto alla retta blu.</p>
+    <div id="pg-build"></div>
+  </div>
+  <div class="panel" data-lpt="Gioca: come sono le rette?">
+    <p class="eyebrow">Gioca</p>
+    <h2>Parallele, incidenti o perpendicolari?</h2>
+    <div id="sort-pos"></div>
+  </div>
+  <div class="panel" data-lpt="Gioca: le rette intorno a noi">
+    <p class="eyebrow">Gioca</p>
+    <h2>Le rette intorno a noi</h2>
+    <div id="sort-realta"></div>
   </div>
 </section>
 
@@ -278,7 +307,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201c"></script>
+<script src="cuccioli.js?v=1201d"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -385,6 +414,11 @@ function buildSets(){return {
   posizioni:{t:"Parallele, incidenti o perpendicolari?",d:"Come stanno le due rette?",ask:"Come sono queste due rette?",emo:"✖️",n:8,move:"Fai con le braccia due rette parallele, poi incidenti e infine perpendicolari!",
     bins:[BIN("parallele","Parallele",B,"non si incontrano mai"),BIN("incidenti","Incidenti",O,"si incontrano in un punto"),BIN("perpendicolari","Perpendicolari",R,"si incontrano con 4 angoli retti")],
     items:[].concat(it(()=>pos2("parallele"),"Queste rette","parallele","Hanno sempre la stessa distanza: non si incontrano mai, sono parallele.",4),it(()=>pos2("incidenti"),"Queste rette","incidenti","Si incontrano in un punto, ma gli angoli non sono retti: sono incidenti.",4),it(()=>pos2("perpendicolari"),"Queste rette","perpendicolari","Si incontrano formando angoli retti (guarda il quadratino): sono perpendicolari.",4))},
+  realta:{t:"Le rette intorno a noi",d:"Parallele, incidenti o perpendicolari nella vita di ogni giorno",ask:"Come stanno le linee di questo oggetto?",emo:"🚆",n:8,move:"Trova in classe due linee parallele e toccale con le mani, poi due perpendicolari!",
+    bins:[BIN("parallele","Parallele",B,"non si incontrano mai"),BIN("incidenti","Incidenti",O,"si incontrano, angoli non retti"),BIN("perpendicolari","Perpendicolari",R,"si incontrano con 4 angoli retti")],
+    items:[["🚆","I binari del treno","parallele","I due binari non si incontrano mai: sono paralleli."],["🦓","Le strisce pedonali","parallele","Le strisce stanno tutte alla stessa distanza: sono parallele."],["📓","Le righe del quaderno","parallele","Le righe non si toccano mai: sono parallele."],["🎸","Le corde della chitarra","parallele","Le corde corrono una accanto all'altra senza toccarsi: sono parallele."],["🪜","I pioli della scala","parallele","I pioli non si incontrano: sono paralleli."],['<span class="bigl">=</span>',"Il segno uguale","parallele","Le due lineette dell'uguale sono parallele."],
+      ['<span class="bigl">+</span>',"Il segno più","perpendicolari","Le due lineette del più si incrociano formando 4 angoli retti: sono perpendicolari."],["📄","Due lati vicini di un foglio","perpendicolari","I lati del foglio si incontrano nell'angolo formando un angolo retto: sono perpendicolari."],["🕒","Le lancette alle 3 in punto","perpendicolari","Alle 3 le lancette formano un angolo retto: sono perpendicolari."],['<span class="bigl">T</span>',"La lettera T","perpendicolari","Nella T la linea dritta incontra quella orizzontale ad angolo retto."],["🪟","La croce della finestra","perpendicolari","I listelli della finestra si incrociano ad angolo retto."],
+      ["✂️","Le forbici aperte","incidenti","Le lame delle forbici si incrociano, ma non ad angolo retto: sono incidenti."],['<span class="bigl">X</span>',"La lettera X","incidenti","Le due linee della X si incrociano in un punto, con angoli non retti."],["🕑","Le lancette alle 2 in punto","incidenti","Alle 2 le lancette si incontrano al centro con un angolo acuto: sono incidenti."],["🥢","Le bacchette incrociate","incidenti","Le bacchette si incrociano di sbieco: sono incidenti."],["⛺","I due lati della tenda","incidenti","I due lati si incontrano in cima, con un angolo non retto."]].map(x=>({i:x[0],t:x[1],a:x[2],w:x[3]}))},
   angoli:{t:"Che angolo è?",d:"Acuto, retto, ottuso o piatto",ask:"Che angolo è?",emo:"📐",n:8,move:"Fai l'angolo con le braccia: acuto (poco aperte), retto (a squadra), ottuso (molto aperte), piatto (in fila)!",
     bins:[BIN("acuto","Acuto",B,"più piccolo del retto"),BIN("retto","Retto","#2E9E5B","come l'angolo di un foglio"),BIN("ottuso","Ottuso",O,"più grande del retto"),BIN("piatto","Piatto",R,"i lati in fila")],
     items:[].concat(it(ANG.acuto,"Questo angolo","acuto","È più chiuso dell'angolo retto: è acuto.",4),it(ANG.retto,"Questo angolo","retto","Il quadratino dice che è come l'angolo di un foglio: è retto.",3),it(ANG.ottuso,"Questo angolo","ottuso","È più aperto dell'angolo retto, ma i lati non sono in fila: è ottuso.",4),it(ANG.piatto,"Questo angolo","piatto","I due lati sono in fila sulla stessa retta: è piatto.",2))},
@@ -412,6 +446,7 @@ function renderScopri(){
   $("#d-linee").innerHTML=card(LN.retta(),"Retta","va sempre dritta")+card(LN.curva(),"Curva","si piega dolcemente")+card(LN.spezzata(),"Spezzata","pezzi dritti uniti da angoli")+card(LN.mista(),"Mista","pezzi dritti e curvi")+card(LN.apertaDots(),"Aperta","ha un inizio e una fine (i due puntini)")+card(LN.chiusa(),"Chiusa","racchiude uno spazio")+card(LN.semplice(),"Semplice","non si incrocia mai")+card(LN.intrecciata(),"Intrecciata","si incrocia in un punto");
   $("#d-rette").innerHTML=card(seg3("retta"),"Retta","non ha inizio né fine")+card(seg3("semiretta"),"Semiretta","ha un inizio, non una fine")+card(seg3("segmento"),"Segmento","ha un inizio e una fine")+card(sv(ln(15,40,105,40)+ln(60,8,60,72,O)+ln(20,70,100,12,R)),"Orizzontale, verticale, obliqua","blu orizzontale, arancio verticale, rossa obliqua");
   $("#d-pos").innerHTML=card(pos2("parallele"),"Parallele","non si incontrano mai")+card(pos2("incidenti"),"Incidenti","si incontrano in un punto")+card(pos2("perpendicolari"),"Perpendicolari","si incontrano con 4 angoli retti");
+  $("#d-pos-real").innerHTML=[["🚆","Parallele","i binari del treno"],["✂️","Incidenti","le forbici aperte"],["➕","Perpendicolari","il segno più"]].map(x=>`<div class="dc"><span style="font-size:54px;line-height:1.2">${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join("");
   $("#d-angoli").innerHTML=card(angSvg(45),"Acuto","più chiuso del retto")+card(angSvg(90),"Retto","come l'angolo di un foglio")+card(angSvg(135),"Ottuso","più aperto del retto")+card(angSvg(180),"Piatto","i lati sono in fila")+card(angSvg(360),"Giro","i lati si sovrappongono: un giro intero");
   $("#d-poli").innerHTML=[3,4,5,6].map(n=>card(POLY.n(n),["","","","Triangolo","Quadrilatero","Pentagono","Esagono"][n],"",`<span>${n} lati</span><span>${n} vertici</span><span>${n} angoli</span>`)).join("")+card(POLY.non(),"Non è un poligono","è aperto, curvo o intrecciato");
   const fig=[[0,0],[1,0],[2,0],[0,1],[1,1]];
@@ -488,6 +523,59 @@ function renderSim(){
     miss("Completa la simmetria");$("#sm-fb").innerHTML=L.fb("bad","Non ancora",[bad?`${bad} quadretti rossi sono di troppo.`:"",miss2?`Mancano ${miss2} quadretti.`:"","Conta quanti quadretti è lontano dallo specchio ogni quadretto arancione: dall'altra parte deve essere alla stessa distanza."].filter(Boolean))});
 }
 
+/* ---------- disegna la retta (parallele, incidenti, perpendicolari) ---------- */
+let PG=null;
+const PGW=9,PGH=7,PGS=50,PGX=x=>40+x*PGS,PGY=y=>30+y*PGS;
+const PGDIR=[[1,0],[0,1],[1,1],[1,-1],[2,1],[1,2],[2,-1],[1,-2]];
+function pgNew(){
+  const want=pick(["parallele","perpendicolari","incidenti"]);
+  let a,b;for(let t=0;t<200;t++){const d=pick(PGDIR),k=d[0]+Math.abs(d[1])>2?2:3;const x=rnd(0,PGW-1),y=rnd(0,PGH-1),x2=x+d[0]*k,y2=y+d[1]*k;if(x2>=0&&x2<PGW&&y2>=0&&y2<PGH){a=[x,y];b=[x2,y2];break}}
+  return {want,a,b,p:[]};
+}
+function pgKind(){const [a,b]=[PG.a,PG.b],[p,q]=PG.p,d1=[b[0]-a[0],b[1]-a[1]],d2=[q[0]-p[0],q[1]-p[1]];
+  const cr=d1[0]*d2[1]-d1[1]*d2[0],dt=d1[0]*d2[0]+d1[1]*d2[1];
+  if(cr===0){const c2=d1[0]*(p[1]-a[1])-d1[1]*(p[0]-a[0]);return c2===0?"stessa":"parallele"}
+  return dt===0?"perpendicolari":"incidenti";
+}
+function pgLong(a,b,c,dash){const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),ux=dx/n*1000,uy=dy/n*1000,x=PGX(a[0]),y=PGY(a[1]);
+  return `<line x1="${x-ux}" y1="${y-uy}" x2="${x+ux}" y2="${y+uy}" stroke="${c}" stroke-width="${dash?2.5:5}" ${dash?'stroke-dasharray="8 7" opacity=".55"':""} stroke-linecap="round" clip-path="url(#pgclip)"/>`}
+function pgSvg(show){
+  let h=`<defs><clipPath id="pgclip"><rect x="8" y="4" width="${PGX(PGW-1)+32}" height="${PGY(PGH-1)+22}" rx="14"/></clipPath></defs>`;
+  h+=pgLong(PG.a,PG.b,B,true)+ln(PGX(PG.a[0]),PGY(PG.a[1]),PGX(PG.b[0]),PGY(PG.b[1]),B,6);
+  if(PG.p.length===2){const [p,q]=PG.p;h+=pgLong(p,q,R,true)+ln(PGX(p[0]),PGY(p[1]),PGX(q[0]),PGY(q[1]),R,6);
+    if(show){const k=pgKind();if(k==="incidenti"||k==="perpendicolari"){const a=PG.a,d1=[PG.b[0]-a[0],PG.b[1]-a[1]],d2=[q[0]-p[0],q[1]-p[1]],den=d1[0]*d2[1]-d1[1]*d2[0],t=((p[0]-a[0])*d2[1]-(p[1]-a[1])*d2[0])/den,ix=a[0]+t*d1[0],iy=a[1]+t*d1[1],X=40+ix*PGS,Y=30+iy*PGS;
+      if(X>8&&X<PGX(PGW-1)+32&&Y>4&&Y<PGY(PGH-1)+22){
+        if(k==="perpendicolari"){const n1=Math.hypot(...d1),n2=Math.hypot(...d2),s=13,u=[d1[0]/n1*s,d1[1]/n1*s],v=[d2[0]/n2*s,d2[1]/n2*s];h+=`<polygon points="${X},${Y} ${X+u[0]},${Y+u[1]} ${X+u[0]+v[0]},${Y+u[1]+v[1]} ${X+v[0]},${Y+v[1]}" fill="rgba(46,158,91,.25)" stroke="#2E9E5B" stroke-width="2.5"/>`}
+        h+=`<circle cx="${X}" cy="${Y}" r="8" fill="#F2B705" stroke="${K}" stroke-width="2"/>`}}}}
+  for(let y=0;y<PGH;y++)for(let x=0;x<PGW;x++){const sel=PG.p.some(z=>z[0]===x&&z[1]===y);
+    h+=`<g class="pt" data-x="${x}" data-y="${y}"><circle class="h" cx="${PGX(x)}" cy="${PGY(y)}" r="22"/><circle cx="${PGX(x)}" cy="${PGY(y)}" r="${sel?9:5}" fill="${sel?R:"#9AAFC2"}"/></g>`}
+  return h;
+}
+function renderPG(){
+  if(!PG)PG=pgNew();
+  const W=PGX(PGW-1)+40,H=PGY(PGH-1)+30,TXT={parallele:"PARALLELA",perpendicolari:"PERPENDICOLARE",incidenti:"INCIDENTE (ma non perpendicolare)"};
+  $("#pg-build").innerHTML=`<div class="pgbox"><span class="target">🎯 Disegna una retta rossa ${TXT[PG.want]} alla retta blu</span>
+    <svg id="pg-svg" viewBox="0 0 ${W} ${H}" aria-label="Griglia di puntini"></svg>
+    <p class="small">Le linee tratteggiate mostrano come continuano le rette.</p>
+    <div class="row"><button class="btn" type="button" id="pg-ok">Controlla</button><button class="btn ghost" type="button" id="pg-clr">Cancella</button><button class="btn ghost" type="button" id="pg-new">Nuova sfida</button></div><div id="pg-fb" style="width:100%"></div></div>`;
+  const draw=show=>{$("#pg-svg").innerHTML=pgSvg(show)};draw(false);
+  $("#pg-svg").addEventListener("click",e=>{const g=e.target.closest(".pt");if(!g)return;const pt=[+g.dataset.x,+g.dataset.y];
+    if(PG.p.length>=2)PG.p=[];
+    if(PG.p.length===1&&PG.p[0][0]===pt[0]&&PG.p[0][1]===pt[1])PG.p=[];else PG.p.push(pt);
+    $("#pg-fb").innerHTML="";draw(false)});
+  $("#pg-clr").addEventListener("click",()=>{PG.p=[];$("#pg-fb").innerHTML="";draw(false)});
+  $("#pg-new").addEventListener("click",()=>{PG=null;renderPG()});
+  $("#pg-ok").addEventListener("click",()=>{
+    if(PG.p.length<2){$("#pg-fb").innerHTML=L.fb("bad","Tocca due puntini",["Il primo e l'ultimo puntino della tua retta rossa."]);return}
+    const k=pgKind();draw(true);
+    if(k===PG.want){$("#pg-fb").innerHTML=L.fb("good",{parallele:"Sì! Sono parallele: non si incontreranno mai.",perpendicolari:"Sì! Sono perpendicolari: guarda il quadratino dell'angolo retto.",incidenti:"Sì! Sono incidenti: si incontrano nel punto giallo."}[k],[]);win("pos","Retta giusta! Una stella.");PG=null;setTimeout(()=>{if(!$("#pg-fb").closest("[hidden]"))renderPG()},2400);return}
+    miss("Disegna la retta");
+    const why={stessa:"La tua retta è sopra quella blu: sono la stessa retta! Spostala più in là.",parallele:"Le due rette non si incontrano mai: sono parallele.",perpendicolari:"Le due rette si incontrano con un angolo retto: sono perpendicolari.",incidenti:"Le due rette si incontrano nel punto giallo, ma l'angolo non è retto: sono incidenti."}[k];
+    const tip={parallele:"Per fare una parallela, conta i passi della retta blu (quanti a destra e quanti in su o in giù) e ripetili uguali partendo da un altro puntino.",perpendicolari:"Per fare una perpendicolare, la retta rossa deve incontrare la blu «a squadra», come il segno +.",incidenti:"Fai incrociare le due rette di sbieco, come le lame delle forbici: non a squadra."}[PG.want];
+    $("#pg-fb").innerHTML=L.fb("bad","Non ancora",[why,tip]);
+  });
+}
+
 /* ---------- costruisci l'angolo ---------- */
 let AB=null;
 const ATYPE=a=>a<90?"acuto":a===90?"retto":a<180?"ottuso":a===180?"piatto":"giro";
@@ -514,10 +602,11 @@ function renderAng(){
 
 L.init({
   key:"geometria-v1",col:"geometria",subj:"mat",src:"geometria",title:"Il Regno della Geometria",
-  tabs:["lezione","linee","rette","angoli","poligoni","misure","simmetria","solidi","valuta"],home:"linee",sets:SETS,
+  tabs:["lezione","linee","rette","posrette","angoli","poligoni","misure","simmetria","solidi","valuta"],home:"linee",sets:SETS,
   badges:[
     {id:"linee",n:"Esperto di linee",d:"Almeno 7 su 8 in un gioco delle linee",ok:S=>(S.best.linee||0)>=7||(S.best.chiuse||0)>=7},
-    {id:"rette",n:"Signore delle rette",d:"Almeno 7 su 8 in un gioco delle rette",ok:S=>(S.best.tratti||0)>=7||(S.best.posizioni||0)>=7},
+    {id:"rette",n:"Signore delle rette",d:"Almeno 7 su 8 in «Retta, semiretta o segmento?»",ok:S=>(S.best.tratti||0)>=7},
+    {id:"parallele",n:"Re dei binari",d:"7 su 8 in un gioco delle rette parallele o 3 rette disegnate",ok:S=>(S.best.posizioni||0)>=7||(S.best.realta||0)>=7||((S.extra||{}).pos||0)>=3},
     {id:"angoli",n:"Cacciatore di angoli",d:"7 su 8 in «Che angolo è?» o 3 angoli costruiti",ok:S=>(S.best.angoli||0)>=7||((S.extra||{}).ang||0)>=3},
     {id:"poligoni",n:"Re dei poligoni",d:"Almeno 7 su 8 in un gioco dei poligoni",ok:S=>(S.best.poligono||0)>=7||(S.best.nomi||0)>=7},
     {id:"quadretti",n:"Mago dei quadretti",d:"3 figure misurate o costruite",ok:S=>(((S.extra||{}).pa||0)+((S.extra||{}).build||0))>=3},
@@ -525,13 +614,14 @@ L.init({
     {id:"solidi",n:"Costruttore di solidi",d:"Almeno 7 su 8 in un gioco dei solidi",ok:S=>(S.best.solidi||0)>=7||(S.best.rotola||0)>=7},
     {id:"riflessivo",n:"Geometra riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["〰️ So riconoscere le linee: rette, curve, spezzate e miste.", "📏 So distinguere retta, semiretta e segmento.", "📐 So riconoscere gli angoli: acuto, retto, ottuso e piatto.", "🔷 So riconoscere un poligono e contare i suoi lati.", "🟩 So trovare perimetro e area contando i quadretti.", "🦋 So completare una figura simmetrica.", "🧊 So riconoscere i solidi negli oggetti di tutti i giorni."],
-  likes:["Le linee","Le rette","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi"],
+  vq:["〰️ So riconoscere le linee: rette, curve, spezzate e miste.", "📏 So distinguere retta, semiretta e segmento.", "✖️ So riconoscere rette parallele, incidenti e perpendicolari.", "📐 So riconoscere gli angoli: acuto, retto, ottuso e piatto.", "🔷 So riconoscere un poligono e contare i suoi lati.", "🟩 So trovare perimetro e area contando i quadretti.", "🦋 So completare una figura simmetrica.", "🧊 So riconoscere i solidi negli oggetti di tutti i giorni."],
+  likes:["Le linee","Le rette","Parallele e perpendicolari","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi"],
   imprevisti:[["Geometria muta","Per un minuto si risponde solo con i gesti delle mani."],["Squadra al contrario","Chi tocca la risposta è il compagno che di solito spiega."],["Caccia in classe","Trovate in classe tre oggetti con un angolo retto prima che scada il minuto."],["Righello magico","Ogni risposta giusta vale il doppio per un minuto!"]],
-  onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=null},
+  onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=PG=null},
   onRoute:h=>{
     if(h==="linee")L.sortChooser($("#sort-linee"),["linee","chiuse"]);
-    if(h==="rette")L.sortChooser($("#sort-rette"),["tratti","posizioni"]);
+    if(h==="rette")L.sortChooser($("#sort-rette"),["tratti"]);
+    if(h==="posrette"){renderPG();L.sortChooser($("#sort-pos"),["posizioni"]);L.sortChooser($("#sort-realta"),["realta"])}
     if(h==="angoli"){renderAng();L.sortChooser($("#sort-angoli"),["angoli"])}
     if(h==="poligoni")L.sortChooser($("#sort-poli"),["poligono","nomi"]);
     if(h==="misure"){renderCount();renderBuild()}
@@ -542,6 +632,6 @@ L.init({
 renderScopri();
 })();
 </script>
-<script src="land.js?v=1201c"></script>
-<script src="valuta.js?v=1201c"></script>
+<script src="land.js?v=1201d"></script>
+<script src="valuta.js?v=1201d"></script>
 </body></html>
