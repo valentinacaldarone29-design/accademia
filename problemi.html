@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--pb:#7A4FC4;--pb-d:#5B3F99;--pb-soft:#F1EAFF;--py:#F2B705;--py-soft:#FFF4CC}
@@ -230,7 +230,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -426,7 +426,7 @@ L.init({
     {id:"inventore",n:"Inventore di casi",d:"Inventa 2 problemi",ok:S=>((S.extra||{}).inventa||0)>=2},
     {id:"riflessivo",n:"Investigatore riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So leggere un problema e capire che cosa racconta.","So trovare i dati e la domanda.","So riconoscere un dato inutile o mancante.","So scegliere l'operazione giusta.","So trovare la domanda nascosta.","So scrivere la risposta completa.","So inventare un problema."],
+  vq:["📖 So leggere un problema e raccontarlo con parole mie.", "🔍 So trovare i dati e la domanda.", "🧹 So riconoscere un dato inutile o un dato che manca.", "➗ So scegliere l'operazione giusta.", "🕵️ So trovare la domanda nascosta.", "💡 So inventare un problema."],
   likes:["Leggo e capisco","Parole indizio","Risolvo","Domanda nascosta","Dati utili e mancanti","Inventa il problema"],
   imprevisti:[["Lettura a staffetta","Ogni bambino legge solo una parola del caso, poi passa al compagno."],["Investigatori muti","Per un minuto si indicano dati e domanda solo con il dito."],["Caso al contrario","Si parte dalla risposta: che domanda poteva esserci?"],["Doppia stella","Il prossimo caso risolto vale il doppio!"]],
   onEnter:()=>{Object.assign(SETS,buildSets());LG=RS=NS=IV=null;setUI()},
@@ -442,5 +442,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

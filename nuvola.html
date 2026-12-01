@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--nb:#2E6FB7;--nb-d:#1F4F86;--nb-soft:#E4F0FC;--ny:#F2B705}
@@ -256,7 +256,7 @@
 </main>
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -675,8 +675,8 @@ const conf={
     {id:"esploratore",n:"Esploratore di idee",d:"Partecipa a 3 nuvole",ok:S=>Object.values(S.extra.nv||{}).filter(e=>(e.w||[]).length).length>=3},
     {id:"riflessivo",n:"Pensatore riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["Ho scritto le mie idee senza paura di sbagliare.","Ho scritto parole chiare e legate alla domanda.","Ho letto e rispettato le idee dei compagni.","Ho saputo scegliere le idee più importanti.","Ho capito come si possono raggruppare le idee.","Ho usato le parole della nuvola per scrivere una frase."],
-  likes:["Lanciare le parole","Votare le idee","Raggruppare le idee","Scrivere la frase","La parola in movimento"],
+  vq:["💭 Ho scritto le mie idee senza paura di sbagliare.", "🎯 Le mie parole c'entravano con la domanda.", "⭐ Ho votato le idee dei compagni con attenzione.", "🧺 Ho capito come si raggruppano le idee.", "✍️ Ho scritto una frase con due parole della nuvola."],
+  likes:["Lanciare le parole", "Votare le idee", "Raggruppare le idee", "Scrivere la frase", "La parola in movimento"],
   imprevisti:[["Parola lampo","Avete 30 secondi per lanciare una parola nuova!"],["Idea al contrario","Pensa al contrario di una parola della nuvola e lanciala."],["Parola colorata","La prossima parola deve contenere un colore o un oggetto colorato."],["Silenzio di nuvola","Un minuto di pensiero in silenzio, poi tutti lanciano insieme."],["Staffetta","Chi lancia una parola tocca la spalla di un compagno: ora tocca a lui."],["Parola lunga","Vale solo una parola con almeno 3 sillabe."],["Caccia al gemello","Trova chi ha scritto una parola uguale alla tua e dagli il cinque."]],
   onEnter:()=>{vsel=null;gsel=null;fsel=[];fFb="";lastSig="";watch();setUI()},
   onLeave:()=>{closeProj()},
@@ -692,5 +692,6 @@ const conf={
 L.init(conf);
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

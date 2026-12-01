@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <style>
 /* Layout: officina. Testata con la chiave inglese e le quattro operazioni, schede a pillola,
    operazioni in colonna su una griglia grande con i colori del valore posizionale (come in Missione Mille). */
@@ -419,7 +419,7 @@ ul.tight{margin:0;padding-left:20px;display:grid;gap:6px}
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script>
 (function(){
 "use strict";
@@ -1310,7 +1310,7 @@ function detWhy(d){
 }
 
 /* ================= AUTOVALUTAZIONE ================= */
-const VQ=[["q1","So usare una strategia per calcolare a mente."],["q2","So fare addizioni e sottrazioni in colonna con il riporto e il cambio."],["q3","So fare moltiplicazioni e divisioni in colonna."],["q4","Conosco le proprietà delle operazioni."],["q5","So trovare un errore e spiegare perché è sbagliato."],["q6","Ho lavorato bene con il mio compagno."]];
+const VQ=[["q1","🧠 So calcolare a mente con un trucco (es. 39 + 20 = 59)."],["q2","➕ So fare addizioni e sottrazioni in colonna, anche con il cambio."],["q3","✖️ So fare moltiplicazioni e divisioni in colonna."],["q4","🔄 So usare le proprietà per calcolare più facilmente."],["q5","✅ So fare la prova per controllare il risultato."],["q6","🔍 So trovare l'errore in un'operazione."]];
 const LVV=[[1,"Ci provo ancora"],[2,"Ci sono quasi"],[3,"Ci sono!"]];
 const LIKES=["Le strategie","Le operazioni in colonna","Le proprietà","La caccia all'errore"];
 const stairs=v=>{let h='<svg viewBox="0 0 34 26" aria-hidden="true">';for(let i=1;i<=3;i++){const ht=6+i*6;h+=`<rect x="${(i-1)*12}" y="${26-ht}" width="10" height="${ht}" rx="2" fill="currentColor" opacity="${i<=v?1:.22}"/>`}return h+"</svg>"};
@@ -1377,5 +1377,6 @@ renderStPick();renderBoard();
 openGate();
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

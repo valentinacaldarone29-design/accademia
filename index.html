@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -463,7 +463,7 @@ details.fold>.fbody{padding:14px 18px 18px}
 </div>
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="stagioni.js"></script>
 <script>
 (function(){
@@ -725,12 +725,12 @@ function attPeriod(k){
 /* ---------- fogli dei risultati ---------- */
 var RES={loaded:false,alunni:{},mondo:{},calcolo:{},tabelline:{},materia:{},stati:{},metodo:{},labirinto:{},suoni:{},cervello:{},verifica:{},geometria:{},problemi:{},nuvola:{}},RS={app:"accademia",key:"n",dir:1};
 var ERRL={riporto:"Dimentica il riporto",riportoprima:"Riporto prima di moltiplicare",inverso:"Inverte la sottrazione",cambio:"Dimentica il cambio",riportoscritto:"Scrive il riporto nel risultato",tabellina:"Tabelline",mancante:"Caselle vuote",quoziente:"Divisione: quante volte ci sta",calcolo:"Errori di calcolo",strategia:"Passaggi delle strategie",proprieta:"Proprietà"};
-var QM=["So costruire 1000 con 10 centinaia","So contare di 100 in 100, avanti e indietro","So scrivere 1000 in cifre e in lettere","Ho lavorato bene con la mia squadra"];
-var QW=["So dire in ordine i cerchi, da Io fino al pianeta","So distinguere la destra dalla sinistra","Ho collaborato con i miei compagni","Ho ascoltato quando parlava un compagno","Ho provato anche quando era difficile"];
-var QT=["Conosco la regola di ogni isola","Ricordo le tabelline senza contare sulle dita","Uso i trucchi delle guide","So che 3 × 7 e 7 × 3 danno lo stesso risultato","Ho aiutato il mio equipaggio"];
-var QMA=["So spiegare che cos'è la materia","So riconoscere che cosa è materia e che cosa non lo è","So dire di che materiale è fatto un oggetto","So dire se una sostanza è naturale o artificiale","So distinguere materia organica e inorganica","So mettere i rifiuti nel bidone giusto","Ho collaborato con la mia squadra di detective"];
-var QS=["So riconoscere solidi, liquidi e gas","So spiegare come sono legate le molecole","So che caldo e freddo fanno cambiare stato","Conosco i nomi delle trasformazioni","So raccontare il viaggio della goccia","Ho collaborato con i compagni"];
-var QC=["So usare una strategia per calcolare a mente","So fare addizioni e sottrazioni in colonna con il riporto e il cambio","So fare moltiplicazioni e divisioni in colonna","Conosco le proprietà delle operazioni","So trovare un errore e spiegare perché è sbagliato","Ho lavorato bene con il mio compagno"];
+var QM=["Fare il cambio fino a 1000", "Cifre al posto giusto sull'abaco", "Scomporre, comporre, confrontare", "Salti di 100", "Formare una cifra con le banconote"];
+var QW=["Cerchi in ordine", "Destra e sinistra", "Regole e turni", "Provo anche se è difficile"];
+var QT=["Regola di ogni isola", "Tabelline senza dita", "Trucchi delle guide", "3 × 7 = 7 × 3", "Non mi arrendo e riprovo"];
+var QMA=["Materia: spazio e peso", "Materia o no", "Di che materiale è", "Naturale o artificiale", "Organica o inorganica", "Bidone giusto"];
+var QS=["Solido, liquido o gas", "Le particelle nei tre stati", "Caldo e freddo cambiano stato", "Nomi dei cambiamenti", "Viaggio della goccia"];
+var QC=["Calcolo a mente con un trucco", "Addizioni e sottrazioni in colonna", "Moltiplicazioni e divisioni in colonna", "Uso le proprietà", "Faccio la prova", "Trovo l'errore"];
 function loadResults(){
   if(C.mode!=="db"){
     C.sortedIds().forEach(function(id){
@@ -806,7 +806,7 @@ function sheetDef(app){
       Q.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=Q;
   }else if(app==="nuvola"){
-    var QNU=["Idee senza paura","Parole chiare","Rispetto le idee","Scelgo le idee","Raggruppo","Scrivo la frase"];
+    var QNU=["Idee senza paura", "Parole legate alla domanda", "Voto con attenzione", "Raggruppo le idee", "Scrivo la frase"];
     title="La Nuvola delle Idee";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"nuv",h:"Nuvole",num:1},{k:"par",h:"Parole lanciate",num:1},{k:"ult",h:"Ultime parole",wide:1},{k:"orig",h:"Idee originali",num:1},{k:"vot",h:"Voti dati",num:1},{k:"b_gruppi",h:"In quale cesto? (su 8)",num:1},{k:"fr",h:"Frasi",num:1},{k:"ufr",h:"Ultima frase",wide:1},{k:"badge",h:"Badge",num:1}]
       .concat(QNU.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Preferito"},{k:"last",h:"Ultimo accesso"}]);
@@ -817,7 +817,7 @@ function sheetDef(app){
       QNU.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QNU;
   }else if(app==="problemi"){
-    var QPR=["Capire il problema","Dati e domanda","Dati inutili o mancanti","Scegliere l'operazione","Domanda nascosta","Risposta completa","Inventare un problema"];
+    var QPR=["Racconto il problema", "Dati e domanda", "Dati inutili o mancanti", "Scegliere l'operazione", "Domanda nascosta", "Inventare un problema"];
     title="Gli Investigatori dei Problemi";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"leggo",h:"Dati e domanda trovati",num:1},{k:"b_indizi",h:"Che operazione? (su 8)",num:1},{k:"risolvo",h:"Casi risolti",num:1},{k:"nascosta",h:"Domande nascoste",num:1},{k:"b_dati",h:"Si può risolvere? (su 8)",num:1},{k:"inventa",h:"Problemi inventati",num:1},{k:"inv",h:"Ultimo problema inventato",wide:1},{k:"badge",h:"Badge",num:1},{k:"errs",h:"Più difficili",wide:1}]
       .concat(QPR.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Preferito"},{k:"last",h:"Ultimo accesso"}]);
@@ -828,7 +828,7 @@ function sheetDef(app){
       QPR.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QPR;
   }else if(app==="geometria"){
-    var QGE=["Linee","Retta, semiretta, segmento","Parallele e perpendicolari","Angoli","Poligoni","Perimetro e area","Simmetria","Solidi"],GS={linee:"Che linea è?",chiuse:"Aperta o chiusa?",tratti:"Retta, semiretta, segmento",posizioni:"Posizioni delle rette",angoli:"Che angolo è?",poligono:"È un poligono?",nomi:"Nomi dei poligoni",sim:"È simmetrica?",solidi:"Che solido è?",rotola:"Rotola?"};
+    var QGE=["Linee", "Retta, semiretta, segmento", "Angoli", "Poligoni", "Perimetro e area", "Simmetria", "Solidi"],GS={linee:"Che linea è?",chiuse:"Aperta o chiusa?",tratti:"Retta, semiretta, segmento",posizioni:"Posizioni delle rette",angoli:"Che angolo è?",poligono:"È un poligono?",nomi:"Nomi dei poligoni",sim:"È simmetrica?",solidi:"Che solido è?",rotola:"Rotola?"};
     title="Il Regno della Geometria";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1}].concat(Object.keys(GS).map(function(k){return {k:"b_"+k,h:GS[k]+" (su 8)",num:1}}))
       .concat([{k:"ang",h:"Angoli costruiti",num:1},{k:"pa",h:"Figure misurate",num:1},{k:"build",h:"Figure costruite",num:1},{k:"sim",h:"Simmetrie completate",num:1},{k:"badge",h:"Badge",num:1},{k:"errs",h:"Più difficili",wide:1}])
@@ -841,7 +841,7 @@ function sheetDef(app){
       QGE.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QGE;
   }else if(app==="metodo"){
-    var QME=["So dire in ordine le sei mosse","So riconoscere un fenomeno","So farmi domande e formulare un'ipotesi","So progettare un esperimento","So registrare i dati e trovare una conclusione","Ho collaborato con la squadra"];
+    var QME=["Le 6 mosse in ordine", "Osservo con attenzione", "Domanda e ipotesi", "Penso un esperimento", "Scrivo e concludo"];
     var FN={fen:"Fenomeno",dom:"Domande",ipo:"Ipotesi",esp:"Esperimento",ana:"Analisi",con:"Conclusione"},MN={gal:"Galleggia o affonda?",ghi:"Il ghiaccio che sparisce",pia:"La piantina e la luce",sal:"Il sale che scompare",lib:"Mistero scelto da me"};
     title="Scienziati in 6 mosse";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"fila",h:"Mosse in fila"},{k:"b_mossa",h:"Record Che mossa è? (su 8)",num:1},{k:"b_domanda",h:"Record Domanda da scienziato? (su 8)",num:1},{k:"schede",h:"Schede completate",num:1},{k:"mis",h:"Esperimento"},{k:"cas",h:"Caselle scritte (su 6)",num:1}]
@@ -857,7 +857,7 @@ function sheetDef(app){
       QME.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QME;
   }else if(app==="labirinto"){
-    var QLB=["So raccontare la storia","So osservare un quadro","So riconoscere caldi e freddi","So dire chi ha dipinto i quadri","Ho dipinto con fantasia","Ho collaborato con la squadra"];
+    var QLB=["Racconto la storia", "Osservo un quadro", "Colori caldi e freddi", "Nomi dei pittori", "Dipingo con fantasia"];
     var PN={monet:"Monet",turner:"Turner",degas:"Degas",botero:"Botero",vangogh:"Van Gogh",escher:"Escher",klimt:"Klimt"};
     title="Nel labirinto dei quadri";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"porte",h:"Porte aperte (su 7)",num:1},{k:"avq",h:"Autovalutazioni dei quadri (su 7)",num:1},{k:"avd",h:"Si esercita ancora su"},{k:"quali",h:"Ultima porta aperta"},{k:"oss",h:"Quadri osservati",num:1},{k:"gst",h:"Giochi delle stanze superati (su 14)",num:1},{k:"b_quadro",h:"Record Dentro quale quadro? (su 8)",num:1},{k:"b_colori",h:"Record Caldo o freddo? (su 8)",num:1},{k:"b_genere",h:"Record Ritratto o paesaggio? (su 8)",num:1},{k:"sc",h:"Schede completate (su 11)",num:1},{k:"qm",h:"Quadri magici",num:1},{k:"tit",h:"Titolo del quadro",wide:1},{k:"chi",h:"Chi ci abita",wide:1},{k:"por",h:"La porta magica",wide:1},{k:"badge",h:"Badge",num:1},{k:"errs",h:"Più difficili",wide:1}]
@@ -875,7 +875,7 @@ function sheetDef(app){
       QLB.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QLB;
   }else if(app==="verifica"){
-    var QVF=["Leggo e scrivo i numeri","Cifra al posto giusto","Scompongo e compongo","Confronto","Ordino","Calmo e concentrato"],EVF=[["Parole",6],["Cifre e dettato",10],["Valore posizionale",8],["Scompongo",10],["Compongo",5],["Confronto",8],["Ordino",11]];
+    var QVF=["Leggo e scrivo i numeri", "Cifra al posto giusto", "Scompongo e compongo", "Confronto", "Ordino", "Calmo e concentrato"],EVF=[["Parole",6],["Cifre e dettato",10],["Valore posizionale",8],["Scompongo",10],["Compongo",5],["Confronto",8],["Ordino",11]];
     title="Verifica: le migliaia";
     cols=[{k:"n",h:"Alunno"},{k:"stato",h:"Stato"},{k:"punti",h:"Punti (su 58)",num:1},{k:"liv",h:"Livello"}].concat(EVF.map(function(e,i){return {k:"e"+i,h:(i+1)+". "+e[0]+" (su "+e[1]+")",num:1}})).concat([{k:"bonus",h:"Sfida (su 3)",num:1},{k:"prima",h:"Tentativo precedente",num:1},{k:"quando",h:"Consegnata il"}]).concat(QVF.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Esercizio più facile"}]);
     rows=ids.map(function(id){var s=RES.verifica[id],r={n:P(id).n};if(!s){r._none=1;r.stato="non iniziata";return r}var v=(s.extra||{}).ver||{},pv=(s.extra||{}).verPrev||[],va=(s.valuta||{}).a||{};
@@ -884,7 +884,7 @@ function sheetDef(app){
       QVF.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r._t=s.ts||0;return r});
     legend=QVF;
   }else if(app==="cervello"){
-    var QCV=["Scopro la regola di una sequenza","Calcolo a mente","Ragiono per esclusione","Scelgo un livello adatto","Leggo la spiegazione e riprovo","Non disturbo chi lavora"],GCV=[["seq","Sequenze"],["pyr","Piramide"],["bil","Bilance"],["chi","Chi sono?"],["sud","Sudoku"],["ber","Bersaglio"]],LCV=["F","M","D"];
+    var QCV=["Regola di una sequenza", "Calcolo a mente", "Non mi arrendo", "Livello giusto per me", "Gioco in silenzio"],GCV=[["seq","Sequenze"],["pyr","Piramide"],["bil","Bilance"],["chi","Chi sono?"],["sud","Sudoku"],["ber","Bersaglio"]],LCV=["F","M","D"];
     title="La Palestra del Cervello";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"sfide",h:"Sfide giocate",num:1},{k:"min",h:"Minuti oggi",num:1}];
     GCV.forEach(function(g){LCV.forEach(function(l,i){cols.push({k:g[0]+i,h:g[1]+" "+l+" (su 6)",num:1})})});
@@ -897,7 +897,7 @@ function sheetDef(app){
       QCV.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QCV;
   }else if(app==="suoni"){
-    var QSU=["Distinguo suono e silenzio","Leggo i simboli","Suono a tempo con il corpo","Riconosco forte e piano","Scrivo un ritmo di 4 tempi","Suono insieme ai compagni"];
+    var QSU=["Suono o silenzio", "Leggo i ritmi", "Batto a tempo", "Forte e piano", "Scrivo un ritmo di 4 tempi"];
     title="Suoni e Silenzi";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"righe",h:"Righe suonate a tempo",num:1},{k:"r1",h:"Cap. 1 PA-SH",num:1},{k:"r2",h:"Cap. 2 PO-O",num:1},{k:"r3",h:"Cap. 3 TITTI",num:1},{k:"r4",h:"Cap. 4 TEKETEKE",num:1},{k:"d1",h:"Dettato 1 (su 5)",num:1},{k:"d2",h:"Dettato 2 (su 5)",num:1},{k:"d3",h:"Dettato 3 (su 6)",num:1},{k:"d4",h:"Dettato 4 (su 6)",num:1},{k:"comp",h:"Composizioni (su 4)",num:1},{k:"att",h:"Attività fatte",num:1},{k:"b_silenzio",h:"Suono o silenzio? (su 8)",num:1},{k:"b_forte",h:"Forte o piano? (su 8)",num:1},{k:"b_rumore",h:"Suono o rumore? (su 8)",num:1},{k:"b_durata",h:"Quanto dura? (su 8)",num:1},{k:"badge",h:"Badge",num:1},{k:"errs",h:"Errori più frequenti",wide:1}]
       .concat(QSU.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Preferito"},{k:"last",h:"Ultimo accesso"}]);

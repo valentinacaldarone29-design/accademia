@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori dell'arte: viola della tavolozza */
@@ -686,7 +686,7 @@ html.qv-lock,html.qv-lock body{overflow:hidden}
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -1449,8 +1449,8 @@ L.init({
     {id:"pittore",n:"Pittore magico",d:"Completa il tuo quadro magico",ok:S=>(S.extra.quadri||0)>=1},
     {id:"riflessivo",n:"Artista riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So raccontare la storia di Marco e Juliane nei quadri.","So osservare un quadro e dire che cosa vedo.","So riconoscere i colori caldi e i colori freddi.","So dire chi ha dipinto alcuni quadri del libro.","Ho dipinto un quadro mio con fantasia.","Ho collaborato con la mia squadra."],
-  likes:["Il labirinto","Le schede","Dentro quale quadro?","Caldo o freddo?","Ritratto o paesaggio?","Il mio quadro magico","Il quadro vivente in classe"],
+  vq:["📖 So raccontare la storia di Marco e Juliane.", "👀 So guardare un quadro e dire che cosa vedo.", "🔥 So riconoscere i colori caldi e i colori freddi.", "🎨 So dire il nome di alcuni pittori del libro.", "🖌️ Ho dipinto sulla lavagna con fantasia, come un vero artista."],
+  likes:["Il labirinto", "Gli enigmi", "Dentro quale quadro?", "Caldo o freddo?", "Ritratto o paesaggio?", "La lavagna dell'artista"],
   imprevisti:[["Il custode ha chiuso la porta!","Per un minuto si parla solo sussurrando, come al museo."],["Statue!","Tutti si bloccano nella posa di un personaggio del quadro di oggi. Chi si muove perde il turno."],["Scambio di ruoli","L'osservatore diventa disegnatore e il portavoce diventa lettore."],["Occhio di falco","La prossima risposta giusta vale doppio, ma prima la squadra osserva il quadro in silenzio per 20 secondi."],["La tempesta di Turner","Tutte le squadre cambiano banco: si gira di un posto in senso orario."],["La porta dell'amicizia","Chi risponde giusto sceglie un compagno di un'altra squadra che spiega il perché."]],
   onEnter:()=>{CUR=null;INROOM=false;renderLabs()},
   onRoute:h=>{
@@ -1468,4 +1468,5 @@ L.init({
 renderLabs();
 })();
 </script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

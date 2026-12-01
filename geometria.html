@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori della geometria: blu righello, arancio compasso */
@@ -278,7 +278,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -525,7 +525,7 @@ L.init({
     {id:"solidi",n:"Costruttore di solidi",d:"Almeno 7 su 8 in un gioco dei solidi",ok:S=>(S.best.solidi||0)>=7||(S.best.rotola||0)>=7},
     {id:"riflessivo",n:"Geometra riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So riconoscere linee rette, curve, spezzate e miste, aperte e chiuse.","So distinguere retta, semiretta e segmento.","So riconoscere rette parallele, incidenti e perpendicolari.","So riconoscere angoli acuti, retti, ottusi e piatti.","So riconoscere un poligono e contarne i lati.","So calcolare perimetro e area contando i quadretti.","So completare una figura simmetrica.","So riconoscere i solidi negli oggetti intorno a me."],
+  vq:["〰️ So riconoscere le linee: rette, curve, spezzate e miste.", "📏 So distinguere retta, semiretta e segmento.", "📐 So riconoscere gli angoli: acuto, retto, ottuso e piatto.", "🔷 So riconoscere un poligono e contare i suoi lati.", "🟩 So trovare perimetro e area contando i quadretti.", "🦋 So completare una figura simmetrica.", "🧊 So riconoscere i solidi negli oggetti di tutti i giorni."],
   likes:["Le linee","Le rette","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi"],
   imprevisti:[["Geometria muta","Per un minuto si risponde solo con i gesti delle mani."],["Squadra al contrario","Chi tocca la risposta è il compagno che di solito spiega."],["Caccia in classe","Trovate in classe tre oggetti con un angolo retto prima che scada il minuto."],["Righello magico","Ogni risposta giusta vale il doppio per un minuto!"]],
   onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=null},
@@ -542,5 +542,6 @@ L.init({
 renderScopri();
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

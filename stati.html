@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* simulatore delle particelle */
@@ -203,7 +203,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -398,7 +398,7 @@ L.init({
     {id:"viaggio",n:"Viaggiatore dell'acqua",d:"Completa il viaggio della goccia",ok:S=>!!S.extra.goccia},
     {id:"riflessivo",n:"Scienziato riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So riconoscere se una cosa è solida, liquida o gassosa.","So spiegare come sono legate le molecole nei tre stati (legami molto forti, forti, deboli).","So che il caldo e il freddo fanno cambiare stato alla materia.","Conosco i nomi delle trasformazioni: fusione, solidificazione, evaporazione, condensazione.","So raccontare il viaggio della goccia d'acqua.","Ho collaborato con i compagni nella danza e nel laboratorio."],
+  vq:["🧊 So riconoscere se una cosa è solida, liquida o gassosa.", "💃 So spiegare come stanno le particelle nel solido, nel liquido e nel gas.", "🔥 So che il caldo e il freddo fanno cambiare stato.", "💧 So i nomi dei cambiamenti: fusione, solidificazione, evaporazione, condensazione.", "🌧️ So raccontare il viaggio della goccia d'acqua."],
   likes:["Le particelle","Solido, liquido o gassoso?","Le trasformazioni","Il viaggio della goccia","La danza in palestra"],
   imprevisti:[["Ondata di caldo!","Le particelle accelerano: per un minuto si risponde correndo sul posto."],["Gelata!","Tutti immobili come ghiaccio per 20 secondi: chi si muove si scioglie e salta un turno."],["Nebbia","Si risponde solo sussurrando, come particelle di vapore leggerissime."],["Goccia doppia","La prossima risposta giusta vale due timbri per la squadra."],["Il termometro impazzito","La maestra dice una temperatura (−5, 40, 110 gradi): le squadre mimano lo stato dell'acqua."],["Scambio di stato","Chi risponde giusto sceglie un compagno che spiega il perché con parole sue."]],
   onEnter:()=>{TP=null;paintMissions();paintState()},
@@ -413,5 +413,6 @@ initSim();
 paintState();
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

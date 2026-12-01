@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--k:#E07A2E;--h:#2E8B57;--da:#D2325F;--u:#3D6FD6;--vk:#FFF1E4;--vh:#E6F6EC;--vda:#FDE8EE;--vu:#E7EEFC}
@@ -140,7 +140,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -302,7 +302,7 @@ L.init({
     {id:"sfida",n:"Re della sfida",d:"Tutta giusta la sfida finale",ok:S=>!!(S.extra&&S.extra.ver&&S.extra.ver.bonus===3)},
     {id:"riflessivo",n:"Riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So leggere e scrivere i numeri fino a 9999.","So mettere ogni cifra al posto giusto (k h da u).","So scomporre e comporre i numeri.","So confrontare i numeri con > < =.","So mettere in ordine i numeri.","Durante la verifica sono rimasto calmo e concentrato."],
+  vq:["🔢 So leggere e scrivere i numeri fino a 9999.", "🧮 So mettere ogni cifra al posto giusto: migliaia, centinaia, decine, unità.", "🧩 So scomporre e ricomporre un numero.", "⚖️ So confrontare due numeri con >, < e =.", "📶 So mettere i numeri in ordine.", "😌 Durante la verifica sono rimasto calmo e concentrato."],
   likes:EXN,
   imprevisti:[["Nessun imprevisto","Durante la verifica si lavora in silenzio."]],
   onRoute:h=>{if(h==="verifica")render();if(h==="lezione")solUI()},
@@ -310,5 +310,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

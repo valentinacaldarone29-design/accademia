@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori del quaderno: azzurro come la scheda del libro */
@@ -216,7 +216,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -345,7 +345,7 @@ L.init({
     {id:"instancabile",n:"Scienziato instancabile",d:"Completa tre schede",ok:S=>(S.extra.schede||0)>=3},
     {id:"riflessivo",n:"Scienziato riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So dire in ordine le sei mosse del metodo scientifico.","So riconoscere un fenomeno da osservare.","So farmi domande e formulare un'ipotesi.","So progettare un semplice esperimento.","So registrare i dati e trovare una conclusione.","Ho collaborato con la mia squadra di scienziati."],
+  vq:["🔢 So dire in ordine le 6 mosse dello scienziato.", "👀 So osservare con attenzione quello che succede.", "❓ So farmi una domanda e immaginare una risposta (l'ipotesi).", "🧪 So pensare a un esperimento per controllare.", "📝 So scrivere che cosa è successo e trovare la conclusione."],
   likes:["Le 6 mosse","In fila!","Che mossa è?","Domanda da scienziato?","La mia scheda","L'esperimento in classe"],
   imprevisti:[["Laboratorio silenzioso","Per un minuto si parla solo sussurrando, come in un vero laboratorio."],["Scambio di ruoli","Il segretario diventa sperimentatore e il portavoce diventa osservatore."],["Ipotesi doppia","Ogni squadra deve trovare due ipotesi diverse per lo stesso fenomeno."],["Mossa a sorpresa","La maestra dice un numero da 1 a 6: tutti fanno il gesto di quella mossa."],["Occhio di lince","La prossima risposta giusta vale due timbri, ma prima la squadra deve osservare in silenzio per 20 secondi."],["Scienziato ospite","Chi risponde giusto sceglie un compagno di un'altra squadra che spiega il perché."]],
   onEnter:()=>{OR=null;renderMoves()},
@@ -359,5 +359,6 @@ L.init({
 renderMoves();
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

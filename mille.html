@@ -50,8 +50,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <style>
 :root{
   /* Layout: banco da lavoro per la LIM e per il telefono. Testata con il 1000 a colori (uM, c, d, u),
@@ -817,7 +817,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script>
 (function(){
 'use strict';
@@ -1226,14 +1226,9 @@ $('#notes').addEventListener('click',function(e){
 $('#b-reset').addEventListener('click',function(){DEN.forEach(function(d){cnt[d]=0});renderB()});
 
 /* ---------- autovalutazione ---------- */
-var VQ=[
-  ['q1','So costruire 1000 con 10 centinaia.'],
-  ['q2','So contare di 100 in 100, avanti e indietro.'],
-  ['q3','So scrivere 1000 in cifre e in lettere.'],
-  ['q4','Ho lavorato bene con la mia squadra.']
-];
+var VQ=[["q1","🏭 So fare il cambio: 10 unità = 1 decina, 10 decine = 1 centinaio, 10 centinaia = 1000."],["q2","🧮 So mettere le cifre al posto giusto sull'abaco."],["q3","🧩 So scomporre, comporre e confrontare i numeri."],["q4","🦘 So contare a salti di 100, avanti e indietro."],["q5","💶 So formare una cifra con le banconote."]];
 var LV=[[1,'Ci provo ancora'],[2,'Ci sono quasi'],[3,'Ci sono!']];
-var LIKES=['Il gioco','Il movimento','Le banconote','La squadra'];
+var LIKES=["La fabbrica del cambio", "L'abaco", "Scomponi e confronta", "I salti", "Il banco"];
 function stairs(v){
   var h='<svg viewBox="0 0 34 26" aria-hidden="true">';
   for(var i=1;i<=3;i++){
@@ -1878,5 +1873,6 @@ renderBoard();renderF(0);renderS();renderNotes();renderB();renderFound();buildV(
 })();
 </script>
 
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

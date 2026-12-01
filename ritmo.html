@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--mb:#3B7DC4;--mb-d:#1F4F86;--mb-soft:#E6F0FA}
@@ -208,7 +208,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -438,12 +438,13 @@ L.init({
     {id:"compositore",n:"Compositore",d:"Completa 3 composizioni",ok:S=>!!S.extra.mu&&["c1a3","c2a2","c3a2","c4a2"].filter(k=>S.extra.mu.done[k]).length>=3},
     {id:"riflessivo",n:"Musicista riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So distinguere un suono da un silenzio.","So leggere PA, SH, PO-O, TITTI e TEKETEKE.","So suonare un ritmo a tempo con il corpo.","So riconoscere un suono forte e uno piano.","So scrivere un ritmo che dura 4 tempi.","Ho suonato insieme ai compagni rispettando il tempo."],
+  vq:["🔇 So distinguere un suono da un silenzio.", "🥁 So leggere i ritmi PA, SH, PO-O, TITTI e TEKETEKE.", "👏 So battere un ritmo a tempo con mani e piedi.", "🔊 So riconoscere un suono forte e un suono piano.", "✏️ So scrivere un ritmo di 4 tempi."],
   likes:["Suona a tempo","Il dettato ritmico","Le case dei pallini","Le statue sonore","Il treno TEKETEKE","I giochi a carte"],
   imprevisti:[["Cambio strumento!","Si pesca una carta «Cosa suoniamo?» a caso e si suona la riga con quella."],["Tutto piano","La prossima riga si suona sottovoce, piano piano."],["Al contrario","La riga si legge da destra a sinistra."],["Il direttore","Un bambino fa il direttore d'orchestra e decide la velocità."],["Silenzio d'oro","Chi suona su uno SH dà la mano al compagno, che diventa il prossimo direttore."],["Eco","La maestra suona la riga, la classe ripete come un'eco."]],
   onRoute:h=>{stopAll();if(/^cap\d$/.test(h||""))renderCap("c"+h.slice(3));if(h==="indagini")L.sortChooser($("#sort"),["silenzio","forte","rumore","durata"])}
 });
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

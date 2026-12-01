@@ -80,3 +80,10 @@
   html.land body>header .deco{display:none}
   html.land .app>header.top{padding-top:62px}
 }
+/* scheda avatar nella colonna laterale: pulsanti sotto, niente sovrapposizioni */
+@media (orientation:landscape) and (min-width:800px){
+  html.land #cq-chip .cq-chip{grid-template-columns:58px 1fr;gap:8px;padding:8px}
+  html.land #cq-chip .cq-chav{width:58px}
+  html.land #cq-chip .cq-chbt{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:6px}
+  html.land #cq-chip .cq-chbt .cq-btn{flex:1 1 auto;min-height:40px;font-size:14px;padding:4px 10px}
+}

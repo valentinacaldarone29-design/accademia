@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--pc:#6A4BC4;--pc-d:#43298F;--pc-soft:#EEE8FB}
@@ -216,7 +216,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -543,7 +543,7 @@ L.init({
     {id:"tutto",n:"Tuttofare",d:"Supera almeno un livello in tutti e 6 i giochi",ok:S=>GAMES.every(g=>[0,1,2].some(l=>won(S,g.k,l)))},
     {id:"riflessivo",n:"Cervello riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So scoprire la regola di una sequenza di numeri.","So fare a mente addizioni e sottrazioni.","So ragionare per esclusione per trovare la risposta.","Scelgo un livello adatto a me e provo a salire.","Quando sbaglio leggo la spiegazione e riprovo.","Uso la Palestra senza disturbare chi lavora ancora."],
+  vq:["🔢 So trovare la regola di una fila di numeri (2, 4, 6, …).", "🧠 So fare i calcoli a mente con calma.", "🧩 Quando un enigma è difficile, provo e riprovo senza arrendermi.", "🪜 Scelgo un livello giusto per me: né troppo facile né troppo difficile.", "🤫 Gioco in silenzio, senza disturbare chi lavora ancora."],
   likes:GAMES.map(g=>g.n),
   imprevisti:[["Sfida a coppie","Uno legge la domanda ad alta voce, l'altro risponde. Poi ci si scambia."],["Senza dita","Per la prossima sfida è vietato contare sulle dita: solo calcolo a mente."],["Spiega la mossa","Prima di toccare la risposta, spiega al compagno perché la scegli."],["Livello su!","La prossima sfida si gioca un livello più difficile."],["Il professore","Chi ha superato un livello aiuta un compagno che lo sta provando."],["Inventa tu","Inventa una sequenza o una piramide sul quaderno e falla risolvere a un amico."]],
   onRoute:h=>{if(h==="giochi"&&!P)hub();if(h==="lezione")limUI()},
@@ -552,5 +552,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

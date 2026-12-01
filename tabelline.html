@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <style>
 /* Layout: una carta nautica. In alto il mare con le nove isole, sotto il diario di bordo dell'isola scelta.
    Colori: blu del mare, sabbia, e un colore per ogni isola. Tastierino grande per il tablet. */
@@ -408,7 +408,7 @@ ul.tight{margin:0;padding-left:20px;display:grid;gap:6px}
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script>
 (function(){
 "use strict";
@@ -741,7 +741,7 @@ function huntAsk(){
 }
 
 /* ---------- autovalutazione ---------- */
-const VQ=[["q1","Conosco la regola di ogni isola (salto di 2 in 2, di 3 in 3…)."],["q2","Ricordo le tabelline senza contare sulle dita."],["q3","Uso i trucchi delle guide (il doppio, la metà di 10, per 10 meno…)."],["q4","So che 3 × 7 e 7 × 3 danno lo stesso risultato."],["q5","Ho aiutato il mio equipaggio."]];
+const VQ=[["q1","🏝️ So la regola di ogni isola: salti di 2, di 3, di 4…"],["q2","⚡ Ricordo le tabelline senza contare sulle dita."],["q3","💡 Uso i trucchi delle guide (il doppio, la metà, per 10)."],["q4","🔄 So che 3 × 7 e 7 × 3 fanno lo stesso risultato."],["q5","💪 Quando sbaglio non mi arrendo e riprovo."]];
 const LVV=[[1,"Ci provo ancora"],[2,"Ci sono quasi"],[3,"Ci sono!"]];
 const LIKES=["Il sentiero dei salti","Il ponte di corda","La corsa dei venti","Il tesoro"];
 const stairs=v=>{let h='<svg viewBox="0 0 34 26" aria-hidden="true">';for(let i=1;i<=3;i++){const ht=6+i*6;h+=`<rect x="${(i-1)*12}" y="${26-ht}" width="10" height="${ht}" rx="2" fill="currentColor" opacity="${i<=v?1:.22}"/>`}return h+"</svg>"};
@@ -805,5 +805,6 @@ renderBoard();
 openGate();
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>

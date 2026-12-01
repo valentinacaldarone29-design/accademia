@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1201a">
-<link rel="stylesheet" href="land.css?v=1201a">
+<link rel="stylesheet" href="cuccioli.css?v=1201c">
+<link rel="stylesheet" href="land.css?v=1201c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* esperimenti */
@@ -183,7 +183,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1201a"></script>
+<script src="cuccioli.js?v=1201c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -367,7 +367,7 @@ L.init({
     {id:"detective",n:"Detective della Materia",d:"Almeno 7 su 8 in tutte le indagini e i tre esperimenti",ok:S=>["materia","materiali","origine","organica","rifiuti"].every(k=>n7(S,k))&&Object.keys(S.exp).length>=3},
     {id:"riflessivo",n:"Detective riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["So spiegare che cos'è la materia: occupa spazio e ha un peso (anche l'aria!).","So riconoscere che cosa è materia e che cosa non lo è.","So dire di che materiale è fatto un oggetto.","So dire se una sostanza è naturale o artificiale.","So distinguere la materia organica da quella inorganica.","So mettere i rifiuti nel bidone giusto.","Ho collaborato con la mia squadra di detective."],
+  vq:["⚖️ So che la materia occupa spazio e ha un peso (anche l'aria!).", "🔍 So dire se una cosa è materia oppure no.", "🪵 So dire di che materiale è fatto un oggetto.", "🌿 So distinguere ciò che è naturale da ciò che è artificiale.", "🍎 So distinguere la materia organica da quella inorganica.", "♻️ So mettere i rifiuti nel bidone giusto."],
   likes:["Materia o no?","Gli esperimenti","Che materiale è?","Naturale o artificiale?","Organica o inorganica?","Nel bidone giusto"],
   imprevisti:[["Blackout!","Si spengono le luci (per finta): la prossima risposta si dà solo a gesti."],["Indizio doppio","La prossima risposta giusta vale due timbri per la squadra."],["Detective muto","Il portavoce cambia: parla il compagno più silenzioso della squadra."],["Prova del peso","Tutti prendono in mano due oggetti e dicono quale pesa di più, poi si controlla con la bilancia."],["Caccia lampo","In 30 secondi ogni squadra tocca un oggetto di metallo, uno di legno e uno di plastica."],["Scambio di squadra","Il segretario di ogni squadra passa alla squadra vicina per la prossima prova."]],
   onEnter:()=>{},
@@ -375,5 +375,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1201a"></script>
+<script src="land.js?v=1201c"></script>
+<script src="valuta.js?v=1201c"></script>
 </body></html>
