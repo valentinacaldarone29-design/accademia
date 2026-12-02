@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202a">
-<link rel="stylesheet" href="land.css?v=1202a">
+<link rel="stylesheet" href="cuccioli.css?v=1202b">
+<link rel="stylesheet" href="land.css?v=1202b">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori della geometria: blu righello, arancio compasso */
@@ -47,6 +47,47 @@
 .angctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .angctl button{min-width:64px;min-height:54px;font-size:22px}
 .tabs a .ti{margin-right:4px}
+/* il gioco */
+.lvls{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.gtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}
+.gtop .pill{padding:6px 14px;border-radius:99px;background:var(--gb-soft);color:var(--gb-d);font:700 17px var(--font-display)}
+.gstage{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px) and (orientation:landscape){.gstage{grid-template-columns:minmax(0,1fr) 260px;align-items:start}}
+.campo{position:relative}
+.campo svg{width:100%;height:auto;max-height:62vh;display:block;margin:0 auto;border-radius:18px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;box-shadow:0 4px 0 #C9A66A}
+.campo .hit{fill:none;stroke:transparent;stroke-width:38;pointer-events:stroke}
+.campo .ln{transition:filter .2s,stroke-width .2s}
+.campo .ln.sel{stroke-width:11}
+.campo .ln.glow{filter:drop-shadow(0 0 7px #2E9E5B) drop-shadow(0 0 3px #2E9E5B);stroke-width:10}
+.campo .ln.lava{stroke:#E5484D!important;stroke-width:12;stroke-dasharray:14 8}
+.cmdbox{display:grid;gap:10px;justify-items:center;text-align:center;padding:14px;border-radius:22px;background:var(--surface);border:3px solid var(--gb)}
+.cmd{margin:0;font:700 clamp(24px,3.2vw,34px)/1.15 var(--font-display);color:var(--gb-d);text-wrap:balance}
+.count{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:var(--go);color:#fff;font:700 64px/1 var(--font-display);box-shadow:0 6px 0 #C4621A}
+.count.small{font-size:24px;text-align:center;line-height:1.1}
+.count.zero{background:#2E9E5B;box-shadow:0 6px 0 #1E7A45}
+@keyframes beat{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.count.beat{animation:beat .35s ease-out}
+@media (prefers-reduced-motion:reduce){.count.beat{animation:none}}
+.impb{padding:8px 14px;border-radius:14px;background:#FFE3E3;color:#8E1F24;font-weight:700}
+.gfb{padding:12px 14px;border-radius:16px;display:grid;gap:4px;text-align:left;width:100%}
+.gfb b{font:700 20px var(--font-display)}
+.gfb.ok{background:var(--good-soft);border:2px solid #2E9E5B}
+.gfb.ko{background:#FFECEC;border:2px solid #E5484D}
+.voice{min-height:44px}
+/* scheda 3-2-1 */
+.lchips{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.lchip{display:grid;gap:4px;justify-items:center;padding:10px;border-radius:16px;border:3px solid var(--line);background:var(--surface);cursor:pointer;font:700 16px var(--font-display);color:var(--ink);min-height:44px}
+.lchip .gsv{max-width:120px}
+.lchip[aria-pressed=true]{border-color:var(--gb);background:var(--gb-soft)}
+.wr{display:grid;gap:6px;margin-top:10px}
+.wr label{font-weight:700}
+.wr textarea,.wr input{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--gb);padding:10px 12px;font:400 19px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#fff}
+.wr textarea{min-height:90px}
+.starts{display:flex;flex-wrap:wrap;gap:8px}
+.starts button{border:1.5px solid var(--line);background:var(--surface2);border-radius:99px;padding:6px 12px;min-height:44px;font:700 15px var(--font-display);cursor:pointer;color:var(--ink)}
+.big3{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font:700 28px/1 var(--font-display);margin-right:8px;vertical-align:middle}
+.mys{display:grid;gap:8px;margin-top:10px}
+.mys li{padding:8px 12px;border-radius:12px;background:var(--surface2)}
 </style>
 <link rel="stylesheet" href="gioco.css?v=1">
 </head><body>
@@ -80,11 +121,13 @@
     <a href="#linee"><span class="ti" aria-hidden="true">〰️</span>Le linee</a>
     <a href="#rette"><span class="ti" aria-hidden="true">📏</span>Parti di retta</a>
     <a href="#posrette"><span class="ti" aria-hidden="true">✖️</span>Tipi di retta</a>
+    <a href="#palestra"><span class="ti" aria-hidden="true">⏱️</span>Gioco 3, 2, 1</a>
     <a href="#angoli"><span class="ti" aria-hidden="true">📐</span>Angoli</a>
     <a href="#poligoni"><span class="ti" aria-hidden="true">🔷</span>Poligoni</a>
     <a href="#misure"><span class="ti" aria-hidden="true">🟦</span>Perimetro e area</a>
     <a href="#simmetria"><span class="ti" aria-hidden="true">🦋</span>Simmetria</a>
     <a href="#solidi"><span class="ti" aria-hidden="true">🧊</span>Solidi</a>
+    <a href="#scheda321"><span class="ti" aria-hidden="true">✏️</span>Scheda 3-2-1</a>
     <a href="#valuta"><span class="ti" aria-hidden="true">🪞</span>Come è andata?</a>
   </div></div>
 </nav>
@@ -129,6 +172,11 @@
       <div class="imp" id="imp"><b>Pronti a esplorare?</b><span>Ogni imprevisto cambia le regole per un minuto.</span></div>
       <div class="row"><button class="btn" id="draw" type="button">Pesca un imprevisto</button></div></div>
   </div>
+  <div class="panel"><p class="eyebrow">In palestra · 3, 2, 1… sulle linee!</p><h3>Il gioco della palestra e la scheda 3-2-1</h3>
+    <ul class="tight">
+      <li><b>Gioco 3, 2, 1:</b> il pavimento della palestra visto dall'alto. Appare (e si sente) un comando, parte il conto alla rovescia e prima dello zero bisogna toccare il punto giusto: linee dritte, curve, spezzate, miste, aperte e chiuse, regioni, retta, semiretta, segmento, incroci, parallele e perpendicolari. Tre livelli da 10 comandi; nel livello Campione ci sono gli imprevisti. In modalità maestra si gioca alla LIM senza stelle.</li>
+      <li><b>Scheda 3-2-1:</b> a fine lezione ogni bambino sceglie 3 linee trovate, scrive 2 cose imparate e 1 domanda (una stella al giorno). Le trovi nei Risultati, foglio «Il Regno della Geometria»: le domande sono l'aggancio della lezione dopo.</li>
+    </ul></div>
   <div class="panel"><p class="eyebrow">Variante di movimento</p><h3>Geometria in palestra</h3>
     <ul class="tight">
       <li><b>Le linee con la corda:</b> a squadre si forma con una corda la linea chiamata dalla maestra (chiusa, spezzata, curva aperta…).</li>
@@ -197,6 +245,11 @@
 </section>
 
 <!-- ANGOLI -->
+<!-- GIOCO 3, 2, 1 SULLE LINEE -->
+<section class="view" id="sec-palestra" hidden data-lp="off">
+  <div class="panel" id="game"></div>
+</section>
+
 <section class="view" id="sec-angoli" data-lp="on" hidden>
   <div class="panel" data-lpt="Scopri gli angoli">
     <p class="eyebrow">Scopri</p>
@@ -288,6 +341,30 @@
 </section>
 
 <!-- VALUTAZIONE -->
+<!-- SCHEDA 3-2-1 -->
+<section class="view" id="sec-scheda321" hidden data-lp="on">
+  <div class="panel" data-lpt="3 linee">
+    <h2><span class="big3" style="background:#2F6FDE">3</span>linee che ho trovato intorno a me</h2>
+    <p class="lead">Tocca 3 linee che hai visto oggi, in palestra o in classe.</p>
+    <div class="lchips" id="s-lines"></div>
+    <div class="wr"><label for="s-dove">Dove le hai viste? (se vuoi)</label><input id="s-dove" type="text" maxlength="120" autocomplete="off"></div>
+  </div>
+  <div class="panel" data-lpt="2 cose imparate">
+    <h2><span class="big3" style="background:#F2862E">2</span>cose che ho imparato</h2>
+    <p class="lead">Scrivi due cose nuove che hai imparato oggi.</p>
+    <div class="wr"><label for="s-i1">Prima cosa</label><div class="starts" data-for="s-i1"><button type="button">Ho imparato che</button><button type="button">Adesso so che</button></div><textarea id="s-i1" maxlength="240"></textarea></div>
+    <div class="wr"><label for="s-i2">Seconda cosa</label><div class="starts" data-for="s-i2"><button type="button">Ho scoperto che</button><button type="button">Il segmento</button><button type="button">La retta</button></div><textarea id="s-i2" maxlength="240"></textarea></div>
+  </div>
+  <div class="panel" data-lpt="1 domanda">
+    <h2><span class="big3" style="background:#2E9E5B">1</span>domanda o curiosità</h2>
+    <p class="lead">Che cosa vorresti sapere sulla geometria?</p>
+    <div class="wr"><label for="s-q">La mia domanda</label><div class="starts" data-for="s-q"><button type="button">Vorrei sapere</button><button type="button">Perché</button><button type="button">Che cosa succede se</button></div><textarea id="s-q" maxlength="240"></textarea></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="s-send" type="button">Consegna la scheda</button></div>
+    <div id="s-fb" aria-live="polite"></div>
+    <div id="s-old"></div>
+  </div>
+</section>
+
 <section class="view" id="sec-valuta" hidden>
   <div class="panel">
     <p class="eyebrow">Scheda di autovalutazione</p>
@@ -307,7 +384,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202a"></script>
+<script src="cuccioli.js?v=1202b"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -600,9 +677,245 @@ function renderAng(){
     miss("Costruisci l'angolo");$("#ab-fb").innerHTML=L.fb("bad",`Questo è un angolo ${t}.`,[{acuto:"L'angolo acuto è più chiuso dell'angolo retto.",retto:"L'angolo retto è come l'angolo di un foglio: compare il quadratino.",ottuso:"L'angolo ottuso è più aperto del retto, ma i lati non sono in fila.",piatto:"Nell'angolo piatto i due lati sono in fila, sulla stessa retta."}[AB.want]])});
 }
 
+/* ========== Il gioco 3, 2, 1 sulle linee e la scheda 3-2-1 (in un blocco a parte: ha i suoi disegni) ========== */
+const P321=(function(){
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const B="#2F6FDE",O="#F2862E",G="#2E9E5B",K="#1D3640",R="#D2325F",V="#7A3FB0";
+const sv=(inner,w,h)=>`<svg class="gsv" viewBox="0 0 ${w||120} ${h||80}" aria-hidden="true">${inner}</svg>`;
+const st=(c,w)=>`fill="none" stroke="${c||B}" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"`;
+const pa=(d,c,w)=>`<path d="${d}" ${st(c,w)}/>`;
+const dot=(x,y,c,r)=>`<circle cx="${x}" cy="${y}" r="${r||5}" fill="${c||K}"/>`;
+function head(x,y,a,c,s,w){s=s||11;const f=v=>v.toFixed(1),p1=[x-s*Math.cos(a-.55),y-s*Math.sin(a-.55)],p2=[x-s*Math.cos(a+.55),y-s*Math.sin(a+.55)];return `<polyline points="${f(p1[0])},${f(p1[1])} ${f(x)},${f(y)} ${f(p2[0])},${f(p2[1])}" ${st(c,w)}/>`}
+/* retta, semiretta, segmento tra due punti */
+function tratto(type,x1,y1,x2,y2,c,w,s){
+  const a=Math.atan2(y2-y1,x2-x1);let h=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${st(c,w)}/>`;
+  if(type==="seg")h+=dot(x1,y1,K,s?s/2:5)+dot(x2,y2,K,s?s/2:5);
+  if(type==="sem")h+=dot(x1,y1,K,s?s/2:5)+head(x2,y2,a,c,s,w);
+  if(type==="ret")h+=head(x2,y2,a,c,s,w)+head(x1,y1,a+Math.PI,c,s,w);
+  return h;
+}
+
+const PIC={
+  dritta:sv(pa("M15 60 L105 20")),curva:sv(pa("M10 60 C 35 5, 85 5, 110 60")),
+  spezzata:sv(pa("M10 60 L32 20 L54 60 L76 20 L98 60 L110 40")),mista:sv(pa("M10 60 L50 60 C 70 60, 70 20, 95 20 L112 20")),
+  aperta:sv(pa("M15 60 C 20 10, 70 10, 70 40 S 105 70, 108 25")),chiusa:sv(`<ellipse cx="60" cy="40" rx="42" ry="28" ${st()}/>`),
+  regioni:sv(`<rect x="2" y="2" width="116" height="76" rx="8" fill="#FFEBD9"/><ellipse cx="60" cy="40" rx="34" ry="24" fill="#E4EEFF" ${st(B)}/><text x="60" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="${K}">dentro</text><text x="18" y="16" font-size="11" font-weight="700" fill="${K}">fuori</text>`),
+  segmento:sv(tratto("seg",18,40,102,40)),semiretta:sv(tratto("sem",18,40,108,40)),retta:sv(tratto("ret",10,40,110,40)),
+  incrocio:sv(pa("M20 15 L100 65")+pa("M20 65 L100 15",O)+dot(60,40,R,6)),
+  parallele:sv(pa("M12 28 L108 28")+pa("M12 54 L108 54",O)),
+  perpendicolari:sv(pa("M60 8 L60 72")+pa("M20 40 L100 40",O)+`<rect x="60" y="28" width="12" height="12" fill="none" stroke="${R}" stroke-width="2"/>`)
+};
+/* ---------- il gioco 3, 2, 1 sul campo ---------- */
+const F=[
+  {k:"per",n:"sul bordo del campo",d:"M30 30 H870 V490 H30 Z",c:"#FFFFFF",w:7,t:["spezzata","chiusa"]},
+  {k:"arco",n:"sull'arco",d:"M30 140 C 230 140, 230 380, 30 380",c:B,t:["curva","aperta"]},
+  {k:"crv",n:"sulla linea in piedi della croce",d:"M330 80 V240",c:O,t:["dritta","aperta","segmento"],dir:"v",ends:[[330,80],[330,240]]},
+  {k:"cro",n:"sulla linea sdraiata della croce",d:"M250 160 H410",c:O,t:["dritta","aperta","segmento"],dir:"h",ends:[[250,160],[410,160]]},
+  {k:"zig",n:"sullo slalom",d:"M235 300 L275 440 L315 300 L355 440 L395 300",c:V,t:["spezzata","aperta"]},
+  {k:"meta",n:"sulla linea di metà campo",d:"M450 30 V490",c:R,t:["dritta","aperta","segmento"],dir:"v"},
+  {k:"cer",n:"sul cerchio di centrocampo",d:"M395 260 a55 55 0 1 0 110 0 a55 55 0 1 0 -110 0",c:R,t:["curva","chiusa"]},
+  {k:"c1",n:"sulla prima corsia",d:"M530 100 H820",c:G,t:["dritta","aperta","segmento"],dir:"h",ends:[[530,100],[820,100]]},
+  {k:"c2",n:"sulla seconda corsia",d:"M530 150 H820",c:G,t:["dritta","aperta","segmento"],dir:"h",ends:[[530,150],[820,150]]},
+  {k:"ret",n:"sulla linea con due frecce",d:"M500 215 H840",c:B,t:["dritta","aperta","retta"],dir:"h",x:"ret"},
+  {k:"sem",n:"sulla linea con il pallino e la freccia",d:"M560 265 H840",c:B,t:["dritta","aperta","semiretta"],dir:"h",x:"sem"},
+  {k:"mis",n:"sullo scivolo",d:"M520 440 L620 440 L650 380 C 680 320, 780 320, 820 400",c:O,t:["mista","aperta"]}
+];
+const FK={};F.forEach(e=>FK[e.k]=e);
+const has=tag=>F.filter(e=>e.t.indexOf(tag)>=0).map(e=>e.k);
+const CROSS=[[330,160],[450,205],[450,315],[450,30],[450,490],[30,140],[30,380]];
+const CC=[450,260],CR=55;
+const CMD=[
+  {id:"curva",lv:1,t:"Su una linea curva!",ok:has("curva"),w:"Le linee curve sono l'arco e il cerchio: girano senza angoli."},
+  {id:"spez",lv:1,t:"Su una linea spezzata!",ok:has("spezzata"),w:"La spezzata è fatta di tratti dritti uniti: lo slalom e il bordo del campo."},
+  {id:"mista",lv:1,t:"Su una linea mista!",ok:has("mista"),w:"Lo scivolo è misto: ha pezzi dritti e un pezzo curvo."},
+  {id:"chiusa",lv:1,t:"Su una linea chiusa!",ok:has("chiusa"),w:"Una linea chiusa torna al punto di partenza: il bordo del campo e il cerchio."},
+  {id:"dritta",lv:1,t:"Su una linea dritta!",ok:has("dritta"),w:"Le linee dritte non curvano mai: la metà campo, le corsie, la croce e le linee con le frecce."},
+  {id:"dentro",lv:1,kind:"in",t:"Dentro la regione interna del cerchio!",w:"La regione interna è la parte dentro il confine del cerchio."},
+  {id:"confine",lv:1,t:"Sul confine del cerchio!",ok:["cer"],w:"Il confine è la linea del cerchio: divide la regione interna da quella esterna."},
+  {id:"fuori",lv:2,kind:"out",t:"Nella regione esterna del cerchio!",w:"La regione esterna è tutto quello che sta fuori dal cerchio (ma dentro il campo!)."},
+  {id:"aperta",lv:2,t:"Su una linea aperta!",ok:has("aperta"),w:"Le linee aperte non tornano al punto di partenza: tutte tranne il bordo e il cerchio."},
+  {id:"curvaAp",lv:2,t:"Su una linea curva e aperta!",ok:["arco"],w:"L'arco è curvo e non torna al punto di partenza."},
+  {id:"curvaCh",lv:2,t:"Su una linea curva e chiusa!",ok:["cer"],w:"Il cerchio è curvo e torna al punto di partenza."},
+  {id:"seg",lv:2,t:"Su un segmento!",ok:has("segmento"),w:"Il segmento ha un inizio e una fine: le corsie, la croce, la metà campo."},
+  {id:"semi",lv:2,t:"Su una semiretta!",ok:has("semiretta"),w:"La semiretta ha un'origine (il pallino) e va avanti all'infinito da una parte sola (la freccia)."},
+  {id:"retta",lv:2,t:"Su una retta!",ok:has("retta"),w:"La retta non ha né inizio né fine: le due frecce dicono che continua da tutte e due le parti."},
+  {id:"incr",lv:2,kind:"pt",t:"In un punto di incrocio!",w:"Il punto di incrocio è dove due linee si incontrano: al centro della croce o dove la metà campo taglia il cerchio."},
+  {id:"par",lv:3,kind:"two",rel:"par",t:"Su due linee parallele!",w:"Le parallele hanno la stessa direzione e non si incontrano mai, come i binari: per esempio le due corsie."},
+  {id:"perp",lv:3,kind:"two",rel:"perp",t:"Su due linee perpendicolari!",w:"Le perpendicolari si incrociano a squadra: sono le due linee della croce."}
+];
+const LV=[
+  {n:"Riscaldamento",d:"Linee dritte, curve, spezzate, miste, aperte e chiuse",emo:"🟢",sec:9,max:1},
+  {n:"Allenamento",d:"Anche retta, semiretta, segmento e incroci",emo:"🟠",sec:7,max:2},
+  {n:"Campione",d:"Più veloce, con parallele, perpendicolari e imprevisti",emo:"🔴",sec:5,max:3}
+];
+const IMP={turbo:["Turbo!","Il conto parte da 2: sbrigati!"],lava:["Linea di lava!","La linea tratteggiata rossa scotta: non toccarla!"],doppio:["Doppio punto!","Questo comando vale due punti."]};
+const ROUNDS=10,sf=sc=>sc>=9?3:sc>=7?2:sc>=5?1:0;
+let GM=null,VOICE=true;
+try{VOICE=localStorage.getItem("geometria-voce")!=="0"}catch(e){}
+function clearT(){if(GM&&GM.tm){GM.tm.forEach(clearTimeout);GM.tm=[]}}
+function later(f,ms){const id=setTimeout(f,ms);if(GM)GM.tm.push(id);return id}
+function stopGame(){clearT();try{CQ.stopSpeak()}catch(e){}GM=null}
+function gameMenu(){
+  stopGame();const S=L.state(),host=$("#game");
+  host.innerHTML=`<p class="eyebrow">Il gioco</p><h2>3, 2, 1… sulle linee!</h2>
+    <p class="lead">Leggi il comando. Prima dello zero tocca il punto giusto del campo. Allo zero sei una statua: si vede se hai indovinato!</p>
+    <div class="lvls">${LV.map((l,i)=>{const b=S.best["p"+(i+1)];return `<button class="set" type="button" data-lv="${i}"><span class="emo">${l.emo}</span><b>${esc(l.n)}</b><span>${esc(l.d)}</span><small>${l.sec} secondi · ${b!=null?"Record: "+b+" su "+ROUNDS+" · "+"★".repeat(sf(b))+"☆".repeat(3-sf(b)):"Non ancora giocato"}</small></button>`}).join("")}</div>
+    <div class="move" style="margin-top:14px"><b>Gioca in coppia</b><span>Uno tocca, l'altro fa l'ispettore e spiega perché la risposta è giusta. Alla partita dopo vi scambiate.</span></div>`;
+  $$("[data-lv]",host).forEach(b=>b.addEventListener("click",()=>startGame(+b.dataset.lv)));
+}
+function makeList(lv){
+  const pool=CMD.filter(c=>c.lv<=LV[lv].max),out=[];let bag=[];
+  while(out.length<ROUNDS){if(!bag.length)bag=L.shuffle(pool);const c=bag.shift();if(out.length&&out[out.length-1].id===c.id)continue;out.push(c)}
+  if(lv===2){["par","perp"].forEach((id,j)=>{if(!out.some(c=>c.id===id))out[3+j*4]=CMD.find(c=>c.id===id)})}
+  return out;
+}
+function startGame(lv){
+  stopGame();GM={lv,list:makeList(lv),i:0,ok:0,pts:0,res:[],tm:[],miss:[]};drawRound();
+  $("#game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function fieldSVG(){
+  let s=`<svg viewBox="0 0 900 520" id="fld" role="img" aria-label="Il pavimento della palestra visto dall'alto, con tante linee">`;
+  s+=`<rect x="0" y="0" width="900" height="520" rx="18" fill="#F1D6A0"/>`;
+  for(let y=26;y<520;y+=52)s+=`<line x1="0" y1="${y}" x2="900" y2="${y}" stroke="#E2C184" stroke-width="2"/>`;
+  F.forEach(e=>{s+=`<path class="ln" id="ln-${e.k}" d="${e.d}" ${st(e.c,e.w||6)}/>`});
+  F.forEach(e=>{if(e.ends)e.ends.forEach(p=>{s+=dot(p[0],p[1],K,7)})});
+  s+=dot(560,265,K,8)+head(840,265,0,B,22,6)+head(840,215,0,B,22,6)+head(500,215,Math.PI,B,22,6);
+  s+=`<g id="fx"></g>`;
+  F.forEach(e=>{s+=`<path class="hit" data-k="${e.k}" d="${e.d}"/>`});
+  return s+`<g id="mk" pointer-events="none"></g></svg>`;
+}
+function drawRound(){
+  clearT();const host=$("#game"),c=GM.list[GM.i],lvl=LV[GM.lv];
+  GM.sel=[];GM.pos=[];GM.phase="ready";GM.imp=null;GM.lava=null;
+  if(GM.lv===2&&(GM.i===2||GM.i===5||GM.i===8)){
+    const opts=["turbo","doppio"];if(!c.kind&&c.ok.length>=2)opts.push("lava","lava");GM.imp=pick(opts);
+    if(GM.imp==="lava")GM.lava=pick(c.ok);
+  }
+  const dots=GM.list.map((x,j)=>`<i class="${GM.res[j]===true?"ok":GM.res[j]===false?"ko":j===GM.i?"now":""}"></i>`).join("");
+  host.innerHTML=`<div class="gtop"><span class="pill">${esc(lvl.n)} · comando ${GM.i+1} di ${ROUNDS}</span><span class="pill">Punti: ${GM.pts}</span>
+</div>
+    <div class="dots" aria-label="Comando ${GM.i+1} di ${ROUNDS}">${dots}</div>
+    <div class="gstage">
+      <div class="campo">${fieldSVG()}</div>
+      <div class="cmdbox">
+        ${GM.imp?`<div class="impb">⚡ Imprevisto: ${esc(IMP[GM.imp][0])} ${esc(IMP[GM.imp][1])}</div>`:""}
+        <p class="cmd" id="g-cmd">${esc(c.t)}</p>
+        ${c.kind==="two"?`<p class="hint" style="margin:0">Tocca due linee.</p>`:""}
+        <div class="count small" id="g-count" aria-live="assertive">Pronti…</div>
+        <div id="g-fb" style="width:100%"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost voice" type="button" id="g-voice" aria-pressed="${VOICE}">${VOICE?"🔊 Voce sì":"🔇 Voce no"}</button><button class="btn ghost" type="button" id="g-exit">← Cambia livello</button></div>`;
+  $("#g-exit").addEventListener("click",gameMenu);
+  $("#g-voice").addEventListener("click",ev=>{VOICE=!VOICE;try{localStorage.setItem("geometria-voce",VOICE?"1":"0")}catch(e){}const b=ev.currentTarget;b.setAttribute("aria-pressed",VOICE);b.textContent=VOICE?"🔊 Voce sì":"🔇 Voce no";if(!VOICE)CQ.stopSpeak()});
+  if(GM.lava)$("#ln-"+GM.lava).classList.add("lava");
+  $("#fld").addEventListener("pointerdown",tap);
+  if(VOICE&&CQ.canSpeak)try{CQ.speak((GM.imp?IMP[GM.imp][0]+" ":"")+c.t.replace("!",""))}catch(e){}
+  const total=lvl.sec*1000*(c.kind==="two"?1.6:1)*(GM.imp==="turbo"?.66:1),beats=GM.imp==="turbo"?[2,1]:[3,2,1],step=total/beats.length;
+  later(()=>{GM.phase="count";beats.forEach((n,j)=>later(()=>{const el=$("#g-count");if(!el)return;el.className="count";void el.offsetWidth;el.classList.add("beat");el.textContent=n;CQ.tone([[520,.08]])},j*step));later(finish,total)},GM.imp?2200:1300);
+}
+function svgPt(e){const svg=$("#fld"),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=p.matrixTransform(m.inverse());return [q.x,q.y]}
+function tap(e){
+  if(!GM||GM.phase==="show")return;e.preventDefault();
+  const c=GM.list[GM.i],pt=svgPt(e);if(!pt)return;const hit=e.target.closest&&e.target.closest("[data-k]"),k=hit?hit.dataset.k:null;
+  if(c.kind==="two"){
+    if(!k)return;const j=GM.sel.indexOf(k);
+    if(j>=0){GM.sel.splice(j,1);GM.pos.splice(j,1)}else{GM.sel.push(k);GM.pos.push(pt);if(GM.sel.length>2){GM.sel.shift();GM.pos.shift()}}
+  }else{GM.sel=k?[k]:[];GM.pos=[pt]}
+  $$("#fld .ln").forEach(l=>l.classList.toggle("sel",GM.sel.indexOf(l.id.slice(3))>=0&&!c.kind));
+  if(c.kind==="two")$$("#fld .ln").forEach(l=>l.classList.toggle("sel",GM.sel.indexOf(l.id.slice(3))>=0));
+  $("#mk").innerHTML=GM.pos.map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="17" fill="${O}" stroke="#fff" stroke-width="5"/><circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="5" fill="#fff"/>`).join("");
+  CQ.tone([[880,.05]]);
+}
+const inField=p=>p[0]>34&&p[0]<866&&p[1]>34&&p[1]<486;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function judge(c){
+  const p=GM.pos[0];
+  if(c.kind&&c.kind!=="two"&&!p)return [false,"Non hai toccato il campo in tempo!"];
+  if(c.kind==="in")return p?dist(p,CC)<CR-4?[true]:[false,"Sei fuori dalla regione interna."]:[false];
+  if(c.kind==="out")return p?(!inField(p)?[false,"Sei uscito dal campo!"]:dist(p,CC)>CR+6?[true]:[false,"Sei dentro il cerchio o sul confine."]):[false];
+  if(c.kind==="pt")return p?(CROSS.some(x=>dist(x,p)<=38)?[true]:[false,"Lì non si incontrano due linee."]):[false];
+  if(c.kind==="two"){
+    if(GM.sel.length<2)return [false,"Dovevi toccare due linee."];
+    const a=FK[GM.sel[0]],b=FK[GM.sel[1]];
+    if(!a.dir||!b.dir)return [false,"Per parallele e perpendicolari servono due linee dritte."];
+    if(c.rel==="par")return a.dir===b.dir?[true]:[false,"Queste due linee si incrociano a squadra: sono perpendicolari!"];
+    const ok=(a.k==="crv"&&b.k==="cro")||(a.k==="cro"&&b.k==="crv");
+    return ok?[true]:a.dir===b.dir?[false,"Queste due linee sono parallele."]:[false,"Hanno direzioni a squadra, ma qui non si incrociano: cerca la croce."];
+  }
+  const k=GM.sel[0];
+  if(!k)return [false,p?"Non eri su nessuna linea: sei finito nel mare!":"Non hai toccato il campo in tempo!"];
+  if(GM.lava===k)return [false,"Ahi! Era la linea di lava!"];
+  return c.ok.indexOf(k)>=0?[true]:[false,"Eri "+FK[k].n+"."];
+}
+function finish(){
+  if(!GM)return;GM.phase="show";const c=GM.list[GM.i],[ok,why]=judge(c),S=L.state();
+  const cnt=$("#g-count");cnt.className="count zero beat";cnt.textContent="0";CQ.tone([[1320,.12],[1320,.25]]);
+  GM.res[GM.i]=ok;if(ok){GM.ok++;GM.pts+=GM.imp==="doppio"?2:1;L.ding()}else{L.buzz();GM.miss.push(c.t);S.err[c.t]=(S.err[c.t]||0)+1;L.save()}
+  /* mostra le risposte giuste */
+  const fx=$("#fx");
+  if(c.kind==="in"||c.kind==="out")fx.innerHTML=c.kind==="in"?`<circle cx="${CC[0]}" cy="${CC[1]}" r="${CR}" fill="rgba(46,158,91,.35)"/>`:`<path d="M30 30 H870 V490 H30 Z M395 260 a55 55 0 1 0 110 0 a55 55 0 1 0 -110 0 Z" fill="rgba(46,158,91,.25)" fill-rule="evenodd"/>`;
+  else if(c.kind==="pt")fx.innerHTML=CROSS.map(x=>`<circle cx="${x[0]}" cy="${x[1]}" r="13" fill="${G}" stroke="#fff" stroke-width="4"/>`).join("");
+  else{const good=c.kind==="two"?(c.rel==="perp"?["crv","cro"]:["c1","c2"]):c.ok.filter(k=>k!==GM.lava);good.forEach(k=>$("#ln-"+k).classList.add("glow"))}
+  const last=GM.i===ROUNDS-1;
+  $("#g-fb").innerHTML=`<div class="gfb ${ok?"ok":"ko"}"><b>${ok?(GM.imp==="doppio"?"Statua perfetta! Due punti!":"Statua perfetta!"):"Oh no!"+(why?" "+esc(why):"")}</b><span>${esc(c.w)}</span></div>
+    <div class="row" style="margin-top:10px;justify-content:center"><button class="btn" type="button" id="g-next">${last?"Vedi il risultato":"Prossimo comando ▶"}</button></div>`;
+  const nb=$("#g-next");nb.addEventListener("click",next);nb.focus({preventScroll:true});
+  if(ok)later(next,3200);
+}
+function next(){if(!GM||GM.phase!=="show")return;GM.phase="done";CQ.stopSpeak();if(GM.i===ROUNDS-1)endGame();else{GM.i++;drawRound()}}
+function endGame(){
+  clearT();const S=L.state(),key="p"+(GM.lv+1),sc=GM.ok,prev=S.best[key];
+  const gain=Math.max(0,sf(sc)-(prev!=null?sf(prev):0));
+  S.rounds[key]=(S.rounds[key]||0)+1;if(prev==null||sc>prev)S.best[key]=sc;L.save();
+  const miss=GM.miss.filter((v,i,a)=>a.indexOf(v)===i),lv=GM.lv;
+  $("#game").innerHTML=`<p class="eyebrow">${esc(LV[lv].n)} · fine partita</p><h2>Fischio finale!</h2>
+    ${L.fb(sc>=8?"good":"info",`${sc} comandi giusti su ${ROUNDS} · ${GM.pts} punti  ${"★".repeat(sf(sc))}${"☆".repeat(3-sf(sc))}`,[
+      gain?`Hai guadagnato ${gain} ${gain===1?"stella":"stelle"}!`:(prev!=null&&sc<=prev?`Il tuo record è ${S.best[key]} su ${ROUNDS}: prova a superarlo per altre stelle.`:"Riprova per conquistare le stelle."),
+      miss.length?"Da ripassare: "+miss.map(esc).join(" · "):"Nessun errore: sei una statua perfetta!"])}
+    <div class="move"><b>Sfida in movimento</b><span>Alzati: fai con le braccia una retta, una semiretta e un segmento. Poi cammina in punta di piedi su una linea vera della classe!</span></div>
+    <div class="row"><button class="btn" type="button" data-q="again">Gioca ancora</button>${lv<2&&sc>=7?`<button class="btn" type="button" data-q="up">Prova il livello ${esc(LV[lv+1].n)} ▶</button>`:""}<button class="btn ghost" type="button" data-q="exit">Scegli il livello</button></div>`;
+  $("[data-q=again]").addEventListener("click",()=>startGame(lv));
+  const up=$("[data-q=up]");if(up)up.addEventListener("click",()=>startGame(lv+1));
+  $("[data-q=exit]").addEventListener("click",gameMenu);
+  if(sc>=8)L.fanfare();
+  GM=null;if(gain)L.add(gain);else L.checkBadges();
+}
+
+/* ---------- scheda 3-2-1 ---------- */
+const LCH=[["dritta","Linea dritta"],["curva","Linea curva"],["spezzata","Linea spezzata"],["mista","Linea mista"],["aperta","Linea aperta"],["chiusa","Linea chiusa"],["segmento","Segmento"],["semiretta","Semiretta"],["retta","Retta"],["incrocio","Punto di incrocio"],["parallele","Parallele"],["perpendicolari","Perpendicolari"]];
+let D={l:[]};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)};
+function renderScheda(){
+  $("#s-lines").innerHTML=LCH.map(x=>`<button class="lchip" type="button" data-l="${x[0]}" aria-pressed="${D.l.indexOf(x[1])>=0}">${PIC[x[0]]}<span>${esc(x[1])}</span></button>`).join("");
+  $$("#s-lines [data-l]").forEach(b=>b.addEventListener("click",()=>{
+    const n=LCH.find(x=>x[0]===b.dataset.l)[1],j=D.l.indexOf(n);
+    if(j>=0)D.l.splice(j,1);else{if(D.l.length>=3){L.toast("Ne bastano 3! Togline una per sceglierne un'altra.");return}D.l.push(n)}
+    renderScheda();
+  }));
+  const S=L.state(),all=(S.extra.s321||[]).slice(-3).reverse();
+  $("#s-old").innerHTML=all.length?`<h3 style="margin-top:18px">Le mie ultime schede</h3><ul class="mys">${all.map(s=>`<li><b>${esc(s.d.split("-").reverse().join("/"))}</b> · ${esc(s.l.join(", "))}${s.q?`<br>Domanda: ${esc(s.q)}`:""}</li>`).join("")}</ul>`:"";
+}
+function sendScheda(){
+  const i1=$("#s-i1").value.trim(),i2=$("#s-i2").value.trim(),q=$("#s-q").value.trim(),miss=[];
+  if(D.l.length<3)miss.push("scegli 3 linee (pagina 1)");
+  if(i1.length<8||i2.length<8)miss.push("scrivi 2 cose che hai imparato (pagina 2)");
+  if(q.length<6)miss.push("scrivi la tua domanda");
+  if(miss.length){$("#s-fb").innerHTML=L.fb("info","Manca ancora qualcosa:",miss.map(esc));return}
+  const S=L.state(),list=S.extra.s321||[],d=today(),first=!list.some(s=>s.d===d);
+  list.push({d,l:D.l.slice(),dove:$("#s-dove").value.trim(),i:[i1,i2],q});S.extra.s321=list.slice(-20);S.extra.s321n=(S.extra.s321n||0)+1;L.save();
+  $("#s-fb").innerHTML=L.fb("good","Scheda consegnata!",[first?"Una stella per te. La maestra leggerà la tua domanda.":"Hai già preso la stella di oggi, ma la maestra leggerà anche questa scheda."]);
+  D={l:[]};["#s-i1","#s-i2","#s-q","#s-dove"].forEach(s=>{$(s).value=""});renderScheda();
+  if(first)L.add(1);else L.checkBadges();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".starts button");if(!b)return;const ta=document.getElementById(b.parentNode.dataset.for);if(!ta)return;ta.value=(ta.value.trim()?ta.value.trim()+" ":"")+b.textContent+" ";ta.focus()});
+
+return {menu:()=>{if(!GM)gameMenu()},stop:stopGame,scheda:renderScheda,send:sendScheda,reset:()=>{D={l:[]};const f=$("#s-fb");if(f)f.innerHTML=""}};
+})();
+
 L.init({
   key:"geometria-v1",col:"geometria",subj:"mat",src:"geometria",title:"Il Regno della Geometria",
-  tabs:["lezione","linee","rette","posrette","angoli","poligoni","misure","simmetria","solidi","valuta"],home:"linee",sets:SETS,
+  tabs:["lezione","linee","rette","posrette","palestra","angoli","poligoni","misure","simmetria","solidi","scheda321","valuta"],home:"linee",sets:SETS,
   badges:[
     {id:"linee",n:"Esperto di linee",d:"Almeno 7 su 8 in un gioco delle linee",ok:S=>(S.best.linee||0)>=7||(S.best.chiuse||0)>=7},
     {id:"rette",n:"Signore delle rette",d:"Almeno 7 su 8 in «Retta, semiretta o segmento?»",ok:S=>(S.best.tratti||0)>=7},
@@ -612,13 +925,19 @@ L.init({
     {id:"quadretti",n:"Mago dei quadretti",d:"3 figure misurate o costruite",ok:S=>(((S.extra||{}).pa||0)+((S.extra||{}).build||0))>=3},
     {id:"specchio",n:"Specchio magico",d:"2 figure simmetriche completate",ok:S=>((S.extra||{}).sim||0)>=2},
     {id:"solidi",n:"Costruttore di solidi",d:"Almeno 7 su 8 in un gioco dei solidi",ok:S=>(S.best.solidi||0)>=7||(S.best.rotola||0)>=7},
+    {id:"palestra",n:"Atleta delle linee",d:"Almeno 7 su 10 in un livello del gioco 3, 2, 1",ok:S=>Math.max(S.best.p1||0,S.best.p2||0,S.best.p3||0)>=7},
+    {id:"penna",n:"Penna d'oro",d:"Consegna una scheda 3-2-1",ok:S=>((S.extra||{}).s321n||0)>=1},
     {id:"riflessivo",n:"Geometra riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
   vq:["〰️ So riconoscere le linee: rette, curve, spezzate e miste.", "📏 So distinguere retta, semiretta e segmento.", "✖️ So riconoscere rette parallele, incidenti e perpendicolari.", "📐 So riconoscere gli angoli: acuto, retto, ottuso e piatto.", "🔷 So riconoscere un poligono e contare i suoi lati.", "🟩 So trovare perimetro e area contando i quadretti.", "🦋 So completare una figura simmetrica.", "🧊 So riconoscere i solidi negli oggetti di tutti i giorni."],
-  likes:["Le linee","Parti di retta","Tipi di retta","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi"],
+  likes:["Le linee","Parti di retta","Tipi di retta","Il gioco 3, 2, 1","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi","La scheda 3-2-1"],
   imprevisti:[["Geometria muta","Per un minuto si risponde solo con i gesti delle mani."],["Squadra al contrario","Chi tocca la risposta è il compagno che di solito spiega."],["Caccia in classe","Trovate in classe tre oggetti con un angolo retto prima che scada il minuto."],["Righello magico","Ogni risposta giusta vale il doppio per un minuto!"]],
-  onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=PG=null},
+  onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=PG=null;P321.reset()},
+  onLeave:()=>P321.stop(),
   onRoute:h=>{
+    if(h!=="palestra")P321.stop();
+    if(h==="palestra")P321.menu();
+    if(h==="scheda321")P321.scheda();
     if(h==="linee")L.sortChooser($("#sort-linee"),["linee","chiuse"]);
     if(h==="rette")L.sortChooser($("#sort-rette"),["tratti"]);
     if(h==="posrette"){renderPG();L.sortChooser($("#sort-pos"),["posizioni"]);L.sortChooser($("#sort-realta"),["realta"])}
@@ -629,9 +948,10 @@ L.init({
     if(h==="solidi")L.sortChooser($("#sort-solidi"),["solidi","rotola"]);
   }
 });
+$("#s-send").addEventListener("click",P321.send);
 renderScopri();
 })();
 </script>
-<script src="land.js?v=1202a"></script>
-<script src="valuta.js?v=1202a"></script>
+<script src="land.js?v=1202b"></script>
+<script src="valuta.js?v=1202b"></script>
 </body></html>

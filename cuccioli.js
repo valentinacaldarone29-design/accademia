@@ -42,15 +42,14 @@ C.GAMES=[
   {k:"suoni",by:"t1",t:"Suoni e Silenzi",s:"mus",href:"ritmo.html",d:"Il libro di Maestro Libero: leggi PA, SH, PO-O, TITTI e TEKETEKE, suona a tempo con il corpo e componi i tuoi ritmi."},
   {k:"verifica",by:"t1",t:"Verifica: le migliaia",s:"mat",href:"verifica.html",d:"La verifica sui numeri fino a 9999: leggere, scrivere, comporre, scomporre, confrontare e ordinare. Correzione automatica."},
   {k:"cervello",by:"t1",t:"La Palestra del Cervello",s:"mat",href:"cervello.html",d:"Hai finito prima? Sei sfide di numeri e logica a tre livelli: sequenze, piramidi, bilance magiche, indovinelli, Sudoku e bersagli."},
-  {k:"geometria",by:"t1",t:"Il Regno della Geometria",s:"mat",href:"geometria.html",d:"Linee, rette, angoli, poligoni, perimetro e area con i quadretti, simmetria e solidi. La maestra sceglie gli argomenti."},
-  {k:"sullelinee",by:"t1",t:"3, 2, 1… sulle linee!",s:"mat",href:"sullelinee.html",d:"Il gioco della palestra sul tablet: ascolta il comando, tocca la linea giusta prima dello zero. Con le carte delle linee e la scheda 3-2-1."},
+  {k:"geometria",by:"t1",t:"Il Regno della Geometria",s:"mat",href:"geometria.html",d:"Linee, rette, il gioco della palestra «3, 2, 1… sulle linee!», angoli, poligoni, perimetro e area con i quadretti, simmetria e solidi. La maestra sceglie gli argomenti."},
   {k:"problemi",by:"t1",t:"Gli Investigatori dei Problemi",s:"mat",href:"problemi.html",d:"Leggi il caso, trova dati e domanda, scegli l'operazione e risolvi. Con la domanda nascosta e i problemi da inventare."},
   {k:"specchio",by:"t1",t:"Lo Specchio Magico",s:"imp",href:"specchio.html",d:"A fine lezione, ogni giorno: ho capito? Come mi sono comportato? Mi è piaciuta? Una stella al giorno."},
   {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1202a";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1202b";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
