@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202d">
-<link rel="stylesheet" href="land.css?v=1202d">
+<link rel="stylesheet" href="cuccioli.css?v=1202e">
+<link rel="stylesheet" href="land.css?v=1202e">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--k:#E07A2E;--h:#2E8B57;--da:#D2325F;--u:#3D6FD6;--vk:#FFF1E4;--vh:#E6F6EC;--vda:#FDE8EE;--vu:#E7EEFC}
@@ -95,6 +95,12 @@
 <main class="wrap" hidden>
 
 <section class="view" id="sec-lezione" hidden>
+  <div class="panel" id="vedi-panel">
+    <p class="eyebrow">Le verifiche dei bambini</p>
+    <h2>Guarda la verifica di un alunno</h2>
+    <p>Tocca un nome: vedi tutte le sue risposte, con le caselle verdi (giuste) e rosse (sbagliate) e la soluzione sotto ogni errore. Puoi solo guardare: niente si modifica.</p>
+    <div class="row" id="vedi-list"><span class="hint">Carico le verifiche…</span></div>
+  </div>
   <div class="panel">
     <p class="eyebrow">Impostazioni</p>
     <h2>Dopo la consegna</h2>
@@ -142,7 +148,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202d"></script>
+<script src="cuccioli.js?v=1202e"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -168,7 +174,7 @@ const LEVELS=[[.91,"Avanzato"],[.76,"Intermedio"],[.6,"Base"],[0,"In via di prim
 /* ---------- versioni: completa, con meno esercizi (few), semplificata (simple) ---------- */
 const FULL={W1,W2,DET,T3,V3,S4,C5,C6,CR,DE,PS};let PROF="";
 const PROFN={"":"completa",few:"con meno esercizi",simple:"semplificata"};
-function myProf(){const v=V();if(v.sub&&v.prof!=null)return v.prof;return CQ.need&&CQ.need("simple")?"simple":CQ.need&&CQ.need("few")?"few":""}
+function myProf(){const v=V();if(v.sub&&v.prof!=null)return v.prof;if(VIEW)return VIEW._prof||"";return CQ.need&&CQ.need("simple")?"simple":CQ.need&&CQ.need("few")?"few":""}
 function applyProf(p){
   PROF=p;const F=FULL,cut=(a,n)=>a.slice(0,n);
   if(p==="simple"){W1=[];W2=cut(F.W2,3);DET=cut(F.DET,2);T3=cut(F.T3,3);V3=cut(F.V3,2);S4=cut(F.S4,1);C5=cut(F.C5,3);C6=cut(F.C6.filter(([x,y,z])=>z!=="="&&!/[k+]/.test(x+y)),4);CR=cut(F.CR,3);DE=cut(F.DE,3);PS=cut(F.PS,2)}
@@ -180,13 +186,14 @@ const split=w=>w.replace(/(mila|mille)(?=.)/,"$1 · ").replace(/(cento)(?=.)/,"$
 const dn=i=>MAXP.slice(0,i+1).filter(x=>x>0).length;
 
 /* ---------- stato ---------- */
-function V(){const s=L.state();if(!s.extra.ver)s.extra.ver={ans:{},sub:false};return s.extra.ver}
+let VIEW=null,VIEWN="",INDONE=0;
+function V(){if(VIEW)return VIEW;const s=L.state();if(!s.extra.ver)s.extra.ver={ans:{},sub:false};return s.extra.ver}
 let saveT=null;
-function put(id,v){const ver=V();if(ver.sub)return;ver.ans[id]=v;clearTimeout(saveT);saveT=setTimeout(()=>{ver.ts=Date.now();L.save()},700);progress()}
+function put(id,v){if(VIEW)return;const ver=V();if(ver.sub)return;ver.ans[id]=v;clearTimeout(saveT);saveT=setTimeout(()=>{ver.ts=Date.now();L.save()},700);progress()}
 const A=id=>{const v=V().ans[id];return v==null?"":String(v)};
 const num=v=>{v=String(v||"").replace(/[\s.'’,]/g,"");return /^\d+$/.test(v)?+v:null};
 const word=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"").replace(/oo/g,"o");
-const showSol=()=>!!(CQ.settings&&CQ.settings.verSol);
+const showSol=()=>!!(VIEW||(CQ.settings&&CQ.settings.verSol));
 
 /* ---------- correzione ---------- */
 function grade(){
@@ -252,6 +259,32 @@ function render(){
     <div class="line"><span data-read>il numero più piccolo di 4 cifre</span>${inp("sf_2","n","Il numero più piccolo di 4 cifre")}</div></div>`)+`
   <div class="panel" id="sendbox"><h2>Hai finito?</h2><p>Ricontrolla le risposte. Dopo la consegna non potrai più cambiarle.</p><div id="sendmsg"></div><div class="row"><button class="btn" type="button" id="send">Consegno la verifica</button></div></div>`;
   host.innerHTML=h;wire();progress();addAudio();
+  if(VIEW&&!INDONE){$$("#ver input.in").forEach(t=>t.disabled=true);$$("#ver .cmp button").forEach(b=>b.disabled=true);$$("#ver #sendbox").forEach(x=>x.remove());viewBanner("in corso: non ancora consegnata")}
+}
+/* ---------- la maestra guarda la verifica di un alunno (sola lettura) ---------- */
+function viewBanner(st){
+  const d=document.createElement("div");d.className="panel";d.style.cssText="border:3px solid var(--accent);background:var(--surface2)";
+  d.innerHTML=`<p class="eyebrow">Sola lettura · ${esc(st)}</p><h2 style="margin:0 0 6px">La verifica di ${esc(VIEWN)}</h2><p style="margin:0 0 10px">Versione ${esc(PROFN[PROF]||"completa")}.</p><div class="row"><button class="btn" type="button" id="vedi-back">← Torna all'elenco</button></div>`;
+  $("#ver").prepend(d);$("#vedi-back").addEventListener("click",()=>{VIEW=null;location.hash="#lezione"});
+  const rb=$("#reopen");if(rb)rb.remove();const ln=$('#ver a[href="#valuta"]');if(ln)ln.remove();
+}
+async function loadAll(){
+  const out={};
+  if(CQ.mode==="db"&&CQ.db){try{const snap=await CQ.db.collection("verifica").get();snap.docs.forEach(d=>{out[d.id]=d.data()})}catch(e){return null}}
+  else Object.keys(CQ.pupils||{}).forEach(id=>{try{const v=JSON.parse(localStorage.getItem("verifica-migliaia-v1:"+id)||"null");if(v)out[id]=v}catch(e){}});
+  return out;
+}
+async function vediList(){
+  const host=$("#vedi-list");if(!host)return;host.innerHTML='<span class="hint">Carico le verifiche…</span>';
+  const all=await loadAll();
+  if(!all){host.innerHTML='<span class="hint">Non riesco a leggere le verifiche. Controlla la connessione e riapri questa pagina.</span>';return}
+  const ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
+  host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],v=all[id]&&all[id].extra&&all[id].extra.ver;
+    const st=!v?"non iniziata":v.sub?`${v.score} / ${v.max||58}`:`in corso (${Object.keys(v.ans||{}).filter(k=>String(v.ans[k]).trim()!=="").length} risposte)`;
+    return `<button class="btn${v?"":" ghost"}" type="button" data-vedi="${esc(id)}"${v?"":" disabled"}><b>${esc(p.n)}</b>&nbsp;· ${esc(st)}</button>`}).join("")||'<span class="hint">Non ci sono ancora alunni.</span>';
+  $$("[data-vedi]",host).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vedi,v=all[id].extra.ver,p=CQ.pupils[id]||{};
+    VIEW=JSON.parse(JSON.stringify(v));VIEW._prof=p.simple?"simple":p.few?"few":"";VIEWN=p.n||"";
+    if(location.hash==="#verifica")render();else location.hash="#verifica"}));
 }
 /* ---------- audio per chi legge in stampatello maiuscolo ---------- */
 function audioOn(){try{const id=CQ.who&&CQ.who(),p=id&&CQ.pupils&&CQ.pupils[id];return !!((p&&(p.caps||p.audio))||(CQ.teacher&&CQ.teacher()))}catch(e){return false}}
@@ -302,7 +335,7 @@ function renderDone(){
     <div class="row"><a class="btn" href="#valuta">Compila «Come è andata?»</a><button class="btn ghost" type="button" id="reopen">Riapri la verifica (maestra)</button></div><div id="pinbox"></div></div>`;
   $("#ver").innerHTML=h;
   /* mostra le risposte corrette sotto, in sola lettura */
-  const keep=$("#ver").innerHTML;V().sub=false;const sub0=true;render();V().sub=sub0;
+  const keep=$("#ver").innerHTML;V().sub=false;const sub0=true;INDONE=1;render();INDONE=0;V().sub=sub0;
   const body=$("#ver").innerHTML;$("#ver").innerHTML=keep+body;
   $$("#ver #sendbox,#ver #prog").forEach(x=>x.remove());
   $$("#ver [data-a]").forEach(t=>{t.disabled=true;const r=g.R[t.dataset.a];if(!r)return;t.classList.add(r.ok?"ok":"ko");if(!r.ok&&sol&&!t.classList.contains("d")){const s=document.createElement("span");s.className="sol";s.textContent="→ "+r.sol;t.after(s)}});
@@ -310,6 +343,7 @@ function renderDone(){
   $$("#ver [data-pts]").forEach(p=>{const i=+p.dataset.pts;p.textContent=`${g.per[i]} / ${MAXP[i]}`;p.classList.add("done")});
   $$("#ver [data-say]").forEach(b=>b.addEventListener("click",()=>say(b.dataset.say)));
   addAudio();
+  if(VIEW){viewBanner("consegnata il "+new Date(V().at||Date.now()).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}));return}
   $("#reopen").addEventListener("click",()=>{
     const tm=CQ.teacher&&CQ.teacher();
     if(tm){reopen();return}
@@ -337,11 +371,11 @@ L.init({
   vq:["🔢 So leggere e scrivere i numeri fino a 9999.", "🧮 So mettere ogni cifra al posto giusto: migliaia, centinaia, decine, unità.", "🧩 So scomporre e ricomporre un numero.", "⚖️ So confrontare due numeri con >, < e =.", "📶 So mettere i numeri in ordine.", "😌 Durante la verifica sono rimasto calmo e concentrato."],
   likes:EXN,
   imprevisti:[["Nessun imprevisto","Durante la verifica si lavora in silenzio."]],
-  onRoute:h=>{if(h==="verifica")render();if(h==="lezione")solUI()},
+  onRoute:h=>{if(h!=="verifica")VIEW=null;if(h==="verifica")render();if(h==="lezione"){solUI();vediList()}},
   onEnter:()=>{},onLeave:()=>{}
 });
 })();
 </script>
-<script src="land.js?v=1202d"></script>
-<script src="valuta.js?v=1202d"></script>
+<script src="land.js?v=1202e"></script>
+<script src="valuta.js?v=1202e"></script>
 </body></html>

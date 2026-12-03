@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1202d">
+<link rel="stylesheet" href="cuccioli.css?v=1202e">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -463,7 +463,7 @@ details.fold>.fbody{padding:14px 18px 18px}
 </div>
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202d"></script>
+<script src="cuccioli.js?v=1202e"></script>
 <script src="stagioni.js"></script>
 <script>
 (function(){
@@ -887,9 +887,9 @@ function sheetDef(app){
   }else if(app==="verifica"){
     var QVF=["Leggo e scrivo i numeri", "Cifra al posto giusto", "Scompongo e compongo", "Confronto", "Ordino", "Calmo e concentrato"],EVF=[["Parole",6],["Cifre e dettato",10],["Valore posizionale",8],["Scompongo",10],["Compongo",5],["Confronto",8],["Ordino",11]];
     title="Verifica: le migliaia";
-    cols=[{k:"n",h:"Alunno"},{k:"stato",h:"Stato"},{k:"vers",h:"Versione"},{k:"punti",h:"Punti",num:1},{k:"liv",h:"Livello"}].concat(EVF.map(function(e,i){return {k:"e"+i,h:(i+1)+". "+e[0]+" (su "+e[1]+")",num:1}})).concat([{k:"bonus",h:"Sfida (su 3)",num:1},{k:"prima",h:"Tentativo precedente",num:1},{k:"quando",h:"Consegnata il"}]).concat(QVF.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Esercizio più facile"}]);
+    cols=[{k:"n",h:"Alunno"},{k:"stato",h:"Stato"},{k:"vers",h:"Versione"},{k:"punti",h:"Punti",num:1},{k:"max",h:"Su",num:1},{k:"liv",h:"Livello"}].concat(EVF.map(function(e,i){return {k:"e"+i,h:(i+1)+". "+e[0]+" (su "+e[1]+")",num:1}})).concat([{k:"bonus",h:"Sfida (su 3)",num:1},{k:"prima",h:"Tentativo precedente",num:1},{k:"quando",h:"Consegnata il"}]).concat(QVF.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Esercizio più facile"}]);
     rows=ids.map(function(id){var s=RES.verifica[id],r={n:P(id).n};if(!s){r._none=1;r.stato="non iniziata";return r}var v=(s.extra||{}).ver||{},pv=(s.extra||{}).verPrev||[],va=(s.valuta||{}).a||{};
-      r.stato=v.sub?"consegnata":"in corso";r.vers=v.sub?({simple:"semplificata",few:"meno esercizi"}[v.prof]||"completa"):"";r.punti=v.sub?v.score+" / "+(v.max||58):"";r.liv=v.sub?v.level:"";
+      r.stato=v.sub?"consegnata":"in corso";r.vers=v.sub?({simple:"semplificata",few:"meno esercizi"}[v.prof]||"completa"):"";r.punti=v.sub?v.score:"";r.max=v.sub?(v.max||58):"";r.liv=v.sub?v.level:"";
       EVF.forEach(function(e,i){var m=(v.maxp||[])[i];r["e"+i]=v.sub&&v.per?(m===0?"—":v.per[i]+(v.maxp?" / "+m:"")):""});r.bonus=v.sub?(v.bonus||0):"";r.prima=pv.length?pv[pv.length-1].score:"";r.quando=v.sub?fmtDate(v.at):"";
       QVF.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r._t=s.ts||0;return r});
     legend=QVF;
@@ -976,6 +976,7 @@ function viewResults(){
   if(RS.app==="atteggiamenti")h+='<p class="sec" style="margin-top:4px">Osservazioni</p><div class="subj" role="group" aria-label="Di chi">'+[["me","Le mie"],["all","Di tutte le maestre"]].map(function(x){return '<button class="sj" style="--c:var(--violet)" data-act="rswho" data-v="'+x[0]+'" aria-pressed="'+((RS.who||"me")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
   if(RS.app==="atteggiamenti")h+='<p class="sec" style="margin-top:4px">Periodo</p><div class="subj" role="group" aria-label="Periodo">'+ATTPER.map(function(x){return '<button class="sj" style="--c:var(--sun)" data-act="rsper" data-v="'+x[0]+'" aria-pressed="'+((RS.per||"tutto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p style="color:var(--muted);margin:0 0 10px">I punti che hai dato nel registro degli atteggiamenti, per ogni voce. Utile per le osservazioni e la valutazione del comportamento.</p>';
   if(RES.err)h+='<div class="warn">Non riesco a leggere tutti i risultati. Controlla la connessione.</div>';
+  if(RS.app==="verifica")h+='<div class="row" style="margin:0 0 12px"><a class="btn pri" href="verifica.html#lezione">Guarda le verifiche dei bambini, risposta per risposta</a></div>';
   if(!def.rows.length)h+='<p>Prima inserisci i nomi della classe.</p>';
   else{
     h+='<div class="rwrap"><table class="rtab"><thead><tr>'+def.cols.map(function(c){var on=RS.key===c.k;return '<th'+(c.num?' class="num"':'')+'><button type="button" data-act="rssort" data-v="'+c.k+'">'+esc(c.h)+(on?(RS.dir>0?' ▲':' ▼'):'')+'</button></th>'}).join("")+'</tr></thead><tbody>'+
