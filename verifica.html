@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202b">
-<link rel="stylesheet" href="land.css?v=1202b">
+<link rel="stylesheet" href="cuccioli.css?v=1202c">
+<link rel="stylesheet" href="land.css?v=1202c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--k:#E07A2E;--h:#2E8B57;--da:#D2325F;--u:#3D6FD6;--vk:#FFF1E4;--vh:#E6F6EC;--vda:#FDE8EE;--vu:#E7EEFC}
@@ -106,6 +106,7 @@
     <p class="eyebrow">Scheda attività · Matematica</p>
     <h2>Verifica digitale: le migliaia</h2>
     <dl class="facts">
+      <div><dt>Audio</dt><dd>Gli alunni che scrivono in stampatello maiuscolo trovano il pulsante 🔊 accanto a ogni consegna, ai numeri scritti in parole (esercizio 2), alle composizioni (esercizio 5) e alla sfida finale: la voce legge solo il testo, mai le risposte. In modalità maestra i pulsanti si vedono per controllarli.</dd></div>
       <div><dt>Che cosa verifica</dt><dd>I numeri fino a 9999: leggere e scrivere (in parole, in cifre, sotto dettato), valore posizionale con k h da u, scomporre e comporre, confrontare con &gt; &lt; =, ordinare, precedente e successivo.</dd></div>
       <div><dt>Come funziona</dt><dd>Il bambino entra con il suo codice e risponde direttamente sul tablet. Le risposte si salvano da sole mentre scrive, quindi si può riprendere da un altro dispositivo. Alla fine preme «Consegno»: la correzione è automatica e il risultato arriva nei Risultati del portale, foglio «Verifica: le migliaia».</dd></div>
       <div><dt>Il dettato</dt><dd>Nell'esercizio 2 ci sono quattro numeri da ascoltare con il tasto 🔊 (la voce del tablet). Se preferite dettarli voi: a) 1205 · b) 7050 · c) 3333 · d) 8008.</dd></div>
@@ -140,7 +141,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202b"></script>
+<script src="cuccioli.js?v=1202c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -211,7 +212,7 @@ function render(){
   let h=`<div class="panel"><p class="lead" style="margin:0">Leggi bene ogni consegna. Le risposte si salvano da sole. Quando hai finito tutto, controlla e premi <b>Consegno</b> in fondo.</p><div class="legend"><b>Ricorda:</b> ${kh("k")} migliaia ${kh("h")} centinaia ${kh("da")} decine ${kh("u")} unità · 1 k = 10 h = 100 da = 1000 u</div></div>
   <div class="progress" id="prog"><div class="bar"><i></i></div><small></small></div>`;
   h+=panel(0,`<p class="cons">Scrivi in parole ogni numero.</p><table class="vt"><tbody>${W1.map(([n],i)=>`<tr><td class="num">${n}</td><td>${inp("e1_"+i,"w","Il numero "+n+" in parole")}</td></tr>`).join("")}</tbody></table>`);
-  h+=panel(1,`<p class="cons">Scrivi in cifre ogni numero.</p><table class="vt"><tbody>${W2.map(([w],i)=>`<tr><td style="font-size:19px;font-weight:700;word-break:break-word">${w}</td><td style="width:160px">${inp("e2_"+i,"n",w+" in cifre")}</td></tr>`).join("")}</tbody></table>
+  h+=panel(1,`<p class="cons">Scrivi in cifre ogni numero.</p><table class="vt"><tbody>${W2.map(([w],i)=>`<tr><td style="font-size:19px;font-weight:700;word-break:break-word" data-read>${w}</td><td style="width:160px">${inp("e2_"+i,"n",w+" in cifre")}</td></tr>`).join("")}</tbody></table>
     <p class="cons" style="margin-top:16px"><b>Dettato.</b> Premi 🔊, ascolta il numero e scrivilo in cifre. Puoi ascoltarlo più volte.</p>
     <div class="dett">${DET.map((n,i)=>`<div><button class="say" type="button" data-say="${n}">🔊 ${"abcd"[i]})</button>${inp("e2d_"+i,"n","Dettato "+"abcd"[i])}</div>`).join("")}</div>`);
   h+=panel(2,`<p class="cons">Scrivi ogni numero nella tabella, una cifra per casella.</p>
@@ -221,7 +222,7 @@ function render(){
   h+=panel(3,`<p class="cons">Scomponi ogni numero in due modi. Esempio: 3482 = 3 k + 4 h + 8 da + 2 u = 3000 + 400 + 80 + 2. Se una cifra è 0 scrivi 0 oppure lascia vuoto.</p>
     ${S4.map((n,i)=>`<div class="line"><span>${n} =</span>${PL.map((p,j)=>`${inp(`e4k_${i}_${j}`,"d "+p,`${n}: quante ${["migliaia","centinaia","decine","unità"][j]}`,' maxlength="1"')}${kh(p)}${j<3?'<span class="op">+</span>':""}`).join("")}</div>
       <div class="line" style="margin-bottom:18px"><span>${n} =</span>${[0,1,2,3].map(j=>`${inp(`e4a_${i}_${j}`,"n",`${n} con l'addizione, parte ${j+1}`)}${j<3?'<span class="op">+</span>':""}`).join("")}</div>`).join("")}`);
-  h+=panel(4,`<p class="cons">Scrivi il numero che si forma. Attento: dove manca un ordine ci va lo zero!</p><table class="vt"><tbody>${C5.map(([t],i)=>`<tr><td style="font:700 22px var(--font-display)">${t} =</td><td style="width:160px">${inp("e5_"+i,"n",t)}</td></tr>`).join("")}</tbody></table>`);
+  h+=panel(4,`<p class="cons">Scrivi il numero che si forma. Attento: dove manca un ordine ci va lo zero!</p><table class="vt"><tbody>${C5.map(([t],i)=>`<tr><td style="font:700 22px var(--font-display)" data-read>${t} =</td><td style="width:160px">${inp("e5_"+i,"n",t)}</td></tr>`).join("")}</tbody></table>`);
   h+=panel(5,`<p class="cons">Tocca il segno giusto: &gt; maggiore, &lt; minore, = uguale. Parti sempre dalle migliaia.</p><table class="vt"><tbody>${C6.map(([x,y],i)=>`<tr><td class="num" style="text-align:right">${x}</td><td><div class="cmp" role="group" aria-label="Segno tra ${x} e ${y}" data-cmp="e6_${i}">${[">","<","="].map(s=>`<button type="button" data-s="${s}" aria-pressed="${A("e6_"+i)===s}">${s}</button>`).join("")}</div></td><td class="num">${y}</td></tr>`).join("")}</tbody></table>`);
   const seqUI=(pre,arr,sign)=>`<div class="pool">${arr.map(n=>`<span>${n}</span>`).join("")}</div><div class="line">${arr.map((x,j)=>`${inp(pre+j,"n",(j+1)+"° numero")}${j<arr.length-1?`<span class="op">${sign}</span>`:""}`).join("")}</div>`;
   h+=panel(6,`<p class="cons">Metti i numeri in ordine <b>crescente</b>, dal più piccolo al più grande.</p>${seqUI("e7c_",CR,"&lt;")}
@@ -232,10 +233,25 @@ function render(){
   h+=`<div class="panel ex"><span class="pts">bonus</span><h2><span class="n">★</span>Sfida finale</h2>
     <p class="cons"><b>Indovinello.</b> Ho 6 migliaia, 0 centinaia, 4 decine e 2 unità. Chi sono?</p>${inp("sf_0","n","Indovinello")}
     <p class="cons" style="margin-top:16px"><b>Le carte magiche.</b> Con le cifre 7, 0, 3, 9 (tutte, una volta sola) scrivi:</p>
-    <div class="line"><span>il numero più grande</span>${inp("sf_1","n","Il numero più grande")}</div>
-    <div class="line"><span>il numero più piccolo di 4 cifre</span>${inp("sf_2","n","Il numero più piccolo di 4 cifre")}</div></div>
+    <div class="line"><span data-read>il numero più grande</span>${inp("sf_1","n","Il numero più grande")}</div>
+    <div class="line"><span data-read>il numero più piccolo di 4 cifre</span>${inp("sf_2","n","Il numero più piccolo di 4 cifre")}</div></div>
   <div class="panel" id="sendbox"><h2>Hai finito?</h2><p>Ricontrolla le risposte. Dopo la consegna non potrai più cambiarle.</p><div id="sendmsg"></div><div class="row"><button class="btn" type="button" id="send">Consegno la verifica</button></div></div>`;
-  host.innerHTML=h;wire();progress();
+  host.innerHTML=h;wire();progress();addAudio();
+}
+/* ---------- audio per chi legge in stampatello maiuscolo ---------- */
+function audioOn(){try{const id=CQ.who&&CQ.who(),p=id&&CQ.pupils&&CQ.pupils[id];return !!((p&&p.caps)||(CQ.teacher&&CQ.teacher()))}catch(e){return false}}
+function spoken(el){const c=el.cloneNode(true);c.querySelectorAll(".cq-say,input,button,.cmp").forEach(x=>x.remove());
+  return c.textContent.replace(/(\d)\s*k\b/g,"$1 migliaia").replace(/(\d)\s*h\b/g,"$1 centinaia").replace(/(\d)\s*da\b/g,"$1 decine").replace(/(\d)\s*u\b/g,"$1 unità")
+    .replace(/\+/g," più ").replace(/=\s*$/,"").replace(/=\s*uguale/g,"uguale").replace(/=/g," uguale ").replace(/[<>·]|🔊/g," ").replace(/\s+/g," ").trim()}
+function addAudio(){
+  if(!CQ.canSpeak||!audioOn())return;
+  $$("#ver .cq-say.vaud").forEach(b=>b.remove());
+  $$("#ver .ex .cons,#ver [data-read]").forEach(el=>{
+    const b=document.createElement("button");b.type="button";b.className="cq-say vaud";b.setAttribute("aria-label","Ascolta");b.title="Ascolta";
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();CQ.speak(spoken(el),b)});
+    el.insertBefore(b,el.firstChild);
+  });
 }
 function ids(){return $$("#ver [data-a]").map(x=>x.dataset.a).concat($$("#ver [data-cmp]").map(x=>x.dataset.cmp))}
 const countable=i=>!i.startsWith("sf_")&&!i.startsWith("e4");
@@ -278,6 +294,7 @@ function renderDone(){
   $$("#ver [data-cmp]").forEach(c=>{const r=g.R[c.dataset.cmp];c.classList.add(r&&r.ok?"ok":"ko");c.querySelectorAll("button").forEach(b=>b.disabled=true);if(r&&!r.ok&&sol){const s=document.createElement("span");s.className="sol";s.textContent="→ "+r.sol;c.after(s)}});
   $$("#ver [data-pts]").forEach(p=>{const i=+p.dataset.pts;p.textContent=`${g.per[i]} / ${MAXP[i]}`;p.classList.add("done")});
   $$("#ver [data-say]").forEach(b=>b.addEventListener("click",()=>say(b.dataset.say)));
+  addAudio();
   $("#reopen").addEventListener("click",()=>{
     const tm=CQ.teacher&&CQ.teacher();
     if(tm){reopen();return}
@@ -310,6 +327,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1202b"></script>
-<script src="valuta.js?v=1202b"></script>
+<script src="land.js?v=1202c"></script>
+<script src="valuta.js?v=1202c"></script>
 </body></html>
