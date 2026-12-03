@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202f">
-<link rel="stylesheet" href="land.css?v=1202f">
+<link rel="stylesheet" href="cuccioli.css?v=1203a">
+<link rel="stylesheet" href="land.css?v=1203a">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori della geometria: blu righello, arancio compasso */
@@ -47,6 +47,18 @@
 .angctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .angctl button{min-width:64px;min-height:54px;font-size:22px}
 .tabs a .ti{margin-right:4px}
+.sfq{display:grid;gap:14px;justify-items:center;text-align:center}
+.sfq .pic{width:min(330px,80vw);background:var(--surface2);border-radius:18px;padding:10px}
+.sfq .pic .gsv{width:100%}
+.sfo{display:grid;gap:10px;width:100%;max-width:640px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.sfo button{min-height:56px;border-radius:16px;border:3px solid var(--line);background:var(--surface);font:700 20px var(--font-display);color:var(--ink);cursor:pointer;padding:8px 12px}
+.sfo button:hover{border-color:#2F6FDE}
+.sfo button.ok{border-color:#2E9E5B;background:var(--good-soft)}
+.sfo button.ko{border-color:#E5484D;background:#FFECEC}
+.sfo button:disabled{cursor:default}
+.sfcat{font:700 14px var(--font-display);color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.sftime{width:100%;max-width:640px;height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.sftime i{display:block;height:100%;background:#F2862E;transition:width .25s linear}
 /* il gioco */
 .lvls{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .gtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}
@@ -121,6 +133,7 @@
     <a href="#linee"><span class="ti" aria-hidden="true">〰️</span>Le linee</a>
     <a href="#rette"><span class="ti" aria-hidden="true">📏</span>Parti di retta</a>
     <a href="#posrette"><span class="ti" aria-hidden="true">✖️</span>Tipi di retta</a>
+    <a href="#sfida"><span class="ti" aria-hidden="true">🏆</span>Sfida delle linee</a>
     <a href="#palestra"><span class="ti" aria-hidden="true">⏱️</span>Gioco 3, 2, 1</a>
     <a href="#angoli"><span class="ti" aria-hidden="true">📐</span>Angoli</a>
     <a href="#poligoni"><span class="ti" aria-hidden="true">🔷</span>Poligoni</a>
@@ -245,6 +258,11 @@
 </section>
 
 <!-- ANGOLI -->
+<!-- SFIDA DELLE LINEE: tutti i tipi di linee mescolati -->
+<section class="view" id="sec-sfida" hidden data-lp="off">
+  <div class="panel" id="sfida"></div>
+</section>
+
 <!-- GIOCO 3, 2, 1 SULLE LINEE -->
 <section class="view" id="sec-palestra" hidden data-lp="off">
   <div class="panel" id="game"></div>
@@ -384,7 +402,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202f"></script>
+<script src="cuccioli.js?v=1203a"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -413,11 +431,14 @@ const LN={
 };
 
 /* ---------- rette ---------- */
-function seg3(kind){const ang=rnd(-25,25),cx=60,cy=40,L2=44,a=rad(ang),x1=cx-L2*Math.cos(a),y1=cy-L2*Math.sin(a),x2=cx+L2*Math.cos(a),y2=cy+L2*Math.sin(a);
-  let h=ln(x1,y1,x2,y2,B,3.5);
-  if(kind==="retta")h+=arrow(x2,y2,ang)+arrow(x1,y1,ang+180);
-  if(kind==="semiretta")h+=dot(x1,y1)+arrow(x2,y2,ang);
-  if(kind==="segmento")h+=dot(x1,y1)+dot(x2,y2);
+/* rette e semirette: il tratteggio alle estremità dice che la linea continua (come sul libro) */
+const dash=(x1,y1,x2,y2,c)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c||B}" stroke-width="3.5" stroke-dasharray="5 4"/>`;
+function seg3(kind){const ang=rnd(-25,25),cx=60,cy=40,a=rad(ang),P=k=>[cx+k*Math.cos(a),cy+k*Math.sin(a)];
+  const s0=kind==="retta"?-30:-44,s1=kind==="segmento"?44:30;let h=ln(...P(s0),...P(s1),B,3.5);
+  if(kind!=="segmento")h+=dash(...P(s1+4),...P(54));
+  if(kind==="retta")h+=dash(...P(s0-4),...P(-54));
+  if(kind!=="retta")h+=dot(...P(s0));
+  if(kind==="segmento")h+=dot(...P(s1));
   return sv(h)}
 function pos2(kind){const base=rnd(-20,20);let h="";
   if(kind==="parallele"){const a=rad(base),dx=Math.cos(a)*50,dy=Math.sin(a)*50,off=rnd(16,24);[-off,off].forEach(o=>{h+=ln(60-dx,40-dy+o,60+dx,40+dy+o)})}
@@ -485,9 +506,9 @@ function buildSets(){return {
   chiuse:{t:"Aperta o chiusa?",d:"La linea racchiude uno spazio?",ask:"La linea è aperta o chiusa?",emo:"⭕",n:8,move:"Linea chiusa: date la mano ai compagni vicini e fate un cerchio. Linea aperta: lasciate le mani!",
     bins:[BIN("aperta","Aperta",O,"ha un inizio e una fine"),BIN("chiusa","Chiusa",B,"racchiude uno spazio")],
     items:[].concat(it(LN.aperta,"Questa linea","aperta","Ha un inizio e una fine che non si toccano: è aperta.",5),it(LN.chiusa,"Questa linea","chiusa","Il punto di arrivo torna al punto di partenza: è chiusa e racchiude una regione.",5))},
-  tratti:{t:"Retta, semiretta o segmento?",d:"Guarda le frecce e i punti",ask:"Che cos'è?",emo:"📏",n:8,move:"Retta: allunga le braccia da tutte e due le parti. Semiretta: un braccio piegato e uno allungato. Segmento: tutti e due i pugni chiusi!",
+  tratti:{t:"Retta, semiretta o segmento?",d:"Guarda il tratteggio e i punti",ask:"Che cos'è?",emo:"📏",n:8,move:"Retta: allunga le braccia da tutte e due le parti. Semiretta: un braccio piegato e uno allungato. Segmento: tutti e due i pugni chiusi!",
     bins:[BIN("retta","Retta",B,"nessun inizio né fine"),BIN("semiretta","Semiretta",O,"un inizio, nessuna fine"),BIN("segmento","Segmento",R,"un inizio e una fine")],
-    items:[].concat(it(()=>seg3("retta"),"Questa linea","retta","Le frecce ai due lati dicono che continua all'infinito: è una retta.",4),it(()=>seg3("semiretta"),"Questa linea","semiretta","Ha un punto di inizio e una freccia: è una semiretta.",4),it(()=>seg3("segmento"),"Questa linea","segmento","Ha due punti, un inizio e una fine: è un segmento.",4))},
+    items:[].concat(it(()=>seg3("retta"),"Questa linea","retta","Il tratteggio ai due lati dice che continua all'infinito: è una retta.",4),it(()=>seg3("semiretta"),"Questa linea","semiretta","Ha un punto di inizio e il tratteggio da una parte sola: è una semiretta.",4),it(()=>seg3("segmento"),"Questa linea","segmento","Ha due punti, un inizio e una fine: è un segmento.",4))},
   posizioni:{t:"Parallele, incidenti o perpendicolari?",d:"Come stanno le due rette?",ask:"Come sono queste due rette?",emo:"✖️",n:8,move:"Fai con le braccia due rette parallele, poi incidenti e infine perpendicolari!",
     bins:[BIN("parallele","Parallele",B,"non si incontrano mai"),BIN("incidenti","Incidenti",O,"si incontrano in un punto"),BIN("perpendicolari","Perpendicolari",R,"si incontrano con 4 angoli retti")],
     items:[].concat(it(()=>pos2("parallele"),"Queste rette","parallele","Hanno sempre la stessa distanza: non si incontrano mai, sono parallele.",4),it(()=>pos2("incidenti"),"Queste rette","incidenti","Si incontrano in un punto, ma gli angoli non sono retti: sono incidenti.",4),it(()=>pos2("perpendicolari"),"Queste rette","perpendicolari","Si incontrano formando angoli retti (guarda il quadratino): sono perpendicolari.",4))},
@@ -677,6 +698,82 @@ function renderAng(){
     miss("Costruisci l'angolo");$("#ab-fb").innerHTML=L.fb("bad",`Questo è un angolo ${t}.`,[{acuto:"L'angolo acuto è più chiuso dell'angolo retto.",retto:"L'angolo retto è come l'angolo di un foglio: compare il quadratino.",ottuso:"L'angolo ottuso è più aperto del retto, ma i lati non sono in fila.",piatto:"Nell'angolo piatto i due lati sono in fila, sulla stessa retta."}[AB.want]])});
 }
 
+
+/* ========== SFIDA DELLE LINEE: domande miste su tutti i tipi di linee ========== */
+const SFW={"linea retta":"Va sempre dritta, senza curve né angoli.","linea curva":"Gira dolcemente, senza angoli.","linea spezzata":"È fatta di tratti dritti uniti uno dopo l'altro.","linea mista":"Ha pezzi dritti e pezzi curvi.",
+  aperta:"Non torna al punto di partenza.",chiusa:"Torna al punto di partenza.",semplice:"È chiusa e non si incrocia mai con sé stessa.",intrecciata:"È chiusa e si incrocia con sé stessa.",
+  "regione interna":"Il pallino è dentro il confine della linea chiusa.","regione esterna":"Il pallino è fuori dal confine.","sul confine":"Il pallino è proprio sulla linea chiusa.",
+  retta:"Il tratteggio ai due lati dice che continua all'infinito da tutte e due le parti.",semiretta:"Ha un'origine (il pallino) e il tratteggio da una parte sola.",segmento:"Ha due estremi: un inizio e una fine.",
+  verticale:"Va dall'alto verso il basso, come un palo.",orizzontale:"È sdraiata, come la linea dell'orizzonte.",obliqua:"È inclinata: né in piedi né sdraiata.",
+  parallele:"Non si incontrano mai, come i binari del treno.",incidenti:"Si incrociano in un punto, ma non a squadra.",perpendicolari:"Si incrociano a squadra e formano 4 angoli retti."};
+function regPic(where){const cx=60,cy=40,rx=40,ry=27;let p;
+  if(where==="sul confine"){const t=rad(pick([30,150,210,330,90,270]));p=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]}
+  else if(where==="regione interna")p=[cx+rnd(-18,18),cy+rnd(-9,9)];
+  else p=pick([[10,8],[112,10],[108,74],[12,72],[60,76]]);
+  return sv(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${B}" stroke-width="4"/>`+`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="${R}"/>`)}
+function dirPic(k){let a=k==="verticale"?90+rnd(-3,3):k==="orizzontale"?rnd(-3,3):pick([rnd(25,60),rnd(120,155)]);a=rad(a);const dx=Math.cos(a)*48,dy=Math.sin(a)*34;return sv(ln(60-dx,40-dy,60+dx,40+dy))}
+const SFC=[
+  {c:"tipo",q:"Che tipo di linea è?",o:["linea retta","linea curva","linea spezzata","linea mista"],pic:k=>LN[k.split(" ")[1]](),easy:1},
+  {c:"aperta o chiusa",q:"La linea è aperta o chiusa?",o:["aperta","chiusa"],pic:k=>LN[k](),easy:1},
+  {c:"linee chiuse",q:"Questa linea chiusa è semplice o intrecciata?",o:["semplice","intrecciata"],pic:k=>LN[k](),easy:0},
+  {c:"regioni",q:"Dove si trova il pallino rosso?",o:["regione interna","regione esterna","sul confine"],pic:regPic,easy:1},
+  {c:"retta, semiretta, segmento",q:"Che cos'è?",o:["retta","semiretta","segmento"],pic:seg3,easy:1},
+  {c:"direzione",q:"Come è la linea?",o:["verticale","orizzontale","obliqua"],pic:dirPic,easy:1},
+  {c:"due rette",q:"Come sono le due rette?",o:["parallele","incidenti","perpendicolari"],pic:pos2,easy:0}
+];
+let SF=null;
+const sfEasy=()=>!!(CQ.need&&(CQ.need("few")||CQ.need("simple")));
+function sfStop(){if(SF&&SF.tm){clearInterval(SF.tm);SF.tm=null}}
+function sfMenu(){sfStop();SF=null;const S=L.state(),b1=S.best.sfida,b2=S.best.sfidaT,st=b=>b==null?"Non ancora giocata":`Record: ${b} su 10 · ${"★".repeat(sfStars(b))}${"☆".repeat(3-sfStars(b))}`;
+  $("#sfida").innerHTML=`<p class="eyebrow">La grande sfida</p><h2>La sfida delle linee</h2>
+  <p class="lead">${sfEasy()?8:12} domande tutte diverse su tutte le linee che conosci: dritte e curve, aperte e chiuse, regioni, rette, semirette, segmenti${CQ.need&&CQ.need("simple")?"":", parallele e perpendicolari"}. Pronto?</p>
+  <div class="lvls"><button class="set" type="button" data-sf="0"><span class="emo">🏆</span><b>Sfida normale</b><span>Pensa con calma a ogni risposta.</span><small>${st(b1)}</small></button>
+  <button class="set" type="button" data-sf="1"><span class="emo">⏱️</span><b>Sfida a tempo</b><span>${CQ.need&&CQ.need("simple")?25:15} secondi per ogni domanda!</span><small>${st(b2)}</small></button></div>
+  <div class="move" style="margin-top:14px"><b>Sfida a coppie</b><span>Giocate in due: uno risponde, l'altro deve dire perché la risposta è giusta usando la parola della geometria.</span></div>`;
+  $$("[data-sf]",$("#sfida")).forEach(b=>b.addEventListener("click",()=>sfStart(b.dataset.sf==="1")));
+}
+const sfStars=b=>b>=9?3:b>=7?2:b>=5?1:0;
+function sfStart(timed){
+  const simple=CQ.need&&CQ.need("simple"),n=sfEasy()?8:12,cats=SFC.filter(c=>!simple||c.easy);
+  let list=[];while(list.length<n)list=list.concat(L.shuffle(cats));list=L.shuffle(list.slice(0,n));
+  const qs=list.map(c=>{const ans=pick(c.o);return {c,ans,pic:c.pic(ans),opts:simple&&c.o.length>3?L.shuffle([ans].concat(L.shuffle(c.o.filter(x=>x!==ans)).slice(0,2))):c.o}});
+  SF={qs,i:0,ok:0,timed,sec:simple?25:15,tm:null,miss:[]};sfShow();$("#sfida").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function sfShow(){
+  sfStop();const q=SF.qs[SF.i],host=$("#sfida");
+  host.innerHTML=`<div class="dots" aria-label="Domanda ${SF.i+1} di ${SF.qs.length}">${SF.qs.map((x,j)=>`<i class="${x.res===true?"ok":x.res===false?"ko":j===SF.i?"now":""}"></i>`).join("")}</div>
+   <div class="sfq"><span class="sfcat">${esc(q.c.c)} · domanda ${SF.i+1} di ${SF.qs.length}</span>
+   <div class="pic">${q.pic}</div><p class="cons" style="font:700 24px var(--font-display);margin:0">${esc(q.c.q)}</p>
+   ${SF.timed?`<div class="sftime"><i id="sf-bar" style="width:100%"></i></div>`:""}
+   <div class="sfo">${q.opts.map(o=>`<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+   <div id="sf-fb" style="width:100%;max-width:640px"></div></div>
+   <div class="row"><button class="link" type="button" id="sf-exit">← Torna alla scelta</button></div>`;
+  $$("[data-o]",host).forEach(b=>b.addEventListener("click",()=>sfAnswer(b.dataset.o)));
+  $("#sf-exit").addEventListener("click",sfMenu);
+  if(SF.timed){const t0=Date.now(),T=SF.sec*1000;SF.tm=setInterval(()=>{const left=Math.max(0,T-(Date.now()-t0)),bar=$("#sf-bar");if(bar)bar.style.width=(left/T*100)+"%";if(left<=0)sfAnswer(null)},200)}
+}
+function sfAnswer(o){
+  if(!SF)return;const q=SF.qs[SF.i];if(q.res!==undefined)return;sfStop();
+  const ok=o===q.ans,S=L.state();q.res=ok;
+  $$("#sfida [data-o]").forEach(b=>{b.disabled=true;if(b.dataset.o===q.ans)b.classList.add("ok");else if(b.dataset.o===o)b.classList.add("ko")});
+  if(ok){SF.ok++;L.ding()}else{L.buzz();SF.miss.push(q.c.c);const k="Sfida: "+q.c.c;S.err[k]=(S.err[k]||0)+1;L.save()}
+  const last=SF.i===SF.qs.length-1;
+  $("#sf-fb").innerHTML=`<div class="gfb ${ok?"ok":"ko"}"><b>${ok?pick(["Giusto!","Esatto!","Bravo!","Perfetto!"]):o===null?"Tempo scaduto!":"Non è così."}</b><span>${ok?"":`La risposta giusta è <b>${esc(q.ans)}</b>. `}${esc(SFW[q.ans]||"")}</span></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" type="button" id="sf-next">${last?"Vedi il risultato":"Prossima domanda ▶"}</button></div>`;
+  const nb=$("#sf-next");nb.addEventListener("click",()=>{if(last)sfEnd();else{SF.i++;sfShow()}});nb.focus({preventScroll:true});
+}
+function sfEnd(){
+  const S=L.state(),key=SF.timed?"sfidaT":"sfida",n=SF.qs.length,sc=Math.round(SF.ok*10/n),prev=S.best[key],gain=Math.max(0,sfStars(sc)-(prev!=null?sfStars(prev):0));
+  S.rounds[key]=(S.rounds[key]||0)+1;if(prev==null||sc>prev)S.best[key]=sc;L.save();
+  const miss=SF.miss.filter((v,i,a)=>a.indexOf(v)===i),timed=SF.timed;
+  $("#sfida").innerHTML=`<p class="eyebrow">${timed?"Sfida a tempo":"Sfida normale"} · fine</p><h2>${SF.ok===n?"Maestro delle linee!":"Sfida completata!"}</h2>
+   ${L.fb(sc>=7?"good":"info",`${SF.ok} risposte giuste su ${n}  ${"★".repeat(sfStars(sc))}${"☆".repeat(3-sfStars(sc))}`,[gain?`Hai guadagnato ${gain} ${gain===1?"stella":"stelle"}!`:"Supera il tuo record per guadagnare altre stelle.",miss.length?"Da ripassare: "+miss.map(esc).join(" · "):"Nessun errore!"])}
+   <div class="move"><b>Pausa in movimento</b><span>Alzati e fai con le braccia: una linea verticale, una orizzontale, una obliqua, due parallele e due perpendicolari!</span></div>
+   <div class="row"><button class="btn" type="button" data-q="again">Gioca ancora</button><button class="btn ghost" type="button" data-q="exit">Torna alla scelta</button></div>`;
+  $("#sfida [data-q=again]").addEventListener("click",()=>sfStart(timed));$("#sfida [data-q=exit]").addEventListener("click",sfMenu);
+  if(SF.ok===n)L.fanfare();SF=null;if(gain)L.add(gain);else L.checkBadges();
+}
+
 /* ========== Il gioco 3, 2, 1 sulle linee e la scheda 3-2-1 (in un blocco a parte: ha i suoi disegni) ========== */
 const P321=(function(){
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -688,10 +785,13 @@ const dot=(x,y,c,r)=>`<circle cx="${x}" cy="${y}" r="${r||5}" fill="${c||K}"/>`;
 function head(x,y,a,c,s,w){s=s||11;const f=v=>v.toFixed(1),p1=[x-s*Math.cos(a-.55),y-s*Math.sin(a-.55)],p2=[x-s*Math.cos(a+.55),y-s*Math.sin(a+.55)];return `<polyline points="${f(p1[0])},${f(p1[1])} ${f(x)},${f(y)} ${f(p2[0])},${f(p2[1])}" ${st(c,w)}/>`}
 /* retta, semiretta, segmento tra due punti */
 function tratto(type,x1,y1,x2,y2,c,w,s){
-  const a=Math.atan2(y2-y1,x2-x1);let h=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${st(c,w)}/>`;
-  if(type==="seg")h+=dot(x1,y1,K,s?s/2:5)+dot(x2,y2,K,s?s/2:5);
-  if(type==="sem")h+=dot(x1,y1,K,s?s/2:5)+head(x2,y2,a,c,s,w);
-  if(type==="ret")h+=head(x2,y2,a,c,s,w)+head(x1,y1,a+Math.PI,c,s,w);
+  const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,P=k=>[x1+ux*k,y1+uy*k],q=v=>v.toFixed(1),cut=Math.min(26,L*.25);
+  const seg=(p,r,d)=>`<line x1="${q(p[0])}" y1="${q(p[1])}" x2="${q(r[0])}" y2="${q(r[1])}" ${st(c,w)}${d?' stroke-dasharray="5 4" stroke-linecap="butt"':""}/>`;
+  const s0=type==="ret"?cut:0,s1=type==="seg"?L:L-cut;let h=seg(P(s0),P(s1));
+  if(type!=="seg")h+=seg(P(s1+4),P(L),1);
+  if(type==="ret")h+=seg(P(s0-4),P(0),1);
+  if(type!=="ret")h+=dot(...P(0),K,s?s/2:5);
+  if(type==="seg")h+=dot(...P(L),K,s?s/2:5);
   return h;
 }
 
@@ -716,8 +816,8 @@ const F=[
   {k:"cer",n:"sul cerchio di centrocampo",d:"M395 260 a55 55 0 1 0 110 0 a55 55 0 1 0 -110 0",c:R,t:["curva","chiusa"]},
   {k:"c1",n:"sulla prima corsia",d:"M530 100 H820",c:G,t:["dritta","aperta","segmento"],dir:"h",ends:[[530,100],[820,100]]},
   {k:"c2",n:"sulla seconda corsia",d:"M530 150 H820",c:G,t:["dritta","aperta","segmento"],dir:"h",ends:[[530,150],[820,150]]},
-  {k:"ret",n:"sulla linea con due frecce",d:"M500 215 H840",c:B,t:["dritta","aperta","retta"],dir:"h",x:"ret"},
-  {k:"sem",n:"sulla linea con il pallino e la freccia",d:"M560 265 H840",c:B,t:["dritta","aperta","semiretta"],dir:"h",x:"sem"},
+  {k:"ret",n:"sulla linea tratteggiata ai due lati",d:"M535 215 H805",c:B,t:["dritta","aperta","retta"],dir:"h",x:"ret"},
+  {k:"sem",n:"sulla linea con il pallino e il tratteggio",d:"M560 265 H805",c:B,t:["dritta","aperta","semiretta"],dir:"h",x:"sem"},
   {k:"mis",n:"sullo scivolo",d:"M520 440 L620 440 L650 380 C 680 320, 780 320, 820 400",c:O,t:["mista","aperta"]}
 ];
 const FK={};F.forEach(e=>FK[e.k]=e);
@@ -729,7 +829,7 @@ const CMD=[
   {id:"spez",lv:1,t:"Su una linea spezzata!",ok:has("spezzata"),w:"La spezzata è fatta di tratti dritti uniti: lo slalom e il bordo del campo."},
   {id:"mista",lv:1,t:"Su una linea mista!",ok:has("mista"),w:"Lo scivolo è misto: ha pezzi dritti e un pezzo curvo."},
   {id:"chiusa",lv:1,t:"Su una linea chiusa!",ok:has("chiusa"),w:"Una linea chiusa torna al punto di partenza: il bordo del campo e il cerchio."},
-  {id:"dritta",lv:1,t:"Su una linea dritta!",ok:has("dritta"),w:"Le linee dritte non curvano mai: la metà campo, le corsie, la croce e le linee con le frecce."},
+  {id:"dritta",lv:1,t:"Su una linea dritta!",ok:has("dritta"),w:"Le linee dritte non curvano mai: la metà campo, le corsie, la croce e le linee tratteggiate."},
   {id:"dentro",lv:1,kind:"in",t:"Dentro la regione interna del cerchio!",w:"La regione interna è la parte dentro il confine del cerchio."},
   {id:"confine",lv:1,t:"Sul confine del cerchio!",ok:["cer"],w:"Il confine è la linea del cerchio: divide la regione interna da quella esterna."},
   {id:"fuori",lv:2,kind:"out",t:"Nella regione esterna del cerchio!",w:"La regione esterna è tutto quello che sta fuori dal cerchio (ma dentro il campo!)."},
@@ -737,8 +837,8 @@ const CMD=[
   {id:"curvaAp",lv:2,t:"Su una linea curva e aperta!",ok:["arco"],w:"L'arco è curvo e non torna al punto di partenza."},
   {id:"curvaCh",lv:2,t:"Su una linea curva e chiusa!",ok:["cer"],w:"Il cerchio è curvo e torna al punto di partenza."},
   {id:"seg",lv:2,t:"Su un segmento!",ok:has("segmento"),w:"Il segmento ha un inizio e una fine: le corsie, la croce, la metà campo."},
-  {id:"semi",lv:2,t:"Su una semiretta!",ok:has("semiretta"),w:"La semiretta ha un'origine (il pallino) e va avanti all'infinito da una parte sola (la freccia)."},
-  {id:"retta",lv:2,t:"Su una retta!",ok:has("retta"),w:"La retta non ha né inizio né fine: le due frecce dicono che continua da tutte e due le parti."},
+  {id:"semi",lv:2,t:"Su una semiretta!",ok:has("semiretta"),w:"La semiretta ha un'origine (il pallino) e va avanti all'infinito da una parte sola (il tratteggio)."},
+  {id:"retta",lv:2,t:"Su una retta!",ok:has("retta"),w:"La retta non ha né inizio né fine: il tratteggio ai due lati dice che continua da tutte e due le parti."},
   {id:"incr",lv:2,kind:"pt",t:"In un punto di incrocio!",w:"Il punto di incrocio è dove due linee si incontrano: al centro della croce o dove la metà campo taglia il cerchio."},
   {id:"par",lv:3,kind:"two",rel:"par",t:"Su due linee parallele!",w:"Le parallele hanno la stessa direzione e non si incontrano mai, come i binari: per esempio le due corsie."},
   {id:"perp",lv:3,kind:"two",rel:"perp",t:"Su due linee perpendicolari!",w:"Le perpendicolari si incrociano a squadra: sono le due linee della croce."}
@@ -780,7 +880,8 @@ function fieldSVG(){
   for(let y=26;y<520;y+=52)s+=`<line x1="0" y1="${y}" x2="900" y2="${y}" stroke="#E2C184" stroke-width="2"/>`;
   F.forEach(e=>{s+=`<path class="ln" id="ln-${e.k}" d="${e.d}" ${st(e.c,e.w||6)}/>`});
   F.forEach(e=>{if(e.ends)e.ends.forEach(p=>{s+=dot(p[0],p[1],K,7)})});
-  s+=dot(560,265,K,8)+head(840,265,0,B,22,6)+head(840,215,0,B,22,6)+head(500,215,Math.PI,B,22,6);
+  const dsh=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${B}" stroke-width="6" stroke-dasharray="12 8"/>`;
+  s+=dot(560,265,K,8)+dsh(813,860,265)+dsh(813,860,215)+dsh(480,527,215);
   s+=`<g id="fx"></g>`;
   F.forEach(e=>{s+=`<path class="hit" data-k="${e.k}" d="${e.d}"/>`});
   return s+`<g id="mk" pointer-events="none"></g></svg>`;
@@ -916,7 +1017,7 @@ return {menu:()=>{if(!GM)gameMenu()},stop:stopGame,scheda:renderScheda,send:send
 
 L.init({
   key:"geometria-v1",col:"geometria",subj:"mat",src:"geometria",title:"Il Regno della Geometria",
-  tabs:["lezione","linee","rette","posrette","palestra","angoli","poligoni","misure","simmetria","solidi","scheda321","valuta"],home:"linee",sets:SETS,
+  tabs:["lezione","linee","rette","posrette","sfida","palestra","angoli","poligoni","misure","simmetria","solidi","scheda321","valuta"],home:"linee",sets:SETS,
   badges:[
     {id:"linee",n:"Esperto di linee",d:"Almeno 7 su 8 in un gioco delle linee",ok:S=>(S.best.linee||0)>=7||(S.best.chiuse||0)>=7},
     {id:"rette",n:"Signore delle rette",d:"Almeno 7 su 8 in «Retta, semiretta o segmento?»",ok:S=>(S.best.tratti||0)>=7},
@@ -926,16 +1027,19 @@ L.init({
     {id:"quadretti",n:"Mago dei quadretti",d:"3 figure misurate o costruite",ok:S=>(((S.extra||{}).pa||0)+((S.extra||{}).build||0))>=3},
     {id:"specchio",n:"Specchio magico",d:"2 figure simmetriche completate",ok:S=>((S.extra||{}).sim||0)>=2},
     {id:"solidi",n:"Costruttore di solidi",d:"Almeno 7 su 8 in un gioco dei solidi",ok:S=>(S.best.solidi||0)>=7||(S.best.rotola||0)>=7},
+    {id:"sfida",n:"Maestro delle linee",d:"Almeno 9 su 10 nella sfida delle linee",ok:S=>Math.max(S.best.sfida||0,S.best.sfidaT||0)>=9},
     {id:"palestra",n:"Atleta delle linee",d:"Almeno 7 su 10 in un livello del gioco 3, 2, 1",ok:S=>Math.max(S.best.p1||0,S.best.p2||0,S.best.p3||0)>=7},
     {id:"penna",n:"Penna d'oro",d:"Consegna una scheda 3-2-1",ok:S=>((S.extra||{}).s321n||0)>=1},
     {id:"riflessivo",n:"Geometra riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
   vq:["〰️ So riconoscere le linee: rette, curve, spezzate e miste.", "📏 So distinguere retta, semiretta e segmento.", "✖️ So riconoscere rette parallele, incidenti e perpendicolari.", "📐 So riconoscere gli angoli: acuto, retto, ottuso e piatto.", "🔷 So riconoscere un poligono e contare i suoi lati.", "🟩 So trovare perimetro e area contando i quadretti.", "🦋 So completare una figura simmetrica.", "🧊 So riconoscere i solidi negli oggetti di tutti i giorni."],
-  likes:["Le linee","Parti di retta","Tipi di retta","Il gioco 3, 2, 1","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi","La scheda 3-2-1"],
+  likes:["Le linee","Parti di retta","Tipi di retta","La sfida delle linee","Il gioco 3, 2, 1","Gli angoli","I poligoni","Perimetro e area","La simmetria","I solidi","La scheda 3-2-1"],
   imprevisti:[["Geometria muta","Per un minuto si risponde solo con i gesti delle mani."],["Squadra al contrario","Chi tocca la risposta è il compagno che di solito spiega."],["Caccia in classe","Trovate in classe tre oggetti con un angolo retto prima che scada il minuto."],["Righello magico","Ogni risposta giusta vale il doppio per un minuto!"]],
   onEnter:()=>{Object.assign(SETS,buildSets());renderScopri();PC=PB=SM=AB=PG=null;P321.reset()},
-  onLeave:()=>P321.stop(),
+  onLeave:()=>{P321.stop();sfStop()},
   onRoute:h=>{
+    if(h!=="sfida")sfStop();
+    if(h==="sfida"&&!SF)sfMenu();
     if(h!=="palestra")P321.stop();
     if(h==="palestra")P321.menu();
     if(h==="scheda321")P321.scheda();
@@ -953,6 +1057,6 @@ $("#s-send").addEventListener("click",P321.send);
 renderScopri();
 })();
 </script>
-<script src="land.js?v=1202f"></script>
-<script src="valuta.js?v=1202f"></script>
+<script src="land.js?v=1203a"></script>
+<script src="valuta.js?v=1203a"></script>
 </body></html>
