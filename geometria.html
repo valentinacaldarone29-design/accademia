@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202c">
-<link rel="stylesheet" href="land.css?v=1202c">
+<link rel="stylesheet" href="cuccioli.css?v=1202d">
+<link rel="stylesheet" href="land.css?v=1202d">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori della geometria: blu righello, arancio compasso */
@@ -384,7 +384,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202c"></script>
+<script src="cuccioli.js?v=1202d"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -749,7 +749,8 @@ const LV=[
   {n:"Campione",d:"Più veloce, con parallele, perpendicolari e imprevisti",emo:"🔴",sec:5,max:3}
 ];
 const IMP={turbo:["Turbo!","Il conto parte da 2: sbrigati!"],lava:["Linea di lava!","La linea tratteggiata rossa scotta: non toccarla!"],doppio:["Doppio punto!","Questo comando vale due punti."]};
-const ROUNDS=10,sf=sc=>sc>=9?3:sc>=7?2:sc>=5?1:0;
+let ROUNDS=10;const sf=sc=>sc>=9?3:sc>=7?2:sc>=5?1:0;/* sc è sempre riportato su 10 */
+const easy=()=>!!(CQ.need&&(CQ.need("few")||CQ.need("simple")));
 let GM=null,VOICE=true;
 try{VOICE=localStorage.getItem("geometria-voce")!=="0"}catch(e){}
 function clearT(){if(GM&&GM.tm){GM.tm.forEach(clearTimeout);GM.tm=[]}}
@@ -759,7 +760,7 @@ function gameMenu(){
   stopGame();const S=L.state(),host=$("#game");
   host.innerHTML=`<p class="eyebrow">Il gioco</p><h2>3, 2, 1… sulle linee!</h2>
     <p class="lead">Leggi il comando. Prima dello zero tocca il punto giusto del campo. Allo zero sei una statua: si vede se hai indovinato!</p>
-    <div class="lvls">${LV.map((l,i)=>{const b=S.best["p"+(i+1)];return `<button class="set" type="button" data-lv="${i}"><span class="emo">${l.emo}</span><b>${esc(l.n)}</b><span>${esc(l.d)}</span><small>${l.sec} secondi · ${b!=null?"Record: "+b+" su "+ROUNDS+" · "+"★".repeat(sf(b))+"☆".repeat(3-sf(b)):"Non ancora giocato"}</small></button>`}).join("")}</div>
+    <div class="lvls">${LV.map((l,i)=>{const b=S.best["p"+(i+1)];return `<button class="set" type="button" data-lv="${i}"><span class="emo">${l.emo}</span><b>${esc(l.n)}</b><span>${esc(l.d)}</span><small>${easy()?6:10} comandi · ${l.sec} secondi · ${b!=null?"Record: "+b+" su 10"+" · "+"★".repeat(sf(b))+"☆".repeat(3-sf(b)):"Non ancora giocato"}</small></button>`}).join("")}</div>
     <div class="move" style="margin-top:14px"><b>Gioca in coppia</b><span>Uno tocca, l'altro fa l'ispettore e spiega perché la risposta è giusta. Alla partita dopo vi scambiate.</span></div>`;
   $$("[data-lv]",host).forEach(b=>b.addEventListener("click",()=>startGame(+b.dataset.lv)));
 }
@@ -770,7 +771,7 @@ function makeList(lv){
   return out;
 }
 function startGame(lv){
-  stopGame();GM={lv,list:makeList(lv),i:0,ok:0,pts:0,res:[],tm:[],miss:[]};drawRound();
+  stopGame();ROUNDS=easy()?6:10;GM={lv,list:makeList(lv),i:0,ok:0,pts:0,res:[],tm:[],miss:[]};drawRound();
   $("#game").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function fieldSVG(){
@@ -810,8 +811,8 @@ function drawRound(){
   $("#g-voice").addEventListener("click",ev=>{VOICE=!VOICE;try{localStorage.setItem("geometria-voce",VOICE?"1":"0")}catch(e){}const b=ev.currentTarget;b.setAttribute("aria-pressed",VOICE);b.textContent=VOICE?"🔊 Voce sì":"🔇 Voce no";if(!VOICE)CQ.stopSpeak()});
   if(GM.lava)$("#ln-"+GM.lava).classList.add("lava");
   $("#fld").addEventListener("pointerdown",tap);
-  if(VOICE&&CQ.canSpeak)try{CQ.speak((GM.imp?IMP[GM.imp][0]+" ":"")+c.t.replace("!",""))}catch(e){}
-  const total=lvl.sec*1000*(c.kind==="two"?1.6:1)*(GM.imp==="turbo"?.66:1),beats=GM.imp==="turbo"?[2,1]:[3,2,1],step=total/beats.length;
+  if((VOICE||(CQ.need&&CQ.need("audio")))&&CQ.canSpeak)try{CQ.speak((GM.imp?IMP[GM.imp][0]+" ":"")+c.t.replace("!",""))}catch(e){}
+  const total=(CQ.need&&CQ.need("simple")?1.5:1)*lvl.sec*1000*(c.kind==="two"?1.6:1)*(GM.imp==="turbo"?.66:1),beats=GM.imp==="turbo"?[2,1]:[3,2,1],step=total/beats.length;
   later(()=>{GM.phase="count";beats.forEach((n,j)=>later(()=>{const el=$("#g-count");if(!el)return;el.className="count";void el.offsetWidth;el.classList.add("beat");el.textContent=n;CQ.tone([[520,.08]])},j*step));later(finish,total)},GM.imp?2200:1300);
 }
 function svgPt(e){const svg=$("#fld"),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return null;const q=p.matrixTransform(m.inverse());return [q.x,q.y]}
@@ -865,13 +866,13 @@ function finish(){
 }
 function next(){if(!GM||GM.phase!=="show")return;GM.phase="done";CQ.stopSpeak();if(GM.i===ROUNDS-1)endGame();else{GM.i++;drawRound()}}
 function endGame(){
-  clearT();const S=L.state(),key="p"+(GM.lv+1),sc=GM.ok,prev=S.best[key];
+  clearT();const S=L.state(),key="p"+(GM.lv+1),sc=Math.round(GM.ok*10/ROUNDS),prev=S.best[key];
   const gain=Math.max(0,sf(sc)-(prev!=null?sf(prev):0));
   S.rounds[key]=(S.rounds[key]||0)+1;if(prev==null||sc>prev)S.best[key]=sc;L.save();
   const miss=GM.miss.filter((v,i,a)=>a.indexOf(v)===i),lv=GM.lv;
   $("#game").innerHTML=`<p class="eyebrow">${esc(LV[lv].n)} · fine partita</p><h2>Fischio finale!</h2>
-    ${L.fb(sc>=8?"good":"info",`${sc} comandi giusti su ${ROUNDS} · ${GM.pts} punti  ${"★".repeat(sf(sc))}${"☆".repeat(3-sf(sc))}`,[
-      gain?`Hai guadagnato ${gain} ${gain===1?"stella":"stelle"}!`:(prev!=null&&sc<=prev?`Il tuo record è ${S.best[key]} su ${ROUNDS}: prova a superarlo per altre stelle.`:"Riprova per conquistare le stelle."),
+    ${L.fb(sc>=8?"good":"info",`${GM.ok} comandi giusti su ${ROUNDS} · ${GM.pts} punti  ${"★".repeat(sf(sc))}${"☆".repeat(3-sf(sc))}`,[
+      gain?`Hai guadagnato ${gain} ${gain===1?"stella":"stelle"}!`:(prev!=null&&sc<=prev?`Il tuo record è ${S.best[key]} su 10: prova a superarlo per altre stelle.`:"Riprova per conquistare le stelle."),
       miss.length?"Da ripassare: "+miss.map(esc).join(" · "):"Nessun errore: sei una statua perfetta!"])}
     <div class="move"><b>Sfida in movimento</b><span>Alzati: fai con le braccia una retta, una semiretta e un segmento. Poi cammina in punta di piedi su una linea vera della classe!</span></div>
     <div class="row"><button class="btn" type="button" data-q="again">Gioca ancora</button>${lv<2&&sc>=7?`<button class="btn" type="button" data-q="up">Prova il livello ${esc(LV[lv+1].n)} ▶</button>`:""}<button class="btn ghost" type="button" data-q="exit">Scegli il livello</button></div>`;
@@ -952,6 +953,6 @@ $("#s-send").addEventListener("click",P321.send);
 renderScopri();
 })();
 </script>
-<script src="land.js?v=1202c"></script>
-<script src="valuta.js?v=1202c"></script>
+<script src="land.js?v=1202d"></script>
+<script src="valuta.js?v=1202d"></script>
 </body></html>

@@ -56,14 +56,16 @@ function renderBoard(){
 /* ---------- indagini: classificare carte in gruppi ---------- */
 const sf=(sc,n)=>sc>=n?3:sc>=n-2?2:sc>=Math.ceil(n/2)?1:0;
 let R=null;
+/* meno carte per chi ha «meno esercizi» o la versione semplificata */
+L.nCards=st=>Math.min(st.n||8,st.items.length,(CQ.need&&(CQ.need("few")||CQ.need("simple")))?5:99);
 L.sortChooser=function(host,keys){
   R=null;
-  host.innerHTML=`<div class="sets">${keys.map(k=>{const st=cfg.sets[k],n=Math.min(st.n||8,st.items.length),b=S.best[k];
+  host.innerHTML=`<div class="sets">${keys.map(k=>{const st=cfg.sets[k],n=L.nCards(st),b=S.best[k];
     return `<button class="set" type="button" data-set="${k}" style="--sc:${st.c}"><span class="emo">${st.emo}</span><b>${esc(st.t)}</b><span>${esc(st.d)}</span><small>${b!=null?"Record: "+b+" su "+n+" · "+"★".repeat(sf(b,n))+"☆".repeat(3-sf(b,n)):"Non ancora giocata"}</small></button>`}).join("")}</div>`;
   $$("[data-set]",host).forEach(b=>b.addEventListener("click",()=>startRound(host,keys,b.dataset.set)));
 };
 function startRound(host,keys,k){
-  const st=cfg.sets[k],n=Math.min(st.n||8,st.items.length);
+  const st=cfg.sets[k],n=L.nCards(st);
   R={host,keys,k,items:shuffle(st.items).slice(0,n),i:0,res:[],ans:false};
   drawRound();
   host.scrollIntoView({behavior:"smooth",block:"start"});

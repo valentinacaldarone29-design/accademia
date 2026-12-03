@@ -49,7 +49,7 @@ C.GAMES=[
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1202c";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1202d";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
@@ -527,12 +527,14 @@ C.speak=function(text,btn){
 };
 C.stopSpeak=function(){try{speechSynthesis.cancel()}catch(e){}Array.prototype.forEach.call(document.querySelectorAll(".cq-say.on,.cq-glisten.on"),function(b){b.classList.remove("on")});C.speaking=null;document.documentElement.classList.remove("cq-talking")};
 function sayText(el){var c=el.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll(".cq-say,script,style,svg"),function(x){x.remove()});return c.textContent}
+var SAY_MORE=".view h2,.view h3,.cons,.cmd,.rule,.dc span,.scard b,.panel>p:not(.eyebrow):not(.foot),fieldset legend,[data-read]";
 var SAY_SEL=".lead,.hint,.qhead,.qtext,.cq-as-it legend,fieldset.item legend,.cq-gc h2,.cq-gc>p:not(.cq-eye):not(.cq-err):not(.cq-note),.login .hero p,.move span,.cq-guide-hello";
 function visible(el){return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length)}
 function inLesson(el){return !!el.closest('#sec-lezione,#panel-maestra,[data-teacher],.cq-gt')}
 C.addSayButtons=function(root){
   if(!C.canSpeak)return;
-  Array.prototype.forEach.call((root||document).querySelectorAll(SAY_SEL),function(el){
+  var sel=document.documentElement.classList.contains("cq-audio")?SAY_SEL+","+SAY_MORE:SAY_SEL;
+  Array.prototype.forEach.call((root||document).querySelectorAll(sel),function(el){
     if(el.dataset.cqs||inLesson(el)||!visible(el))return;
     if(!sayText(el).trim())return;
     el.dataset.cqs="1";
@@ -1056,9 +1058,14 @@ C.timeLim=function(){var s=C.settings||{};function v(k,d){return s[k]!=null&&s[k
   C.on&&C.on(function(){try{var id=kid();if(!id)hideLock()}catch(e){}});
 })();
 
+/* ===== bisogni di ogni alunno, scelti dalla maestra nella sua scheda: valgono in tutte le app =====
+   caps = stampatello maiuscolo · simple = versione semplificata · audio = ascolto (pulsanti 🔊 ovunque) · few = meno esercizi */
+C.NEEDS=[["caps","Stampatello maiuscolo"],["simple","Versione semplificata"],["audio","Ascolto"],["few","Meno esercizi"]];
+C.need=function(k){try{if(C.teacher&&C.teacher())return false;var id=C.who&&C.who(),p=id&&C.pupils&&C.pupils[id];return !!(p&&p[k])}catch(e){return false}};
 /* ===== scrittura in stampatello maiuscolo ad alta leggibilità per gli alunni che ne hanno bisogno ===== */
 (function(){
-  function apply(){try{var id=C.who&&C.who(),p=id&&C.pupils&&C.pupils[id],on=!!(p&&p.caps&&!(C.teacher&&C.teacher()));document.documentElement.classList.toggle("cq-caps",on)}catch(e){}}
+  function apply(){try{var id=C.who&&C.who(),p=id&&C.pupils&&C.pupils[id],t=!!(C.teacher&&C.teacher()),de=document.documentElement;
+    C.NEEDS.forEach(function(n){de.classList.toggle("cq-"+n[0],!!(p&&p[n[0]]&&!t))})}catch(e){}}
   C.on(apply);setInterval(apply,3000);if(document.readyState!=="loading")apply();else document.addEventListener("DOMContentLoaded",apply);
 })();
 })();

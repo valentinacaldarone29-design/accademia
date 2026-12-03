@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1202c">
+<link rel="stylesheet" href="cuccioli.css?v=1202d">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -463,7 +463,7 @@ details.fold>.fbody{padding:14px 18px 18px}
 </div>
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202c"></script>
+<script src="cuccioli.js?v=1202d"></script>
 <script src="stagioni.js"></script>
 <script>
 (function(){
@@ -687,11 +687,19 @@ function viewPupil(id){
   if(C.canWrite){
     h+='<div class="panel"><p class="sec">La sua caricatura</p><label class="l" for="rn">Nome</label><input type="text" id="rn" maxlength="30" value="'+esc(p.n)+'" autocomplete="off">'+
       '<label class="l">Caricatura</label>'+speciesPicker(p.sp,takenSet(id))+'<label class="l">Colore dell\'anello</label>'+colorPicker(p.co)+
-      '<label class="l">Scrittura</label><div class="opts">'+[[false,"Normale"],[true,"MAIUSCOLO AD ALTA LEGGIBILITÀ"]].map(function(x){return '<button class="opt" style="padding:10px 14px;font-weight:700" data-act="caps" data-v="'+x[0]+'" aria-pressed="'+(!!p.caps===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p style="color:var(--muted);margin:6px 0 0;font-size:14px">Quando entra con il suo codice, in tutte le app vede le scritte in stampatello maiuscolo con un carattere ad alta leggibilità.</p>'+
+      needsBlock(p)+
       '<div class="row" style="margin-top:20px">'+(ST.confirmDel?'<span style="font-weight:700">Eliminare per sempre?</span><button class="btn sm danger" data-act="delgo">Sì, elimina</button><button class="btn sm" data-act="delno">No</button>':'<button class="btn sm danger" data-act="delask">Elimina alunno</button>')+'</div></div>';
   }
   app.innerHTML=h;
 }
+
+/* ---------- bisogni dell'alunno: maiuscolo, semplificato, ascolto, meno esercizi ---------- */
+var NEEDS_D={caps:"Tutte le scritte in stampatello maiuscolo con un carattere ad alta leggibilità.",simple:"Versione semplificata: meno esercizi, esempi svolti, testi più corti (dove l'app la prevede, come nella verifica e in geometria).",audio:"Il pulsante 🔊 accanto a titoli, consegne e testi, per ascoltarli.",few:"Meno esercizi e meno carte per ogni gioco."};
+function needsBlock(p){
+  return '<label class="l">Bisogni (valgono in tutte le app)</label><div class="opts">'+C.NEEDS.map(function(n){var on=!!p[n[0]];return '<button class="opt" style="padding:10px 14px;font-weight:700" data-act="need" data-k="'+n[0]+'" aria-pressed="'+on+'">'+(on?"✓ ":"")+esc(n[0]==="caps"?"MAIUSCOLO":n[1])+'</button>'}).join("")+'</div>'+
+    '<ul style="color:var(--muted);margin:6px 0 0;padding-left:18px;font-size:14px">'+C.NEEDS.map(function(n){return '<li><b>'+esc(n[1])+':</b> '+esc(NEEDS_D[n[0]])+'</li>'}).join("")+'</ul>';
+}
+
 
 /* ---------- atteggiamenti ---------- */
 function attPanel(ids){
@@ -879,10 +887,10 @@ function sheetDef(app){
   }else if(app==="verifica"){
     var QVF=["Leggo e scrivo i numeri", "Cifra al posto giusto", "Scompongo e compongo", "Confronto", "Ordino", "Calmo e concentrato"],EVF=[["Parole",6],["Cifre e dettato",10],["Valore posizionale",8],["Scompongo",10],["Compongo",5],["Confronto",8],["Ordino",11]];
     title="Verifica: le migliaia";
-    cols=[{k:"n",h:"Alunno"},{k:"stato",h:"Stato"},{k:"punti",h:"Punti (su 58)",num:1},{k:"liv",h:"Livello"}].concat(EVF.map(function(e,i){return {k:"e"+i,h:(i+1)+". "+e[0]+" (su "+e[1]+")",num:1}})).concat([{k:"bonus",h:"Sfida (su 3)",num:1},{k:"prima",h:"Tentativo precedente",num:1},{k:"quando",h:"Consegnata il"}]).concat(QVF.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Esercizio più facile"}]);
+    cols=[{k:"n",h:"Alunno"},{k:"stato",h:"Stato"},{k:"vers",h:"Versione"},{k:"punti",h:"Punti",num:1},{k:"liv",h:"Livello"}].concat(EVF.map(function(e,i){return {k:"e"+i,h:(i+1)+". "+e[0]+" (su "+e[1]+")",num:1}})).concat([{k:"bonus",h:"Sfida (su 3)",num:1},{k:"prima",h:"Tentativo precedente",num:1},{k:"quando",h:"Consegnata il"}]).concat(QVF.map(function(q,i){return {k:"q"+(i+1),h:"Autoval. "+(i+1),num:1}})).concat([{k:"like",h:"Esercizio più facile"}]);
     rows=ids.map(function(id){var s=RES.verifica[id],r={n:P(id).n};if(!s){r._none=1;r.stato="non iniziata";return r}var v=(s.extra||{}).ver||{},pv=(s.extra||{}).verPrev||[],va=(s.valuta||{}).a||{};
-      r.stato=v.sub?"consegnata":"in corso";r.punti=v.sub?v.score:"";r.liv=v.sub?v.level:"";
-      EVF.forEach(function(e,i){r["e"+i]=v.sub&&v.per?v.per[i]:""});r.bonus=v.sub?(v.bonus||0):"";r.prima=pv.length?pv[pv.length-1].score:"";r.quando=v.sub?fmtDate(v.at):"";
+      r.stato=v.sub?"consegnata":"in corso";r.vers=v.sub?({simple:"semplificata",few:"meno esercizi"}[v.prof]||"completa"):"";r.punti=v.sub?v.score+" / "+(v.max||58):"";r.liv=v.sub?v.level:"";
+      EVF.forEach(function(e,i){var m=(v.maxp||[])[i];r["e"+i]=v.sub&&v.per?(m===0?"—":v.per[i]+(v.maxp?" / "+m:"")):""});r.bonus=v.sub?(v.bonus||0):"";r.prima=pv.length?pv[pv.length-1].score:"";r.quando=v.sub?fmtDate(v.at):"";
       QVF.forEach(function(q,i){r["q"+(i+1)]=va["q"+(i+1)]||""});r.like=(s.valuta||{}).like||"";r._t=s.ts||0;return r});
     legend=QVF;
   }else if(app==="cervello"){
@@ -1202,6 +1210,7 @@ var A={
   sp:function(t){var id=curId(),p=C.pupils[id];if(!p||takenSet(id)[t.dataset.v]||!C.CH[t.dataset.v])return;var q=C.clone(p);q.sp=t.dataset.v;C.put(id,q)},
   co:function(t){var id=curId(),p=C.pupils[id];if(!p)return;var q=C.clone(p);q.co=t.dataset.v;C.put(id,q)},
   caps:function(t){var id=curId(),p=C.pupils[id];if(!p)return;var q=C.clone(p);q.caps=t.dataset.v==="true";C.put(id,q)},
+  need:function(t){var id=curId(),p=C.pupils[id],k=t.dataset.k;if(!p||!k)return;var q=C.clone(p);q[k]=!q[k];C.put(id,q)},
   delask:function(){ST.confirmDel=true;render()},
   delno:function(){ST.confirmDel=false;render()},
   delgo:function(){var id=curId(),p=id&&C.pupils[id];ST.confirmDel=false;if(id){if(p&&p.code&&p.sp)C.keepCode(p.sp,p.code);C.remove(id);location.hash="maestra"}render()}

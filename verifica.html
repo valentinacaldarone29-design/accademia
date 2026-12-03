@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202c">
-<link rel="stylesheet" href="land.css?v=1202c">
+<link rel="stylesheet" href="cuccioli.css?v=1202d">
+<link rel="stylesheet" href="land.css?v=1202d">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--k:#E07A2E;--h:#2E8B57;--da:#D2325F;--u:#3D6FD6;--vk:#FFF1E4;--vh:#E6F6EC;--vda:#FDE8EE;--vu:#E7EEFC}
@@ -106,7 +106,8 @@
     <p class="eyebrow">Scheda attività · Matematica</p>
     <h2>Verifica digitale: le migliaia</h2>
     <dl class="facts">
-      <div><dt>Audio</dt><dd>Gli alunni che scrivono in stampatello maiuscolo trovano il pulsante 🔊 accanto a ogni consegna, ai numeri scritti in parole (esercizio 2), alle composizioni (esercizio 5) e alla sfida finale: la voce legge solo il testo, mai le risposte. In modalità maestra i pulsanti si vedono per controllarli.</dd></div>
+      <div><dt>Versioni</dt><dd>Ogni bambino vede la versione scelta nella sua scheda dell'Accademia (Bisogni). «Meno esercizi»: tutti e 7 gli esercizi con meno righe. «Versione semplificata»: niente scrittura in parole né sfida, meno righe, esempi svolti, numeri in parole divisi in pezzi, nel confronto solo &gt; e &lt;. Punti, livello e stelle sono calcolati sulla versione svolta; nei Risultati c'è la colonna «Versione».</dd></div>
+      <div><dt>Audio</dt><dd>Gli alunni con «Ascolto» o con lo stampatello maiuscolo trovano il pulsante 🔊 accanto a ogni consegna, ai numeri scritti in parole (esercizio 2), alle composizioni (esercizio 5) e alla sfida finale: la voce legge solo il testo, mai le risposte. In modalità maestra i pulsanti si vedono per controllarli.</dd></div>
       <div><dt>Che cosa verifica</dt><dd>I numeri fino a 9999: leggere e scrivere (in parole, in cifre, sotto dettato), valore posizionale con k h da u, scomporre e comporre, confrontare con &gt; &lt; =, ordinare, precedente e successivo.</dd></div>
       <div><dt>Come funziona</dt><dd>Il bambino entra con il suo codice e risponde direttamente sul tablet. Le risposte si salvano da sole mentre scrive, quindi si può riprendere da un altro dispositivo. Alla fine preme «Consegno»: la correzione è automatica e il risultato arriva nei Risultati del portale, foglio «Verifica: le migliaia».</dd></div>
       <div><dt>Il dettato</dt><dd>Nell'esercizio 2 ci sono quattro numeri da ascoltare con il tasto 🔊 (la voce del tablet). Se preferite dettarli voi: a) 1205 · b) 7050 · c) 3333 · d) 8008.</dd></div>
@@ -141,7 +142,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202c"></script>
+<script src="cuccioli.js?v=1202d"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -149,21 +150,34 @@
 const L=window.Lab,CQ=window.Cuccioli,$=L.$,$$=L.$$,esc=L.esc;
 
 /* ---------- i dati della verifica (gli stessi della versione su carta) ---------- */
-const W1=[[2485,"duemilaquattrocentottantacinque"],[6070,"seimilasettanta"],[9302,"novemilatrecentodue"],[4006,"quattromilasei"],[7840,"settemilaottocentoquaranta"],[1999,"millenovecentonovantanove"]];
-const W2=[["tremilacinquecentosessantadue",3562],["ottomilaquattrocento",8400],["cinquemilaventi",5020],["duemilanove",2009],["novemilanovecentonovanta",9990],["seimilatrecentouno",6301]];
-const DET=[1205,7050,3333,8008];
-const T3=[4736,8059,1600,5008];
-const V3=[["5214",0,5000],["3807",1,800],["6490",2,90],["1207",3,7]];
-const S4=[6715,9042,2306,8500,4009];
-const C5=[["5 k + 2 h + 7 da + 1 u",5271],["8 k + 3 da + 6 u",8036],["7 k + 4 u",7004],["4000 + 900 + 5",4905],["2000 + 300 + 60",2360]];
-const C6=[["4563","4536",">"],["7009","7090","<"],["2999","3000","<"],["6400","6004",">"],["5 k + 3 h","5300","="],["8000 + 70","8007",">"],["1111","1101",">"],["9090","9900","<"]];
-const CR=[3405,3054,3540,3450,3045],DE=[7812,8721,7128,8127,7821];
-const PS=[4000,6790,9998,2100];
+let W1=[[2485,"duemilaquattrocentottantacinque"],[6070,"seimilasettanta"],[9302,"novemilatrecentodue"],[4006,"quattromilasei"],[7840,"settemilaottocentoquaranta"],[1999,"millenovecentonovantanove"]];
+let W2=[["tremilacinquecentosessantadue",3562],["ottomilaquattrocento",8400],["cinquemilaventi",5020],["duemilanove",2009],["novemilanovecentonovanta",9990],["seimilatrecentouno",6301]];
+let DET=[1205,7050,3333,8008];
+let T3=[4736,8059,1600,5008];
+let V3=[["5214",0,5000],["3807",1,800],["6490",2,90],["1207",3,7]];
+let S4=[6715,9042,2306,8500,4009];
+let C5=[["5 k + 2 h + 7 da + 1 u",5271],["8 k + 3 da + 6 u",8036],["7 k + 4 u",7004],["4000 + 900 + 5",4905],["2000 + 300 + 60",2360]];
+let C6=[["4563","4536",">"],["7009","7090","<"],["2999","3000","<"],["6400","6004",">"],["5 k + 3 h","5300","="],["8000 + 70","8007",">"],["1111","1101",">"],["9090","9900","<"]];
+let CR=[3405,3054,3540,3450,3045],DE=[7812,8721,7128,8127,7821];
+let PS=[4000,6790,9998,2100];
 const CONTA=[6000,6100,6200];
 const PL=["k","h","da","u"];
 const EXN=["Leggo e scrivo in parole","Scrivo in cifre","Ogni cifra al suo posto","Scompongo","Compongo","Confronto","Ordino"];
-const MAXP=[6,10,8,10,5,8,11],TOT=58;
-const LEVELS=[[53,"Avanzato"],[44,"Intermedio"],[35,"Base"],[0,"In via di prima acquisizione"]];
+let MAXP=[6,10,8,10,5,8,11],TOT=58;
+const LEVELS=[[.91,"Avanzato"],[.76,"Intermedio"],[.6,"Base"],[0,"In via di prima acquisizione"]];
+/* ---------- versioni: completa, con meno esercizi (few), semplificata (simple) ---------- */
+const FULL={W1,W2,DET,T3,V3,S4,C5,C6,CR,DE,PS};let PROF="";
+const PROFN={"":"completa",few:"con meno esercizi",simple:"semplificata"};
+function myProf(){const v=V();if(v.sub&&v.prof!=null)return v.prof;return CQ.need&&CQ.need("simple")?"simple":CQ.need&&CQ.need("few")?"few":""}
+function applyProf(p){
+  PROF=p;const F=FULL,cut=(a,n)=>a.slice(0,n);
+  if(p==="simple"){W1=[];W2=cut(F.W2,3);DET=cut(F.DET,2);T3=cut(F.T3,3);V3=cut(F.V3,2);S4=cut(F.S4,1);C5=cut(F.C5,3);C6=cut(F.C6.filter(([x,y,z])=>z!=="="&&!/[k+]/.test(x+y)),4);CR=cut(F.CR,3);DE=cut(F.DE,3);PS=cut(F.PS,2)}
+  else if(p==="few"){W1=cut(F.W1,3);W2=cut(F.W2,3);DET=cut(F.DET,2);T3=cut(F.T3,2);V3=cut(F.V3,2);S4=cut(F.S4,2);C5=cut(F.C5,3);C6=cut(F.C6,4);CR=cut(F.CR,4);DE=cut(F.DE,4);PS=cut(F.PS,2)}
+  else{W1=F.W1;W2=F.W2;DET=F.DET;T3=F.T3;V3=F.V3;S4=F.S4;C5=F.C5;C6=F.C6;CR=F.CR;DE=F.DE;PS=F.PS}
+  MAXP=[W1.length,W2.length+DET.length,T3.length+V3.length,S4.length*2,C5.length,C6.length,2+PS.length*2+1];TOT=MAXP.reduce((a,b)=>a+b,0);
+}
+const split=w=>w.replace(/(mila|mille)(?=.)/,"$1 · ").replace(/(cento)(?=.)/,"$1 · ");
+const dn=i=>MAXP.slice(0,i+1).filter(x=>x>0).length;
 
 /* ---------- stato ---------- */
 function V(){const s=L.state();if(!s.extra.ver)s.extra.ver={ans:{},sub:false};return s.extra.ver}
@@ -199,20 +213,21 @@ function grade(){
   const okC=CONTA.every((x,j)=>num(a["e7n_"+j])===x);CONTA.forEach((x,j)=>R["e7n_"+j]={ok:num(a["e7n_"+j])===x,sol:x});if(okC)per[6]++;
   [["sf_0",6042],["sf_1",9730],["sf_2",3079]].forEach(([id,n])=>{const ok=num(a[id])===n;R[id]={ok,sol:n};if(ok)bonus++});
   const score=per.reduce((x,y)=>x+y,0);
-  return {R,per,bonus,score,level:LEVELS.find(l=>score>=l[0])[1]};
+  return {R,per,bonus,score,level:LEVELS.find(l=>score/TOT>=l[0])[1]};
 }
 
 /* ---------- disegno ---------- */
 const inp=(id,cls,lab,extra)=>`<input class="in ${cls}" id="${id}" data-a="${id}" type="text" ${cls.includes("w")?'inputmode="text" autocapitalize="off" spellcheck="false"':'inputmode="numeric"'} autocomplete="off" aria-label="${esc(lab)}" value="${esc(A(id))}"${extra||""}>`;
 const kh=p=>`<span class="kh ${p}">${p}</span>`;
-function panel(i,body){return `<div class="panel ex" id="ex${i}"><span class="pts" data-pts="${i}">${MAXP[i]} punti</span><h2><span class="n">${i+1}</span>${EXN[i]}</h2>${body}</div>`}
+function panel(i,body){if(!MAXP[i])return "";return `<div class="panel ex" id="ex${i}"><span class="pts" data-pts="${i}">${MAXP[i]} punti</span><h2><span class="n">${dn(i)}</span>${EXN[i]}</h2>${body}</div>`}
+const exS=t=>PROF==="simple"?`<p class="cons"><b>Esempio:</b> ${t}</p>`:"";
 function render(){
-  const ver=V(),host=$("#ver");
+  const ver=V(),host=$("#ver");applyProf(myProf());
   if(ver.sub)return renderDone();
   let h=`<div class="panel"><p class="lead" style="margin:0">Leggi bene ogni consegna. Le risposte si salvano da sole. Quando hai finito tutto, controlla e premi <b>Consegno</b> in fondo.</p><div class="legend"><b>Ricorda:</b> ${kh("k")} migliaia ${kh("h")} centinaia ${kh("da")} decine ${kh("u")} unità · 1 k = 10 h = 100 da = 1000 u</div></div>
   <div class="progress" id="prog"><div class="bar"><i></i></div><small></small></div>`;
   h+=panel(0,`<p class="cons">Scrivi in parole ogni numero.</p><table class="vt"><tbody>${W1.map(([n],i)=>`<tr><td class="num">${n}</td><td>${inp("e1_"+i,"w","Il numero "+n+" in parole")}</td></tr>`).join("")}</tbody></table>`);
-  h+=panel(1,`<p class="cons">Scrivi in cifre ogni numero.</p><table class="vt"><tbody>${W2.map(([w],i)=>`<tr><td style="font-size:19px;font-weight:700;word-break:break-word" data-read>${w}</td><td style="width:160px">${inp("e2_"+i,"n",w+" in cifre")}</td></tr>`).join("")}</tbody></table>
+  h+=panel(1,`<p class="cons">Scrivi in cifre ogni numero.</p>${exS("tremila · cento · venti = 3120")}<table class="vt"><tbody>${W2.map(([w],i)=>`<tr><td style="font-size:19px;font-weight:700;word-break:break-word" data-read>${PROF==="simple"?split(w):w}</td><td style="width:160px">${inp("e2_"+i,"n",w+" in cifre")}</td></tr>`).join("")}</tbody></table>
     <p class="cons" style="margin-top:16px"><b>Dettato.</b> Premi 🔊, ascolta il numero e scrivilo in cifre. Puoi ascoltarlo più volte.</p>
     <div class="dett">${DET.map((n,i)=>`<div><button class="say" type="button" data-say="${n}">🔊 ${"abcd"[i]})</button>${inp("e2d_"+i,"n","Dettato "+"abcd"[i])}</div>`).join("")}</div>`);
   h+=panel(2,`<p class="cons">Scrivi ogni numero nella tabella, una cifra per casella.</p>
@@ -222,24 +237,24 @@ function render(){
   h+=panel(3,`<p class="cons">Scomponi ogni numero in due modi. Esempio: 3482 = 3 k + 4 h + 8 da + 2 u = 3000 + 400 + 80 + 2. Se una cifra è 0 scrivi 0 oppure lascia vuoto.</p>
     ${S4.map((n,i)=>`<div class="line"><span>${n} =</span>${PL.map((p,j)=>`${inp(`e4k_${i}_${j}`,"d "+p,`${n}: quante ${["migliaia","centinaia","decine","unità"][j]}`,' maxlength="1"')}${kh(p)}${j<3?'<span class="op">+</span>':""}`).join("")}</div>
       <div class="line" style="margin-bottom:18px"><span>${n} =</span>${[0,1,2,3].map(j=>`${inp(`e4a_${i}_${j}`,"n",`${n} con l'addizione, parte ${j+1}`)}${j<3?'<span class="op">+</span>':""}`).join("")}</div>`).join("")}`);
-  h+=panel(4,`<p class="cons">Scrivi il numero che si forma. Attento: dove manca un ordine ci va lo zero!</p><table class="vt"><tbody>${C5.map(([t],i)=>`<tr><td style="font:700 22px var(--font-display)" data-read>${t} =</td><td style="width:160px">${inp("e5_"+i,"n",t)}</td></tr>`).join("")}</tbody></table>`);
-  h+=panel(5,`<p class="cons">Tocca il segno giusto: &gt; maggiore, &lt; minore, = uguale. Parti sempre dalle migliaia.</p><table class="vt"><tbody>${C6.map(([x,y],i)=>`<tr><td class="num" style="text-align:right">${x}</td><td><div class="cmp" role="group" aria-label="Segno tra ${x} e ${y}" data-cmp="e6_${i}">${[">","<","="].map(s=>`<button type="button" data-s="${s}" aria-pressed="${A("e6_"+i)===s}">${s}</button>`).join("")}</div></td><td class="num">${y}</td></tr>`).join("")}</tbody></table>`);
+  h+=panel(4,`<p class="cons">Scrivi il numero che si forma. Attento: dove manca un ordine ci va lo zero!</p>${exS("5 k + 2 h + 4 da + 1 u = 5241")}<table class="vt"><tbody>${C5.map(([t],i)=>`<tr><td style="font:700 22px var(--font-display)" data-read>${t} =</td><td style="width:160px">${inp("e5_"+i,"n",t)}</td></tr>`).join("")}</tbody></table>`);
+  h+=panel(5,`<p class="cons">Tocca il segno giusto: &gt; maggiore, &lt; minore${PROF==="simple"?"":", = uguale"}. Parti sempre dalle migliaia.</p>${exS("5000 &gt; 3000 · 2000 &lt; 4000")}<table class="vt"><tbody>${C6.map(([x,y],i)=>`<tr><td class="num" style="text-align:right">${x}</td><td><div class="cmp" role="group" aria-label="Segno tra ${x} e ${y}" data-cmp="e6_${i}">${[">","<","="].map(s=>`<button type="button" data-s="${s}" aria-pressed="${A("e6_"+i)===s}">${s}</button>`).join("")}</div></td><td class="num">${y}</td></tr>`).join("")}</tbody></table>`);
   const seqUI=(pre,arr,sign)=>`<div class="pool">${arr.map(n=>`<span>${n}</span>`).join("")}</div><div class="line">${arr.map((x,j)=>`${inp(pre+j,"n",(j+1)+"° numero")}${j<arr.length-1?`<span class="op">${sign}</span>`:""}`).join("")}</div>`;
   h+=panel(6,`<p class="cons">Metti i numeri in ordine <b>crescente</b>, dal più piccolo al più grande.</p>${seqUI("e7c_",CR,"&lt;")}
     <p class="cons" style="margin-top:16px">Metti i numeri in ordine <b>decrescente</b>, dal più grande al più piccolo.</p>${seqUI("e7d_",DE,"&gt;")}
     <p class="cons" style="margin-top:16px">Scrivi il numero che viene <b>prima</b> e quello che viene <b>dopo</b>.</p>
     <table class="vt"><thead><tr><th>Prima</th><th></th><th>Dopo</th></tr></thead><tbody>${PS.map((n,i)=>`<tr><td>${inp("e7p_"+i,"n","Prima di "+n)}</td><td class="num" style="text-align:center">${n}</td><td>${inp("e7s_"+i,"n","Dopo "+n)}</td></tr>`).join("")}</tbody></table>
     <p class="cons" style="margin-top:16px">Continua contando di 100 in 100.</p><div class="line"><span>5800</span><span class="op">·</span><span>5900</span>${CONTA.map((x,j)=>`<span class="op">·</span>${inp("e7n_"+j,"n","Numero "+(j+3))}`).join("")}</div>`);
-  h+=`<div class="panel ex"><span class="pts">bonus</span><h2><span class="n">★</span>Sfida finale</h2>
+  h+=(PROF==="simple"?"":`<div class="panel ex"><span class="pts">bonus</span><h2><span class="n">★</span>Sfida finale</h2>
     <p class="cons"><b>Indovinello.</b> Ho 6 migliaia, 0 centinaia, 4 decine e 2 unità. Chi sono?</p>${inp("sf_0","n","Indovinello")}
     <p class="cons" style="margin-top:16px"><b>Le carte magiche.</b> Con le cifre 7, 0, 3, 9 (tutte, una volta sola) scrivi:</p>
     <div class="line"><span data-read>il numero più grande</span>${inp("sf_1","n","Il numero più grande")}</div>
-    <div class="line"><span data-read>il numero più piccolo di 4 cifre</span>${inp("sf_2","n","Il numero più piccolo di 4 cifre")}</div></div>
+    <div class="line"><span data-read>il numero più piccolo di 4 cifre</span>${inp("sf_2","n","Il numero più piccolo di 4 cifre")}</div></div>`)+`
   <div class="panel" id="sendbox"><h2>Hai finito?</h2><p>Ricontrolla le risposte. Dopo la consegna non potrai più cambiarle.</p><div id="sendmsg"></div><div class="row"><button class="btn" type="button" id="send">Consegno la verifica</button></div></div>`;
   host.innerHTML=h;wire();progress();addAudio();
 }
 /* ---------- audio per chi legge in stampatello maiuscolo ---------- */
-function audioOn(){try{const id=CQ.who&&CQ.who(),p=id&&CQ.pupils&&CQ.pupils[id];return !!((p&&p.caps)||(CQ.teacher&&CQ.teacher()))}catch(e){return false}}
+function audioOn(){try{const id=CQ.who&&CQ.who(),p=id&&CQ.pupils&&CQ.pupils[id];return !!((p&&(p.caps||p.audio))||(CQ.teacher&&CQ.teacher()))}catch(e){return false}}
 function spoken(el){const c=el.cloneNode(true);c.querySelectorAll(".cq-say,input,button,.cmp").forEach(x=>x.remove());
   return c.textContent.replace(/(\d)\s*k\b/g,"$1 migliaia").replace(/(\d)\s*h\b/g,"$1 centinaia").replace(/(\d)\s*da\b/g,"$1 decine").replace(/(\d)\s*u\b/g,"$1 unità")
     .replace(/\+/g," più ").replace(/=\s*$/,"").replace(/=\s*uguale/g,"uguale").replace(/=/g," uguale ").replace(/[<>·]|🔊/g," ").replace(/\s+/g," ").trim()}
@@ -250,7 +265,7 @@ function addAudio(){
     const b=document.createElement("button");b.type="button";b.className="cq-say vaud";b.setAttribute("aria-label","Ascolta");b.title="Ascolta";
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();CQ.speak(spoken(el),b)});
-    el.insertBefore(b,el.firstChild);
+    el.dataset.cqs="1";el.insertBefore(b,el.firstChild);
   });
 }
 function ids(){return $$("#ver [data-a]").map(x=>x.dataset.a).concat($$("#ver [data-cmp]").map(x=>x.dataset.cmp))}
@@ -273,8 +288,8 @@ function ask(){
 }
 function submit(){
   const ver=V(),g=grade();
-  ver.sub=true;ver.score=g.score;ver.per=g.per;ver.bonus=g.bonus;ver.level=g.level;ver.at=Date.now();ver.ts=ver.at;
-  const stars=Math.min(10,Math.round((g.score+g.bonus)/6));
+  ver.sub=true;ver.score=g.score;ver.per=g.per;ver.bonus=g.bonus;ver.level=g.level;ver.at=Date.now();ver.ts=ver.at;ver.prof=PROF;ver.max=TOT;ver.maxp=MAXP.slice();
+  const stars=Math.min(10,Math.round((g.score+g.bonus)/(TOT+(PROF==="simple"?0:3))*10));
   if(!ver.starred){ver.starred=1;L.add(stars)}
   L.save();L.fanfare();render();window.scrollTo({top:$("#ver").offsetTop-10,behavior:"smooth"});
 }
@@ -282,7 +297,7 @@ function renderDone(){
   const ver=V(),g=grade(),sol=showSol();
   let h=`<div class="panel endbox"><p class="eyebrow">Verifica consegnata</p><h2>Ecco come è andata!</h2>
     <div class="score"><span class="big">${g.score}<small style="font-size:24px;color:var(--muted)"> / ${TOT}</small></span><span class="lv">${g.level}</span>${g.bonus?`<span class="lv">★ sfida: +${g.bonus}</span>`:""}</div>
-    <table class="pertab"><thead><tr><th>Esercizio</th><th>Punti</th></tr></thead><tbody>${EXN.map((n,i)=>`<tr><td>${i+1}. ${n}</td><td>${g.per[i]} / ${MAXP[i]}</td></tr>`).join("")}<tr><td>Sfida finale</td><td>${g.bonus} / 3</td></tr></tbody></table>
+    <table class="pertab"><thead><tr><th>Esercizio</th><th>Punti</th></tr></thead><tbody>${EXN.map((n,i)=>MAXP[i]?`<tr><td>${dn(i)}. ${n}</td><td>${g.per[i]} / ${MAXP[i]}</td></tr>`:"").join("")}${PROF==="simple"?"":`<tr><td>Sfida finale</td><td>${g.bonus} / 3</td></tr>`}</tbody></table>
     <p>Le caselle <b style="color:var(--good)">verdi</b> sono giuste, quelle <b style="color:var(--bad)">rosse</b> sono da ripassare.${sol?" Sotto ogni casella rossa trovi la risposta giusta.":""}</p>
     <div class="row"><a class="btn" href="#valuta">Compila «Come è andata?»</a><button class="btn ghost" type="button" id="reopen">Riapri la verifica (maestra)</button></div><div id="pinbox"></div></div>`;
   $("#ver").innerHTML=h;
@@ -308,13 +323,13 @@ function reopen(){const s=L.state(),v=V();s.extra.verPrev=(s.extra.verPrev||[]).
 function solUI(){const v=showSol();$("#solpick").innerHTML=[[false,"Solo punteggio e caselle verdi/rosse"],[true,"Anche le soluzioni giuste"]].map(([k,t])=>`<button class="btn${v===k?"":" ghost"}" type="button" data-sol="${k}">${t}</button>`).join("");
   $$("#solpick [data-sol]").forEach(b=>b.addEventListener("click",()=>{CQ.saveSettings({verSol:b.dataset.sol==="true"});$("#solsaved").textContent="Salvato per tutta la classe.";solUI()}))}
 
-const won=(S,i)=>S.extra&&S.extra.ver&&S.extra.ver.sub&&S.extra.ver.per&&S.extra.ver.per[i]===MAXP[i];
+const won=(S,i)=>{const v=S.extra&&S.extra.ver;if(!v||!v.sub||!v.per)return false;const m=(v.maxp||[6,10,8,10,5,8,11])[i];return m>0&&v.per[i]===m};
 L.init({
   key:"verifica-migliaia-v1",col:"verifica",subj:"mat",src:"verifica",title:"Verifica: le migliaia",
   tabs:["lezione","verifica","valuta"],home:"verifica",sets:{},
   badges:[
     {id:"consegna",n:"Verifica consegnata",d:"Hai consegnato la verifica",ok:S=>!!(S.extra&&S.extra.ver&&S.extra.ver.sub)},
-    {id:"esperto",n:"Esperto delle migliaia",d:"Almeno 44 punti su 58",ok:S=>!!(S.extra&&S.extra.ver&&S.extra.ver.sub&&S.extra.ver.score>=44)},
+    {id:"esperto",n:"Esperto delle migliaia",d:"Almeno tre quarti dei punti",ok:S=>!!(S.extra&&S.extra.ver&&S.extra.ver.sub&&S.extra.ver.score>=.76*(S.extra.ver.max||58))},
     {id:"pieno",n:"Esercizio perfetto",d:"Tutto giusto in almeno un esercizio",ok:S=>[0,1,2,3,4,5,6].some(i=>won(S,i))},
     {id:"sfida",n:"Re della sfida",d:"Tutta giusta la sfida finale",ok:S=>!!(S.extra&&S.extra.ver&&S.extra.ver.bonus===3)},
     {id:"riflessivo",n:"Riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
@@ -327,6 +342,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1202c"></script>
-<script src="valuta.js?v=1202c"></script>
+<script src="land.js?v=1202d"></script>
+<script src="valuta.js?v=1202d"></script>
 </body></html>
