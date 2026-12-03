@@ -49,7 +49,7 @@ C.GAMES=[
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1202e";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1202f";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;

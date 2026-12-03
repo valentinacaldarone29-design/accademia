@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1202e">
-<link rel="stylesheet" href="land.css?v=1202e">
+<link rel="stylesheet" href="cuccioli.css?v=1202f">
+<link rel="stylesheet" href="land.css?v=1202f">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--k:#E07A2E;--h:#2E8B57;--da:#D2325F;--u:#3D6FD6;--vk:#FFF1E4;--vh:#E6F6EC;--vda:#FDE8EE;--vu:#E7EEFC}
@@ -51,6 +51,7 @@
 .score .big{font:700 56px/1 var(--font-display);color:var(--accent)}
 .score .lv{font:700 22px var(--font-display);padding:6px 16px;border-radius:99px;background:var(--surface2)}
 .pertab{width:100%;border-collapse:collapse}.pertab td,.pertab th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.pertab td:last-child,.pertab th:last-child{text-align:right}
+.fixb{margin:4px 0 0 6px;border-radius:99px;border:2px solid;padding:3px 10px;font:700 13px var(--font-body);cursor:pointer;background:var(--surface);min-height:32px}.fixb.ok{color:var(--good);border-color:var(--good)}.fixb.ko{color:var(--bad);border-color:var(--bad)}.fixb small{font-weight:400}
 .warn{background:var(--warn-soft);border-radius:14px;padding:12px 14px}
 .progress{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:3px solid var(--line);padding:8px 0;margin:-6px 0 12px}
 .progress .bar{height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}.progress .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
@@ -148,7 +149,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1202e"></script>
+<script src="cuccioli.js?v=1202f"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -197,30 +198,33 @@ const showSol=()=>!!(VIEW||(CQ.settings&&CQ.settings.verSol));
 
 /* ---------- correzione ---------- */
 function grade(){
-  const a=V().ans,R={},per=[0,0,0,0,0,0,0];let bonus=0;
-  const mark=(id,ok,sol,e)=>{R[id]={ok,sol};if(ok)per[e]++};
-  W1.forEach(([n,w],i)=>mark("e1_"+i,word(a["e1_"+i])===word(w),w,0));
-  W2.forEach(([w,n],i)=>mark("e2_"+i,num(a["e2_"+i])===n,n,1));
-  DET.forEach((n,i)=>mark("e2d_"+i,num(a["e2d_"+i])===n,n,1));
-  T3.forEach((n,i)=>{const d=String(n).split("");const ok=d.every((x,j)=>String(a[`e3_${i}_${j}`]||"").trim()===x);d.forEach((x,j)=>R[`e3_${i}_${j}`]={ok:String(a[`e3_${i}_${j}`]||"").trim()===x,sol:x});if(ok)per[2]++});
-  V3.forEach(([n,p,val],i)=>mark("e3v_"+i,num(a["e3v_"+i])===val,val,2));
+  const a=V().ans,R={},U=[],per=[0,0,0,0,0,0,0],fx=V().fix||{};let bonus=0;
+  /* fx: correzioni della maestra (chiave → giusta sì/no) che prevalgono sulla correzione automatica */
+  const ov=(k,ok)=>fx[k]===undefined?ok:!!fx[k];
+  const one=(k,ok,sol,e)=>{const f=ov(k,ok);R[k]={ok:f,sol};U.push({k,auto:ok,ok:f,an:k});if(f){if(e<0)bonus++;else per[e]++}};
+  const multi=(k,parts,e,an,auto)=>{if(auto===undefined)auto=parts.every(p=>p[1]);const f=ov(k,auto);
+    parts.forEach(([id,ok,sol])=>{R[id]={ok:fx[k]===undefined?ok:f,sol}});U.push({k,auto,ok:f,an});if(f)per[e]++};
+  W1.forEach(([n,w],i)=>one("e1_"+i,word(a["e1_"+i])===word(w),w,0));
+  W2.forEach(([w,n],i)=>one("e2_"+i,num(a["e2_"+i])===n,n,1));
+  DET.forEach((n,i)=>one("e2d_"+i,num(a["e2d_"+i])===n,n,1));
+  T3.forEach((n,i)=>{const d=String(n).split("");multi("e3_"+i,d.map((x,j)=>[`e3_${i}_${j}`,String(a[`e3_${i}_${j}`]||"").trim()===x,x]),2,`e3_${i}_3`)});
+  V3.forEach(([n,p,val],i)=>one("e3v_"+i,num(a["e3v_"+i])===val,val,2));
   S4.forEach((n,i)=>{const d=String(n).split("").map(Number);
     const okK=d.every((x,j)=>{const v=num(a[`e4k_${i}_${j}`]);return (v==null?0:v)===x&&(x!==0||a[`e4k_${i}_${j}`]==null||a[`e4k_${i}_${j}`]===""||v===0)});
-    d.forEach((x,j)=>{const v=num(a[`e4k_${i}_${j}`]);R[`e4k_${i}_${j}`]={ok:(v==null?0:v)===x,sol:x}});
-    if(okK)per[3]++;
+    multi("e4k_"+i,d.map((x,j)=>{const v=num(a[`e4k_${i}_${j}`]);return [`e4k_${i}_${j}`,(v==null?0:v)===x,x]}),3,`e4k_${i}_3`,okK);
     const want=d.map((x,j)=>x*Math.pow(10,3-j)).filter(x=>x).sort((p,q)=>q-p);
     const got=[0,1,2,3].map(j=>num(a[`e4a_${i}_${j}`])).filter(x=>x).sort((p,q)=>q-p);
     const okA=want.length===got.length&&want.every((x,j)=>x===got[j]);
-    [0,1,2,3].forEach(j=>R[`e4a_${i}_${j}`]={ok:okA,sol:want.join(" + ")});if(okA)per[3]++});
-  C5.forEach(([t,n],i)=>mark("e5_"+i,num(a["e5_"+i])===n,n,4));
-  C6.forEach(([x,y,s],i)=>mark("e6_"+i,a["e6_"+i]===s,s,5));
-  const seq=(pre,arr,cmp)=>{const want=arr.slice().sort(cmp);const ok=want.every((x,j)=>num(a[pre+j])===x);want.forEach((x,j)=>R[pre+j]={ok:num(a[pre+j])===x,sol:x});if(ok)per[6]++};
+    multi("e4a_"+i,[0,1,2,3].map(j=>[`e4a_${i}_${j}`,okA,want.join(" + ")]),3,`e4a_${i}_3`,okA)});
+  C5.forEach(([t,n],i)=>one("e5_"+i,num(a["e5_"+i])===n,n,4));
+  C6.forEach(([x,y,s],i)=>one("e6_"+i,a["e6_"+i]===s,s,5));
+  const seq=(pre,arr,cmp)=>{const want=arr.slice().sort(cmp);multi(pre,want.map((x,j)=>[pre+j,num(a[pre+j])===x,x]),6,pre+(want.length-1))};
   seq("e7c_",CR,(p,q)=>p-q);seq("e7d_",DE,(p,q)=>q-p);
-  PS.forEach((n,i)=>{mark(`e7p_${i}`,num(a[`e7p_${i}`])===n-1,n-1,6);mark(`e7s_${i}`,num(a[`e7s_${i}`])===n+1,n+1,6)});
-  const okC=CONTA.every((x,j)=>num(a["e7n_"+j])===x);CONTA.forEach((x,j)=>R["e7n_"+j]={ok:num(a["e7n_"+j])===x,sol:x});if(okC)per[6]++;
-  [["sf_0",6042],["sf_1",9730],["sf_2",3079]].forEach(([id,n])=>{const ok=num(a[id])===n;R[id]={ok,sol:n};if(ok)bonus++});
+  PS.forEach((n,i)=>{one(`e7p_${i}`,num(a[`e7p_${i}`])===n-1,n-1,6);one(`e7s_${i}`,num(a[`e7s_${i}`])===n+1,n+1,6)});
+  multi("e7n",CONTA.map((x,j)=>["e7n_"+j,num(a["e7n_"+j])===x,x]),6,"e7n_"+(CONTA.length-1));
+  if(PROF!=="simple")[["sf_0",6042],["sf_1",9730],["sf_2",3079]].forEach(([id,n])=>one(id,num(a[id])===n,n,-1));
   const score=per.reduce((x,y)=>x+y,0);
-  return {R,per,bonus,score,level:LEVELS.find(l=>score/TOT>=l[0])[1]};
+  return {R,U,per,bonus,score,level:LEVELS.find(l=>score/TOT>=l[0])[1]};
 }
 
 /* ---------- disegno ---------- */
@@ -229,7 +233,7 @@ const kh=p=>`<span class="kh ${p}">${p}</span>`;
 function panel(i,body){if(!MAXP[i])return "";return `<div class="panel ex" id="ex${i}"><span class="pts" data-pts="${i}">${MAXP[i]} punti</span><h2><span class="n">${dn(i)}</span>${EXN[i]}</h2>${body}</div>`}
 const exS=t=>PROF==="simple"?`<p class="cons"><b>Esempio:</b> ${t}</p>`:"";
 function render(){
-  const ver=V(),host=$("#ver");applyProf(myProf());
+  const ver=V(),host=$("#ver");applyProf(myProf());syncFix();
   if(ver.sub)return renderDone();
   let h=`<div class="panel"><p class="lead" style="margin:0">Leggi bene ogni consegna. Le risposte si salvano da sole. Quando hai finito tutto, controlla e premi <b>Consegno</b> in fondo.</p><div class="legend"><b>Ricorda:</b> ${kh("k")} migliaia ${kh("h")} centinaia ${kh("da")} decine ${kh("u")} unità · 1 k = 10 h = 100 da = 1000 u</div></div>
   <div class="progress" id="prog"><div class="bar"><i></i></div><small></small></div>`;
@@ -264,9 +268,35 @@ function render(){
 /* ---------- la maestra guarda la verifica di un alunno (sola lettura) ---------- */
 function viewBanner(st){
   const d=document.createElement("div");d.className="panel";d.style.cssText="border:3px solid var(--accent);background:var(--surface2)";
-  d.innerHTML=`<p class="eyebrow">Sola lettura · ${esc(st)}</p><h2 style="margin:0 0 6px">La verifica di ${esc(VIEWN)}</h2><p style="margin:0 0 10px">Versione ${esc(PROFN[PROF]||"completa")}.</p><div class="row"><button class="btn" type="button" id="vedi-back">← Torna all'elenco</button></div>`;
+  d.innerHTML=`<p class="eyebrow">Sola lettura · ${esc(st)}</p><h2 style="margin:0 0 6px">La verifica di ${esc(VIEWN)}</h2><p style="margin:0 0 10px">Versione ${esc(PROFN[PROF]||"completa")}.${V().sub?" Se una correzione automatica non ti convince (per esempio un errore di ortografia nei numeri in parole), tocca <b>✓ giusta</b> o <b>✗ sbagliata</b> accanto alla risposta: il punteggio si aggiorna e il bambino vede la tua correzione.":""}</p><div class="row"><button class="btn" type="button" id="vedi-back">← Torna all'elenco</button></div>`;
   $("#ver").prepend(d);$("#vedi-back").addEventListener("click",()=>{VIEW=null;location.hash="#lezione"});
   const rb=$("#reopen");if(rb)rb.remove();const ln=$('#ver a[href="#valuta"]');if(ln)ln.remove();
+}
+let ALL={},VIEWID="";
+function fixButtons(g){
+  const fx=VIEW.fix||{};
+  g.U.forEach(u=>{let el=document.getElementById(u.an)||$(`#ver [data-cmp="${u.an}"]`);if(!el)return;
+    if(el.nextElementSibling&&el.nextElementSibling.classList.contains("sol"))el=el.nextElementSibling;
+    const b=document.createElement("button");b.type="button";b.className="fixb "+(u.ok?"ok":"ko");
+    b.innerHTML=(u.ok?"✓ giusta":"✗ sbagliata")+(fx[u.k]!==undefined?" <small>(corretta da te)</small>":"");
+    b.title="Tocca per cambiare";b.setAttribute("aria-label",(u.ok?"Giusta":"Sbagliata")+": tocca per cambiare");
+    b.addEventListener("click",()=>toggleFix(u));el.after(b)});
+}
+async function toggleFix(u){
+  const fx=Object.assign({},VIEW.fix||{}),nv=!u.ok;
+  if(nv===u.auto)delete fx[u.k];else fx[u.k]=nv;
+  VIEW.fix=fx;const g=grade();VIEW.score=g.score;VIEW.per=g.per;VIEW.bonus=g.bonus;VIEW.level=g.level;VIEW.fixAt=Date.now();
+  const y=window.scrollY;render();window.scrollTo(0,y);
+  try{const doc=JSON.parse(JSON.stringify(ALL[VIEWID]||{}));const v=JSON.parse(JSON.stringify(VIEW));delete v._prof;doc.extra=doc.extra||{};doc.extra.ver=v;ALL[VIEWID]=doc;
+    if(CQ.mode==="db"&&CQ.db)await CQ.db.doc("verifica/"+VIEWID).set(doc);else localStorage.setItem("verifica-migliaia-v1:"+VIEWID,JSON.stringify(doc));
+    L.toast("Correzione salvata: "+g.score+" / "+TOT)}catch(e){L.toast("Non riesco a salvare la correzione. Controlla la connessione e riprova.")}
+}
+/* il bambino vede le correzioni della maestra anche se ha la verifica salvata sul suo tablet */
+let FIXCHK=false;
+async function syncFix(){
+  if(FIXCHK||VIEW)return;FIXCHK=true;const id=CQ.who&&CQ.who();if(!id||!(CQ.mode==="db"&&CQ.db))return;
+  try{const sn=await CQ.db.doc("verifica/"+id).get();const d=sn.exists&&sn.data(),dv=d&&d.extra&&d.extra.ver;
+    if(dv&&dv.fixAt&&dv.fixAt!==V().fixAt){const v=V();["fix","fixAt","score","per","bonus","level"].forEach(k=>{if(dv[k]!==undefined)v[k]=dv[k]});L.save();if(location.hash==="#verifica")render()}}catch(e){}
 }
 async function loadAll(){
   const out={};
@@ -276,14 +306,14 @@ async function loadAll(){
 }
 async function vediList(){
   const host=$("#vedi-list");if(!host)return;host.innerHTML='<span class="hint">Carico le verifiche…</span>';
-  const all=await loadAll();
+  const all=await loadAll();ALL=all||{};
   if(!all){host.innerHTML='<span class="hint">Non riesco a leggere le verifiche. Controlla la connessione e riapri questa pagina.</span>';return}
   const ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
   host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],v=all[id]&&all[id].extra&&all[id].extra.ver;
     const st=!v?"non iniziata":v.sub?`${v.score} / ${v.max||58}`:`in corso (${Object.keys(v.ans||{}).filter(k=>String(v.ans[k]).trim()!=="").length} risposte)`;
     return `<button class="btn${v?"":" ghost"}" type="button" data-vedi="${esc(id)}"${v?"":" disabled"}><b>${esc(p.n)}</b>&nbsp;· ${esc(st)}</button>`}).join("")||'<span class="hint">Non ci sono ancora alunni.</span>';
   $$("[data-vedi]",host).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vedi,v=all[id].extra.ver,p=CQ.pupils[id]||{};
-    VIEW=JSON.parse(JSON.stringify(v));VIEW._prof=p.simple?"simple":p.few?"few":"";VIEWN=p.n||"";
+    VIEW=JSON.parse(JSON.stringify(v));VIEW._prof=p.simple?"simple":p.few?"few":"";VIEWN=p.n||"";VIEWID=id;
     if(location.hash==="#verifica")render();else location.hash="#verifica"}));
 }
 /* ---------- audio per chi legge in stampatello maiuscolo ---------- */
@@ -343,7 +373,7 @@ function renderDone(){
   $$("#ver [data-pts]").forEach(p=>{const i=+p.dataset.pts;p.textContent=`${g.per[i]} / ${MAXP[i]}`;p.classList.add("done")});
   $$("#ver [data-say]").forEach(b=>b.addEventListener("click",()=>say(b.dataset.say)));
   addAudio();
-  if(VIEW){viewBanner("consegnata il "+new Date(V().at||Date.now()).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}));return}
+  if(VIEW){fixButtons(g);viewBanner("consegnata il "+new Date(V().at||Date.now()).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}));return}
   $("#reopen").addEventListener("click",()=>{
     const tm=CQ.teacher&&CQ.teacher();
     if(tm){reopen();return}
@@ -376,6 +406,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1202e"></script>
-<script src="valuta.js?v=1202e"></script>
+<script src="land.js?v=1202f"></script>
+<script src="valuta.js?v=1202f"></script>
 </body></html>
