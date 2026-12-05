@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1205a">
-<link rel="stylesheet" href="land.css?v=1205a">
+<link rel="stylesheet" href="cuccioli.css?v=1205b">
+<link rel="stylesheet" href="land.css?v=1205b">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -102,7 +102,7 @@
       <div>
         <p class="eyebrow">Vacanze di Natale · dal 23 dicembre al 6 gennaio</p>
         <h1>Il calendario delle feste</h1>
-        <p class="lead">Ogni giorno si apre una casella: fai l'esercizio sul quaderno e guarda il tuo avatar diventare sempre più natalizio!</p>
+        <p class="lead">Ogni giorno si apre una casella: fai l'esercizio (sul quaderno o sul foglio) e guarda il tuo avatar diventare sempre più natalizio!</p>
       </div>
     </div>
     <div class="board">
@@ -130,11 +130,11 @@
     <p class="eyebrow">Per la maestra · compiti delle vacanze</p>
     <h2>Il calendario delle feste</h2>
     <dl class="facts" style="margin-top:12px">
-      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio da fare sul quaderno: il bambino tocca «Ho finito sul quaderno» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
+      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
       <div><dt>L'avatar natalizio</dt><dd>Ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, cappello di Babbo Natale, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
       <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Tecnologia (materiali).</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
-      <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Gli esercizi sul quaderno li controlli al rientro.</dd></div>
+      <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Quaderni e fogli li controlli al rientro.</dd></div>
     </dl>
   </div>
   <div class="panel">
@@ -189,7 +189,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1205a"></script>
+<script src="cuccioli.js?v=1205b"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -204,19 +204,19 @@ const DAYS=[
  {d:"12-23",m:"Matematica",ic:"🎅",t:"I regali di Babbo Natale",
   full:{p:"Nel laboratorio di Babbo Natale gli elfi preparano i regali. Risolvi i problemi sul quaderno: scrivi i dati, l'operazione e la risposta.",it:["Lunedì gli elfi impacchettano 1.245 regali e martedì 1.368. Quanti regali in tutto?","Babbo Natale deve consegnare 4.500 regali. Ne ha già consegnati 2.750. Quanti ne mancano?","Sulla slitta ci sono 860 pacchi rossi e 575 pacchi verdi. Quanti pacchi ci sono? Quanti pacchi rossi ci sono più di quelli verdi?"]},
   simple:{p:"Risolvi i problemi sul quaderno: scrivi l'operazione e la risposta.",it:["Gli elfi hanno 125 regali. Ne fanno altri 30. Quanti regali hanno adesso?","Sulla slitta ci sono 48 pacchi. Babbo Natale ne consegna 20. Quanti pacchi restano?"]}},
- {d:"12-24",m:"Arte e Geometria",ic:"⭐",t:"Il biglietto di auguri",
-  full:{p:"È la Vigilia! Prepara sul quaderno, o su un cartoncino, un biglietto di auguri.",it:["Disegna una grande stella con una linea spezzata chiusa e colora di giallo la regione interna.","Intorno disegna una cornice con linee curve aperte, come onde, e con linee miste.","Scrivi dentro «Buon Natale» e il tuo nome. Sotto scrivi i nomi delle linee che hai usato."]},
-  simple:{p:"È la Vigilia! Prepara un biglietto di auguri sul quaderno.",it:["Disegna una stella con una linea spezzata chiusa. Colora l'interno di giallo.","Scrivi «Buon Natale» e il tuo nome."]}},
+ {d:"12-24",m:"Arte e Geometria",q:"foglio",ic:"⭐",t:"Il biglietto di auguri",
+  full:{p:"È la Vigilia! Prepara sul foglio un biglietto di auguri.",it:["Disegna una grande stella con una linea spezzata chiusa e colora di giallo la regione interna.","Intorno disegna una cornice con linee curve aperte, come onde, e con linee miste.","Scrivi dentro «Buon Natale» e il tuo nome. Sotto scrivi i nomi delle linee che hai usato."]},
+  simple:{p:"È la Vigilia! Prepara un biglietto di auguri sul foglio.",it:["Disegna una stella con una linea spezzata chiusa. Colora l'interno di giallo.","Scrivi «Buon Natale» e il tuo nome."]}},
  {d:"12-25",festa:"Natale",ic:"🎄",t:"Buon Natale! Decora l'albero",game:"albero",p:"Oggi è festa! Decora l'albero: tocca una pallina e poi il cerchio con il risultato giusto."},
  {d:"12-26",festa:"Santo Stefano",ic:"🎁",t:"Il memory di Santo Stefano",game:"memory",p:"Gira due carte alla volta e trova le coppie: un'operazione e il suo risultato."},
  {d:"12-27",m:"Matematica",ic:"🔢",t:"I numeri della fabbrica dei giocattoli",
   full:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Scomponi in k, h, da, u: 3.482 · 5.907 · 2.060","Scrivi in cifre: seimilacentoventi · ottomilaquindici","Metti in ordine dal più piccolo al più grande: 4.250 · 4.025 · 4.520 · 2.450"]},
   simple:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Disegna la tabella h, da, u e scrivi questi numeri, una cifra per casella: 482 · 607","Scrivi in cifre: trecento · venti · cinque"]}},
- {d:"12-28",m:"Geografia",ic:"🗺️",t:"La mappa della stanza delle feste",
-  full:{p:"Disegna sul quaderno la pianta della stanza dove c'è l'albero di Natale, vista dall'alto.",it:["Disegna i mobili con forme semplici e l'albero con un cerchio verde.","Fai una legenda: un colore per ogni oggetto.","Disegna con le frecce il percorso dalla porta all'albero e descrivilo: «vado avanti 3 passi, giro a destra…»."]},
-  simple:{p:"Disegna sul quaderno la stanza con l'albero, vista dall'alto.",it:["Disegna la porta e l'albero (un cerchio verde).","Disegna una freccia dalla porta all'albero."]}},
- {d:"12-29",m:"Scienze",ic:"🧊",t:"Il cubetto che sparisce",
-  full:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino e osservalo ogni 15 minuti.",it:["Disegna sul quaderno il cubetto all'inizio, dopo 15 minuti e dopo 30 minuti.","Scrivi in che stato è l'acqua all'inizio (solido) e alla fine (liquido).","Spiega con parole tue perché il ghiaccio si scioglie."]},
+ {d:"12-28",m:"Geografia",q:"foglio",ic:"🗺️",t:"La mappa della stanza delle feste",
+  full:{p:"Disegna sul foglio la pianta della stanza dove c'è l'albero di Natale, vista dall'alto.",it:["Disegna i mobili con forme semplici e l'albero con un cerchio verde.","Fai una legenda: un colore per ogni oggetto.","Disegna con le frecce il percorso dalla porta all'albero e descrivilo: «vado avanti 3 passi, giro a destra…»."]},
+  simple:{p:"Disegna sul foglio la stanza con l'albero, vista dall'alto.",it:["Disegna la porta e l'albero (un cerchio verde).","Disegna una freccia dalla porta all'albero."]}},
+ {d:"12-29",m:"Scienze",q:"foglio",ic:"🧊",t:"Il cubetto che sparisce",
+  full:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino e osservalo ogni 15 minuti.",it:["Disegna sul foglio il cubetto all'inizio, dopo 15 minuti e dopo 30 minuti.","Scrivi in che stato è l'acqua all'inizio (solido) e alla fine (liquido).","Spiega con parole tue perché il ghiaccio si scioglie."]},
   simple:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino.",it:["Disegna il cubetto all'inizio e alla fine.","Scrivi: all'inizio è solido, alla fine è liquido."]}},
  {d:"12-30",m:"Matematica",ic:"⛄",t:"Le operazioni del pupazzo di neve",
   full:{p:"Il pupazzo di neve ha preparato quattro operazioni. Eseguile in colonna sul quaderno e fai la prova delle sottrazioni.",it:["2.345 + 1.278","6.002 − 3.456","875 + 649","1.500 − 785"]},
@@ -231,9 +231,9 @@ const DAYS=[
  {d:"01-03",m:"Geometria",ic:"📏",t:"Il pupazzo di linee",
   full:{p:"Disegna sul quaderno, usando il righello dove serve.",it:["Un pupazzo di neve fatto solo di linee curve chiuse.","Un albero di Natale fatto con una linea spezzata chiusa, con il suo tronco.","Accanto disegna una retta, una semiretta e un segmento (le rette con il tratteggio alle estremità) e scrivi i nomi."]},
   simple:{p:"Disegna sul quaderno.",it:["Un pupazzo di neve con tre cerchi: sono linee curve chiuse.","Un albero con una linea spezzata chiusa."]}},
- {d:"01-04",m:"Tecnologia",ic:"🧶",t:"Di che cosa sono fatti?",
-  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe…",it:["Fai una tabella sul quaderno con tre colonne: oggetto, materiale, è fragile? (sì o no).","Scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."]},
-  simple:{p:"Cerca in casa 3 oggetti delle feste.",it:["Disegnali sul quaderno.","Accanto a ognuno scrivi il materiale: vetro, carta, plastica, stoffa o legno."]}},
+ {d:"01-04",m:"Tecnologia",q:"foglio",ic:"🧶",t:"Di che cosa sono fatti?",
+  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe…",it:["Fai una tabella sul foglio con tre colonne: oggetto, materiale, è fragile? (sì o no).","Scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."]},
+  simple:{p:"Cerca in casa 3 oggetti delle feste.",it:["Disegnali sul foglio.","Accanto a ognuno scrivi il materiale: vetro, carta, plastica, stoffa o legno."]}},
  {d:"01-05",m:"Matematica",ic:"🧹",t:"Le caramelle della Befana",
   full:{p:"Domani arriva la Befana! Risolvi sul quaderno: scrivi i dati, l'operazione e la risposta.",it:["La Befana ha 2.000 caramelle. Ne mette 1.275 nelle calze. Quante caramelle le restano?","In una calza ci sono 35 caramelle e 18 cioccolatini. Quanti dolci ci sono?","La Befana vola 3.450 metri il primo giorno e 2.980 metri il secondo. Quanti metri in tutto?"]},
   simple:{p:"Domani arriva la Befana! Risolvi sul quaderno: scrivi l'operazione e la risposta.",it:["La Befana ha 50 caramelle. Ne mette 20 in una calza. Quante caramelle le restano?","In una calza ci sono 12 caramelle e 5 cioccolatini. Quanti dolci ci sono?"]}},
@@ -317,7 +317,7 @@ function openDay(k){
   if(!x.festa){
     const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?v.it.slice(0,2):v.it;
     h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol></div>
-      <div class="quad">✏️ Sul quaderno scrivi la data e il titolo: «${esc(x.t)}».</div>`;
+      <div class="quad">${x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno di matematica scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
   }else{
     h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
   }
@@ -334,7 +334,7 @@ function doneBox(k){
   if(dn){box.innerHTML=L.fb("good",x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
     $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(isT())return;C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
   if(x.festa){box.innerHTML="";return}
-  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul quaderno</button>`;
+  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul ${x.q==="foglio"?"foglio":"quaderno"}</button>`;
   $("#fatto").addEventListener("click",()=>finishDay(k,false));
 }
 function finishDay(k,game){
@@ -430,7 +430,7 @@ L.init({
     {id:"campione",n:"Campione delle feste",d:"Completa tutte le 15 caselle",ok:S=>Object.keys(((S.extra||{}).cal||{}).done||{}).length>=15},
     {id:"riflessivo",n:"Elfo riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
   ],
-  vq:["📅 Ho fatto i compiti delle vacanze un po' ogni giorno.","✏️ Ho lavorato con ordine sul quaderno.","🧠 Gli esercizi di matematica li ho fatti da solo.","🎨 Mi sono impegnato nei disegni e nelle attività creative.","🎮 Mi sono divertito con i giochi delle feste."],
+  vq:["📅 Ho fatto i compiti delle vacanze un po' ogni giorno.","✏️ Ho lavorato con ordine sul quaderno e sui fogli.","🧠 Gli esercizi di matematica li ho fatti da solo.","🎨 Mi sono impegnato nei disegni e nelle attività creative.","🎮 Mi sono divertito con i giochi delle feste."],
   likes:["Gli esercizi di matematica","I disegni","L'esperimento del ghiaccio","I giochi delle feste","Vedere crescere il mio avatar"],
   imprevisti:[["Sorpresa","Oggi tutti cantano una canzone di Natale."]],
   onEnter:()=>{CUR=null;$("#day").hidden=true},
@@ -440,6 +440,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1205a"></script>
-<script src="valuta.js?v=1205a"></script>
+<script src="land.js?v=1205b"></script>
+<script src="valuta.js?v=1205b"></script>
 </body></html>
