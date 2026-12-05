@@ -1,0 +1,445 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta http-equiv="Cache-Control" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3172f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il calendario delle feste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1205a">
+<link rel="stylesheet" href="land.css?v=1205a">
+<link rel="stylesheet" href="lab.css">
+<style>
+/* colori delle feste: rosso, verde abete, oro, neve */
+:root{--xr:#b3172f;--xr-d:#8f0f24;--xg:#1f6b45;--xg-soft:#E3F2E8;--xo:#f2b632;--xo-soft:#FFF4D6;--snow:#F4F8FF}
+.tabs a .ti{margin-right:4px}
+/* la scena dell'avatar */
+.xwrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.xwrap{grid-template-columns:minmax(260px,380px) minmax(0,1fr);align-items:start}}
+.xs{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;margin:0 auto;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1d3b6e 0%,#3f6fb0 55%,#dfeaf7 56%,#ffffff 100%);box-shadow:0 6px 0 #c9d6ea}
+.xs>*{position:absolute}
+.xs .xav{left:10%;top:9%;width:80%;z-index:3}
+.xs .em{line-height:1;z-index:4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.xs .glow{inset:8% 10% 4%;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.75),rgba(255,215,90,0) 65%);z-index:1}
+.xs .frame{inset:0;border-radius:26px;border:10px solid #1f6b45;box-shadow:inset 0 0 0 3px #f2b632;z-index:6;pointer-events:none}
+.xs .berry{width:5%;height:5%;border-radius:50%;background:#d2325f;z-index:7;border:2px solid #fff}
+.xs .hat{z-index:5}
+.xs .lights{left:0;top:0;width:100%;z-index:5}
+.xs .flake{color:#fff;z-index:2;animation:xfall linear infinite;opacity:.9}
+@keyframes xfall{from{transform:translateY(-20%)}to{transform:translateY(560%)}}
+@keyframes xbulb{0%,100%{opacity:1}50%{opacity:.35}}
+.xs .lights circle{animation:xbulb 1.6s ease-in-out infinite}
+.xs .lights circle:nth-child(odd){animation-delay:.8s}
+@media (prefers-reduced-motion:reduce){.xs .flake,.xs .lights circle{animation:none}}
+.xstage{text-align:center;display:grid;gap:4px}
+.xstage b{font:700 24px/1.15 var(--font-display);color:var(--xr)}
+.xbar{height:14px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.xbar i{display:block;height:100%;background:linear-gradient(90deg,#1f6b45,#f2b632)}
+/* il calendario */
+.doors{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.door{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:3px solid var(--xg);background:var(--surface);cursor:pointer;min-height:112px;font-family:var(--font-display);color:var(--ink)}
+.door .dn{font:700 30px/1 var(--font-display)}
+.door .dm{font-size:13px;font-weight:600;color:var(--muted)}
+.door .di{font-size:28px;line-height:1.1}
+.door .dt{font-size:12px;font-weight:700;color:var(--muted)}
+.door.festa{border-color:var(--xo);background:var(--xo-soft)}
+.door.done{border-color:#2E9E5B;background:var(--good-soft)}
+.door.done::after{content:"✓";position:absolute;top:4px;right:8px;font:700 20px var(--font-display);color:#2E9E5B}
+.door.locked{border-style:dashed;border-color:var(--line);background:var(--surface2);cursor:default;opacity:.8}
+.door.locked .di{filter:grayscale(1)}
+.door.today{box-shadow:0 0 0 4px rgba(179,23,47,.35)}
+/* il giorno */
+.dayh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chipx{display:inline-block;padding:4px 12px;border-radius:99px;font:700 14px var(--font-display);background:var(--xg-soft);color:var(--xg)}
+.chipx.f{background:var(--xo-soft);color:#8a5a00}
+.task{font-size:19px;line-height:1.5}
+.task ol{margin:8px 0 0;padding-left:26px}.task li{margin:6px 0}
+.quad{margin-top:10px;padding:10px 14px;border-radius:14px;background:#F2F6FF;border:2px dashed #9db4e0;font-weight:700}
+.faces{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.faces button{min-height:48px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:var(--surface);font:700 16px var(--font-display);cursor:pointer;color:var(--ink)}
+.faces button[aria-pressed=true]{border-color:var(--xg);background:var(--xg-soft)}
+.vid{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* giochi */
+.tree{position:relative;width:min(360px,90%);margin:0 auto}
+.tree svg{width:100%;height:auto;display:block}
+.spot{cursor:pointer}
+.orns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.orn{min-height:52px;min-width:92px;padding:6px 12px;border-radius:99px;border:3px solid var(--xr);background:#fff;font:700 19px var(--font-display);cursor:pointer;color:var(--ink)}
+.orn[aria-pressed=true]{background:var(--xr);color:#fff}
+.orn:disabled{opacity:.3;cursor:default}
+.mem{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px;margin:0 auto}
+.mc{aspect-ratio:1/1.1;border-radius:14px;border:3px solid var(--xg);background:var(--xg);color:#fff;font:700 22px var(--font-display);cursor:pointer;display:grid;place-items:center;padding:4px;text-align:center}
+.mc.up{background:#fff;color:var(--ink)}
+.mc.ok{background:var(--good-soft);border-color:#2E9E5B;color:var(--ink);cursor:default}
+.cd{display:grid;gap:14px;justify-items:center;text-align:center}
+.cd .big{font:700 clamp(40px,9vw,72px)/1 var(--font-display);color:var(--xr)}
+.cdo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cdo button{min-width:110px;min-height:56px;border-radius:16px;border:3px solid var(--xg);background:#fff;font:700 24px var(--font-display);cursor:pointer;color:var(--ink)}
+.sky{position:relative;width:100%;max-width:560px;height:160px;border-radius:18px;background:#0e1a33;overflow:hidden}
+.sky span{position:absolute;font-size:44px;animation:xboom 1.4s ease-out infinite}
+@keyframes xboom{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:scale(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sky span{animation:none}}
+.sock{width:min(200px,50vw)}
+.rq{font:700 24px/1.3 var(--font-display);margin:0}
+.gfb{padding:12px 14px;border-radius:16px;display:grid;gap:4px;text-align:left;width:100%}
+.gfb b{font:700 20px var(--font-display)}
+.gfb.ok{background:var(--good-soft);border:2px solid #2E9E5B}
+.gfb.ko{background:#FFECEC;border:2px solid #E5484D}
+.vlinks{display:grid;gap:10px}
+.vlinks label{font-weight:700}
+.vlinks input{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:8px 12px;font:400 16px var(--font-body)}
+.prev{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prev input[type=range]{width:min(320px,70vw)}
+</style>
+<link rel="stylesheet" href="gioco.css?v=1">
+</head><body>
+
+<header>
+  <svg class="deco" viewBox="0 0 200 170" aria-hidden="true">
+    <path d="M100 20 L140 90 L120 90 L150 140 L50 140 L80 90 L60 90 Z" fill="#1f6b45" opacity=".85"/>
+    <circle cx="100" cy="20" r="9" fill="#f2b632"/><circle cx="90" cy="80" r="6" fill="#b3172f"/><circle cx="118" cy="118" r="6" fill="#f2b632"/>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="eyebrow">Vacanze di Natale · dal 23 dicembre al 6 gennaio</p>
+        <h1>Il calendario delle feste</h1>
+        <p class="lead">Ogni giorno si apre una casella: fai l'esercizio sul quaderno e guarda il tuo avatar diventare sempre più natalizio!</p>
+      </div>
+    </div>
+    <div class="board">
+      <div class="stars"><b id="stars">0</b><small>stelle</small></div>
+      <ul class="badges" id="badges" aria-label="Badge"></ul>
+    </div>
+    <div id="cq-chip"></div>
+    <div class="who" id="who" hidden><span>Elfo: <b id="who-name"></b></span><button class="link" id="switch" type="button">Cambia alunno</button><a class="link" href="index.html">Accademia dei Talenti</a></div>
+  </div>
+</header>
+
+<nav aria-label="Argomenti" hidden>
+  <div class="wrap"><div class="tabs">
+    <a href="#lezione" data-teacher hidden>Per la maestra</a>
+    <a href="#calendario"><span class="ti" aria-hidden="true">🎄</span>Il calendario</a>
+    <a href="#valuta"><span class="ti" aria-hidden="true">🪞</span>Come è andata?</a>
+  </div></div>
+</nav>
+
+<main class="wrap" hidden>
+
+<!-- PER LA MAESTRA -->
+<section class="view" id="sec-lezione" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Per la maestra · compiti delle vacanze</p>
+    <h2>Il calendario delle feste</h2>
+    <dl class="facts" style="margin-top:12px">
+      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio da fare sul quaderno: il bambino tocca «Ho finito sul quaderno» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
+      <div><dt>L'avatar natalizio</dt><dd>Ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, cappello di Babbo Natale, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
+      <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Tecnologia (materiali).</dd></div>
+      <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
+      <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Gli esercizi sul quaderno li controlli al rientro.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Anteprima</p>
+    <h3>Come cresce l'avatar</h3>
+    <div class="prev"><label for="prev-n">Caselle completate: <b id="prev-v">0</b></label><input id="prev-n" type="range" min="0" max="15" value="0"></div>
+    <div class="xwrap" style="margin-top:10px"><div id="prev-scene"></div><div id="prev-name" class="xstage"></div></div>
+    <p class="hint">In modalità maestra tutte le caselle sono aperte, così puoi provare esercizi e giochi. Non si salva niente.</p>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Video dei giorni di festa</p>
+    <h3>Aggiungi un video (facoltativo)</h3>
+    <p>Incolla l'indirizzo di un video YouTube adatto ai bambini. Il bambino lo vedrà nella casella di quel giorno. Lascia vuoto se non vuoi un video.</p>
+    <div class="vlinks" id="vlinks"></div>
+    <div class="row"><button class="btn" type="button" id="vsave">Salva i video</button><span class="hint" id="vmsg" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<!-- IL CALENDARIO -->
+<section class="view" id="sec-calendario" hidden data-lp="off">
+  <div class="panel">
+    <div class="xwrap">
+      <div id="scene"></div>
+      <div>
+        <div class="xstage" id="stage"></div>
+        <div id="cal-msg"></div>
+        <h2 style="margin:14px 0 8px">Le caselle</h2>
+        <div class="doors" id="doors"></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="day" hidden></div>
+</section>
+
+<!-- AUTOVALUTAZIONE -->
+<section class="view" id="sec-valuta" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda di autovalutazione</p>
+    <h2>Come sono andati i compiti delle feste?</h2>
+    <p class="lead">Scegli il gradino giusto per te. Non ci sono risposte sbagliate.</p>
+    <form id="vform" autocomplete="off">
+      <div id="vitems"></div>
+      <fieldset class="item"><legend>Che cosa mi è piaciuto di più?</legend><div class="likes" id="vlikes"></div></fieldset>
+    </form>
+    <div class="row"><button class="btn" id="v-done" type="button" disabled>Ho finito</button></div>
+    <div class="summary" id="v-sum" hidden></div>
+  </div>
+</section>
+
+<p class="foot">Le stelle del calendario fanno crescere il tuo avatar dell'Accademia dei Talenti.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1205a"></script>
+<script src="lab.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const need=k=>!!(CQ.need&&CQ.need(k));
+const SIMPLE=()=>need("simple"),FEW=()=>need("few")||need("simple");
+
+/* ---------- le 15 caselle ---------- */
+const DAYS=[
+ {d:"12-23",m:"Matematica",ic:"🎅",t:"I regali di Babbo Natale",
+  full:{p:"Nel laboratorio di Babbo Natale gli elfi preparano i regali. Risolvi i problemi sul quaderno: scrivi i dati, l'operazione e la risposta.",it:["Lunedì gli elfi impacchettano 1.245 regali e martedì 1.368. Quanti regali in tutto?","Babbo Natale deve consegnare 4.500 regali. Ne ha già consegnati 2.750. Quanti ne mancano?","Sulla slitta ci sono 860 pacchi rossi e 575 pacchi verdi. Quanti pacchi ci sono? Quanti pacchi rossi ci sono più di quelli verdi?"]},
+  simple:{p:"Risolvi i problemi sul quaderno: scrivi l'operazione e la risposta.",it:["Gli elfi hanno 125 regali. Ne fanno altri 30. Quanti regali hanno adesso?","Sulla slitta ci sono 48 pacchi. Babbo Natale ne consegna 20. Quanti pacchi restano?"]}},
+ {d:"12-24",m:"Arte e Geometria",ic:"⭐",t:"Il biglietto di auguri",
+  full:{p:"È la Vigilia! Prepara sul quaderno, o su un cartoncino, un biglietto di auguri.",it:["Disegna una grande stella con una linea spezzata chiusa e colora di giallo la regione interna.","Intorno disegna una cornice con linee curve aperte, come onde, e con linee miste.","Scrivi dentro «Buon Natale» e il tuo nome. Sotto scrivi i nomi delle linee che hai usato."]},
+  simple:{p:"È la Vigilia! Prepara un biglietto di auguri sul quaderno.",it:["Disegna una stella con una linea spezzata chiusa. Colora l'interno di giallo.","Scrivi «Buon Natale» e il tuo nome."]}},
+ {d:"12-25",festa:"Natale",ic:"🎄",t:"Buon Natale! Decora l'albero",game:"albero",p:"Oggi è festa! Decora l'albero: tocca una pallina e poi il cerchio con il risultato giusto."},
+ {d:"12-26",festa:"Santo Stefano",ic:"🎁",t:"Il memory di Santo Stefano",game:"memory",p:"Gira due carte alla volta e trova le coppie: un'operazione e il suo risultato."},
+ {d:"12-27",m:"Matematica",ic:"🔢",t:"I numeri della fabbrica dei giocattoli",
+  full:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Scomponi in k, h, da, u: 3.482 · 5.907 · 2.060","Scrivi in cifre: seimilacentoventi · ottomilaquindici","Metti in ordine dal più piccolo al più grande: 4.250 · 4.025 · 4.520 · 2.450"]},
+  simple:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Disegna la tabella h, da, u e scrivi questi numeri, una cifra per casella: 482 · 607","Scrivi in cifre: trecento · venti · cinque"]}},
+ {d:"12-28",m:"Geografia",ic:"🗺️",t:"La mappa della stanza delle feste",
+  full:{p:"Disegna sul quaderno la pianta della stanza dove c'è l'albero di Natale, vista dall'alto.",it:["Disegna i mobili con forme semplici e l'albero con un cerchio verde.","Fai una legenda: un colore per ogni oggetto.","Disegna con le frecce il percorso dalla porta all'albero e descrivilo: «vado avanti 3 passi, giro a destra…»."]},
+  simple:{p:"Disegna sul quaderno la stanza con l'albero, vista dall'alto.",it:["Disegna la porta e l'albero (un cerchio verde).","Disegna una freccia dalla porta all'albero."]}},
+ {d:"12-29",m:"Scienze",ic:"🧊",t:"Il cubetto che sparisce",
+  full:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino e osservalo ogni 15 minuti.",it:["Disegna sul quaderno il cubetto all'inizio, dopo 15 minuti e dopo 30 minuti.","Scrivi in che stato è l'acqua all'inizio (solido) e alla fine (liquido).","Spiega con parole tue perché il ghiaccio si scioglie."]},
+  simple:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino.",it:["Disegna il cubetto all'inizio e alla fine.","Scrivi: all'inizio è solido, alla fine è liquido."]}},
+ {d:"12-30",m:"Matematica",ic:"⛄",t:"Le operazioni del pupazzo di neve",
+  full:{p:"Il pupazzo di neve ha preparato quattro operazioni. Eseguile in colonna sul quaderno e fai la prova delle sottrazioni.",it:["2.345 + 1.278","6.002 − 3.456","875 + 649","1.500 − 785"]},
+  simple:{p:"Il pupazzo di neve ha preparato tre operazioni. Eseguile in colonna sul quaderno.",it:["342 + 125","568 − 231","256 + 137"]}},
+ {d:"12-31",m:"Musica e Matematica",ic:"🥁",t:"Il conto alla rovescia di San Silvestro",
+  full:{p:"Stasera finisce l'anno: si conta alla rovescia!",it:["Scrivi sul quaderno i numeri da 1.000 a 0, contando all'indietro di 100 in 100.","Inventa una filastrocca di 4 righe per il nuovo anno e scrivila.","Leggila battendo le mani a tempo: un battito per ogni sillaba."]},
+  simple:{p:"Stasera finisce l'anno: si conta alla rovescia!",it:["Scrivi sul quaderno i numeri da 100 a 0, contando all'indietro di 10 in 10.","Leggili battendo le mani a ogni numero."]}},
+ {d:"01-01",festa:"Capodanno",ic:"🎆",t:"Buon anno! I fuochi d'artificio",game:"countdown",p:"Fai partire i fuochi d'artificio: scegli sempre il numero giusto del conto alla rovescia!"},
+ {d:"01-02",m:"Matematica",ic:"✖️",t:"Le palline dell'albero",
+  full:{p:"Su ogni ramo dell'albero ci sono 6 palline.",it:["Scrivi sul quaderno la tabellina del 6 fino a 6 × 10.","Disegna 4 rami con 6 palline ciascuno. Quante palline? Scrivi la moltiplicazione.","Se le palline sono 42, quanti rami ci sono?"]},
+  simple:{p:"Su ogni ramo dell'albero ci sono 2 palline.",it:["Disegna sul quaderno 5 rami con 2 palline ciascuno.","Scrivi: 2 + 2 + 2 + 2 + 2 = ___ e 5 × 2 = ___"]}},
+ {d:"01-03",m:"Geometria",ic:"📏",t:"Il pupazzo di linee",
+  full:{p:"Disegna sul quaderno, usando il righello dove serve.",it:["Un pupazzo di neve fatto solo di linee curve chiuse.","Un albero di Natale fatto con una linea spezzata chiusa, con il suo tronco.","Accanto disegna una retta, una semiretta e un segmento (le rette con il tratteggio alle estremità) e scrivi i nomi."]},
+  simple:{p:"Disegna sul quaderno.",it:["Un pupazzo di neve con tre cerchi: sono linee curve chiuse.","Un albero con una linea spezzata chiusa."]}},
+ {d:"01-04",m:"Tecnologia",ic:"🧶",t:"Di che cosa sono fatti?",
+  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe…",it:["Fai una tabella sul quaderno con tre colonne: oggetto, materiale, è fragile? (sì o no).","Scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."]},
+  simple:{p:"Cerca in casa 3 oggetti delle feste.",it:["Disegnali sul quaderno.","Accanto a ognuno scrivi il materiale: vetro, carta, plastica, stoffa o legno."]}},
+ {d:"01-05",m:"Matematica",ic:"🧹",t:"Le caramelle della Befana",
+  full:{p:"Domani arriva la Befana! Risolvi sul quaderno: scrivi i dati, l'operazione e la risposta.",it:["La Befana ha 2.000 caramelle. Ne mette 1.275 nelle calze. Quante caramelle le restano?","In una calza ci sono 35 caramelle e 18 cioccolatini. Quanti dolci ci sono?","La Befana vola 3.450 metri il primo giorno e 2.980 metri il secondo. Quanti metri in tutto?"]},
+  simple:{p:"Domani arriva la Befana! Risolvi sul quaderno: scrivi l'operazione e la risposta.",it:["La Befana ha 50 caramelle. Ne mette 20 in una calza. Quante caramelle le restano?","In una calza ci sono 12 caramelle e 5 cioccolatini. Quanti dolci ci sono?"]}},
+ {d:"01-06",festa:"Epifania",ic:"🧦",t:"La calza della Befana",game:"calza",p:"Rispondi agli indovinelli: ogni risposta giusta mette un dolcetto nella calza!"}
+];
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],GG=["dom","lun","mar","mer","gio","ven","sab"];
+/* anno scolastico: da settembre in poi il calendario è quello di questo dicembre */
+function yearDec(){const n=new Date();return n.getMonth()>=8?n.getFullYear():n.getFullYear()-1}
+function dateOf(k){const [mm,dd]=k.split("-").map(Number),y=yearDec()+(mm===1?1:0);return new Date(y,mm-1,dd)}
+function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+const isT=()=>!!(CQ.teacher&&CQ.teacher());
+const open=k=>isT()||dateOf(k)<=today();
+function C0(){const S=L.state();S.extra.cal=S.extra.cal||{done:{},face:{},game:{}};return S.extra.cal}
+const nDone=()=>isT()?PREV:Object.keys(C0().done).length;
+let PREV=0,CUR=null;
+
+/* ---------- l'avatar natalizio: ogni casella aggiunge qualcosa ---------- */
+const ST=["Pronto per le feste","Fiocchi di neve","Il cappello di Babbo Natale","Il mio alberello","Il primo regalo","Le lucine magiche","L'amico pupazzo","La stella cometa","Pioggia di regali","La renna Fulmine","Le campanelle d'oro","La ghirlanda","La slitta volante","I fuochi d'artificio","La calza della Befana","Campione delle feste"];
+function pupil(){const id=CQ.who&&CQ.who();if(id&&CQ.pupils[id])return CQ.pupils[id];const ids=Object.keys(CQ.pupils||{});return ids.length?CQ.pupils[ids[0]]:null}
+function em(ch,l,t,s,extra){return `<span class="em" style="left:${l}%;top:${t}%;font-size:${s}cqw;${extra||""}" aria-hidden="true">${ch}</span>`}
+const HAT=`<svg class="hat" viewBox="0 0 60 44" aria-hidden="true" style="visibility:hidden"><path d="M6 34 C 14 10, 34 -2, 52 10 C 44 14, 40 22, 40 34 Z" fill="#d2232a" stroke="#8f0f24" stroke-width="1.5"/><rect x="2" y="31" width="44" height="10" rx="5" fill="#fff" stroke="#ddd"/><circle cx="53" cy="11" r="6" fill="#fff" stroke="#ddd"/></svg>`;
+/* il cappello va sulla testa vera: guardo dove inizia il disegno nell'immagine dell'avatar (pixel non trasparenti) */
+const HEADS={};
+function headOf(img){
+  const k=img.currentSrc||img.src;if(HEADS[k])return HEADS[k];
+  try{const W=120,H=Math.round(W*img.naturalHeight/img.naturalWidth),cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");g.drawImage(img,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
+    const a=(x,y)=>d[(y*W+x)*4+3];let ty=-1;for(let y=0;y<H&&ty<0;y++)for(let x=0;x<W;x++)if(a(x,y)>80){ty=y;break}
+    if(ty<0)return null;const yy=Math.min(H-1,ty+Math.round(H*.07));let x0=W,x1=0;for(let x=0;x<W;x++)if(a(x,yy)>80){x0=Math.min(x0,x);x1=Math.max(x1,x)}
+    return HEADS[k]={top:ty/H,cx:(x0+x1)/2/W,w:Math.max(.08,(x1-x0)/W)}}catch(e){return null}
+}
+function placeHats(root){
+  $$(".xs",root||document).forEach(xs=>{const hat=xs.querySelector(".hat"),img=xs.querySelector(".cq-fig");if(!hat||!img)return;
+    const go=()=>{const h=headOf(img);if(!h){hat.remove();return}
+      const R=xs.getBoundingClientRect(),I=img.getBoundingClientRect(),nw=img.naturalWidth,nh=img.naturalHeight,k=Math.min(I.width/nw,I.height/nh),cw=nw*k,ch=nh*k,ox=I.left+(I.width-cw)/2-R.left,oy=I.top+(I.height-ch)-R.top;
+      const hx=ox+h.cx*cw,ht=oy+h.top*ch,w=Math.max(h.w*cw*1.55,18);
+      hat.style.width=(w/R.width*100)+"%";hat.style.left=((hx-w*.46)/R.width*100)+"%";hat.style.top=((ht-w*.33)/R.width*100)+"%";hat.style.visibility="visible"};
+    if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})});
+}
+function scene(p,n){
+  let h=`<div class="xs" style="container-type:inline-size">`;
+  if(n>=15)h+=`<div class="glow"></div>`;
+  if(n>=1)for(let i=0;i<14;i++)h+=`<span class="flake" style="left:${(i*7.3+3)%97}%;top:-6%;font-size:${3+i%3*1.5}cqw;animation-duration:${6+i%5*1.7}s;animation-delay:-${(i*1.3)%8}s" aria-hidden="true">❄</span>`;
+  if(n>=7)h+=em("⭐",6,5,12);
+  if(n>=12)h+=em("🛷",40,17,11,"transform:rotate(-8deg)");
+  if(n>=13)h+=em("🎆",76,3,15)+em("🎇",30,2,10);
+  if(n>=10)h+=em("🔔",78,20,10);
+  if(n>=9)h+=em("🦌",80,42,16);
+  if(n>=14)h+=em("🧦",2,36,12);
+  h+=`<div class="xav">${p?CQ.avatar(p,{subj:null,medals:false,powers:false}):""}</div>`;
+  if(n>=2&&p)h+=HAT;
+  if(n>=3)h+=em("🎄",1,62,24);
+  if(n>=6)h+=em("⛄",79,66,19);
+  if(n>=4)h+=em("🎁",61,81,12);
+  if(n>=8)h+=em("🎁",24,82,10)+em("🍬",36,88,7);
+  if(n>=5)h+=`<svg class="lights" viewBox="0 0 100 16" aria-hidden="true"><path d="M0 2 Q 25 14, 50 4 T 100 3" fill="none" stroke="#1f3a2c" stroke-width=".8"/>${[[6,6],[16,9.5],[27,10.5],[38,8],[50,4.5],[62,4],[73,6.5],[84,7],[94,4.5]].map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]+1.6}" r="1.8" fill="${["#f2b632","#d2325f","#2F6FDE","#2E9E5B"][i%4]}"/>`).join("")}</svg>`;
+  if(n>=11)h+=`<div class="frame"></div>`+[[2,2],[93,2],[2,93],[93,93],[47,1]].map(q=>`<span class="berry" style="left:${q[0]}%;top:${q[1]}%"></span>`).join("");
+  return h+`</div>`;
+}
+function stageHTML(n){
+  const nx=n<15?ST[n+1]:"";
+  return `<b>${esc(ST[n])}</b><span>${n} caselle su 15</span><div class="xbar" aria-hidden="true"><i style="width:${n/15*100}%"></i></div>${nx?`<span class="hint">Prossima sorpresa: ${esc(nx)}</span>`:`<span class="hint">Hai completato tutto il calendario!</span>`}`;
+}
+
+/* ---------- il calendario ---------- */
+function renderCal(){
+  const p=pupil(),n=nDone(),c=isT()?{done:{}}:C0(),t=today();
+  $("#scene").innerHTML=scene(p,n);placeHats($("#scene"));$("#stage").innerHTML=stageHTML(n);
+  const first=dateOf(DAYS[0].d);
+  $("#cal-msg").innerHTML=!isT()&&t<first?L.fb("info",`Il calendario si apre il 23 dicembre.`,[`Mancano ${Math.round((first-t)/864e5)} giorni. Intanto guarda le caselle: si aprono una al giorno!`]):"";
+  $("#doors").innerHTML=DAYS.map(x=>{const dt=dateOf(x.d),op=open(x.d),dn=!!c.done[x.d],td=dt.getTime()===t.getTime();
+    return `<button type="button" class="door${x.festa?" festa":""}${dn?" done":""}${op?"":" locked"}${td?" today":""}" data-day="${x.d}"${op?"":` aria-disabled="true"`} aria-label="${dt.getDate()} ${MESI[dt.getMonth()]}${x.festa?", "+x.festa:""}${dn?", fatto":op?"":", ancora chiusa"}">
+      <span class="dn">${dt.getDate()}</span><span class="dm">${GG[dt.getDay()]} ${MESI[dt.getMonth()].slice(0,3)}</span><span class="di" aria-hidden="true">${op?x.ic:"🔒"}</span><span class="dt">${x.festa?esc(x.festa):op?esc(x.m):"chiusa"}</span></button>`}).join("");
+  $$("#doors [data-day]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.day;if(!open(k)){L.toast("Questa casella si apre il "+dateOf(k).getDate()+" "+MESI[dateOf(k).getMonth()]+".");return}openDay(k)}));
+}
+function vidHTML(k){const u=((CQ.settings||{}).calVideo||{})[k];if(!u)return "";const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  if(!m)return `<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ Guarda il video della festa</a></p>`;
+  return `<h3 style="margin-top:16px">Il video della festa</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video della festa" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="hint"><a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener">Se il video non parte, aprilo qui</a></p>`}
+function openDay(k){
+  stopGame();CUR=k;const x=DAYS.find(z=>z.d===k),dt=dateOf(k),c=isT()?{done:{},face:{}}:C0(),dn=!!c.done[k],host=$("#day");host.hidden=false;
+  let h=`<div class="dayh"><span class="chipx${x.festa?" f":""}">${x.festa?"🎉 "+esc(x.festa):esc(x.m)}</span><span class="hint">${GG[dt.getDay()]} ${dt.getDate()} ${MESI[dt.getMonth()]}</span></div><h2 style="margin:8px 0">${x.ic} ${esc(x.t)}</h2>`;
+  if(!x.festa){
+    const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?v.it.slice(0,2):v.it;
+    h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol></div>
+      <div class="quad">✏️ Sul quaderno scrivi la data e il titolo: «${esc(x.t)}».</div>`;
+  }else{
+    h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
+  }
+  h+=`<div id="donebox" style="margin-top:16px"></div><div class="row"><button class="btn ghost" type="button" id="back">← Torna al calendario</button></div>`;
+  host.innerHTML=h;
+  $("#back").addEventListener("click",()=>{stopGame();host.hidden=true;$("#doors").scrollIntoView({behavior:"smooth",block:"center"})});
+  if(x.festa)GAMES[x.game]($("#game"),()=>finishDay(k,true));
+  doneBox(k);
+  host.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function doneBox(k){
+  const x=DAYS.find(z=>z.d===k),c=isT()?{done:{},face:{}}:C0(),dn=!!c.done[k],box=$("#donebox");if(!box)return;
+  const F=[["bene","😀 Facile"],["dubbio","🤔 Un po' difficile"],["aiuto","🆘 Difficile"]];
+  if(dn){box.innerHTML=L.fb("good",x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
+    $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(isT())return;C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
+  if(x.festa){box.innerHTML="";return}
+  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul quaderno</button>`;
+  $("#fatto").addEventListener("click",()=>finishDay(k,false));
+}
+function finishDay(k,game){
+  if(isT()){L.toast("Modalità maestra: niente si salva.");return}
+  const c=C0();if(c.done[k]){doneBox(k);return}
+  c.done[k]=Date.now();L.save();const n=Object.keys(c.done).length;
+  L.toast(n>=15?"Hai completato il calendario: Campione delle feste!":"Nuova sorpresa per il tuo avatar: "+ST[n]+"!");
+  if(n>=15)L.fanfare();else L.ding();
+  renderCal();doneBox(k);L.add(1);
+}
+
+/* ---------- i giochi dei giorni di festa ---------- */
+let GT=[];const later=(f,ms)=>GT.push(setTimeout(f,ms));function stopGame(){GT.forEach(clearTimeout);GT=[]}
+const fmt=n=>n>=1000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."):String(n);
+function opsSet(n){
+  const out=[],used=new Set();let guard=0;
+  while(out.length<n&&guard++<500){let q,r;
+    if(SIMPLE()){const a=pick([10,20,30,40,50,60]),b=pick([5,10,20,30]);if(Math.random()<.5){q=`${a} + ${b}`;r=a+b}else{if(a<=b)continue;q=`${a} − ${b}`;r=a-b}}
+    else{const t=pick([0,1,2,3]);
+      if(t===0){const a=pick([200,300,400,500,600]),b=pick([100,200,300]);q=`${a} + ${b}`;r=a+b}
+      else if(t===1){const a=pick([1000,2000,3000]),b=pick([100,200,400,500]);q=`${fmt(a)} − ${b}`;r=a-b}
+      else if(t===2){const a=pick([3,4,6,7,8]),b=pick([5,6,7,8,9]);q=`${a} × ${b}`;r=a*b}
+      else{const a=pick([45,63,78,124,236]),b=9;q=`${a} + ${b}`;r=a+b}}
+    if(used.has(r))continue;used.add(r);out.push({q,r})}
+  return out;
+}
+const GAMES={
+ albero(host,done){
+  const n=FEW()?5:8,ops=L.shuffle(opsSet(n)),spots=L.shuffle(ops.slice()),pos=[[100,70],[78,108],[124,108],[64,148],[100,150],[138,148],[52,188],[148,190]].slice(0,n);
+  let sel=null,placed=0;const col=["#d2325f","#2F6FDE","#f2b632","#7A3FB0","#2E9E5B","#F2862E","#d2325f","#2F6FDE"];
+  function draw(){
+    let s=`<svg viewBox="0 0 200 240" role="img" aria-label="Albero di Natale con i cerchi dei risultati"><polygon points="100,18 160,110 135,110 180,200 20,200 65,110 40,110" fill="#1f6b45"/><rect x="88" y="200" width="24" height="28" fill="#8B5A2B"/><text x="100" y="22" text-anchor="middle" font-size="26">⭐</text>`;
+    spots.forEach((o,i)=>{const [x,y]=pos[i];s+=o.ok?`<circle cx="${x}" cy="${y}" r="15" fill="${o.c}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${o.r}</text>`:`<g class="spot" data-i="${i}"><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#f2b632" stroke-width="3" stroke-dasharray="4 3"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#1D3640">${fmt(o.r)}</text></g>`});
+    host.innerHTML=`<div class="tree">${s}</svg></div><div class="orns">${ops.map((o,i)=>`<button type="button" class="orn" data-o="${i}" aria-pressed="${sel===i}"${o.ok?" disabled":""}>${o.q}</button>`).join("")}</div><div id="gfb" style="margin-top:10px"></div>`;
+    $$(".orn",host).forEach(b=>b.addEventListener("click",()=>{sel=+b.dataset.o;draw()}));
+    $$(".spot",host).forEach(g=>g.addEventListener("click",()=>{if(sel==null){L.toast("Prima tocca una pallina!");return}const o=ops[sel],sp=spots[+g.dataset.i];
+      if(o.r===sp.r){o.ok=sp.ok=true;sp.c=col[placed%col.length];placed++;sel=null;L.ding();draw();if(placed===n){$("#gfb",host).innerHTML=L.fb("good","L'albero è decorato! Buon Natale!",[]);done()}}
+      else{L.buzz();$("#gfb",host).innerHTML=`<div class="gfb ko"><b>Non è il cerchio giusto.</b><span>${o.q} non fa ${fmt(sp.r)}: riprova!</span></div>`}}));
+  }
+  draw();
+ },
+ memory(host,done){
+  const n=FEW()?4:6,ops=opsSet(n);let cards=L.shuffle(ops.flatMap((o,i)=>[{t:o.q,k:i},{t:fmt(o.r),k:i}])),up=[],moves=0,found=0,lock=false;
+  function draw(){host.innerHTML=`<div class="mem">${cards.map((c,i)=>`<button type="button" class="mc${c.ok?" ok":up.includes(i)?" up":""}" data-c="${i}"${c.ok?" disabled":""} aria-label="${c.ok||up.includes(i)?esc(c.t):"Carta coperta"}">${c.ok||up.includes(i)?esc(c.t):"🎁"}</button>`).join("")}</div><p class="hint" style="text-align:center">Mosse: ${moves} · Coppie trovate: ${found} su ${n}</p>`;
+    $$(".mc",host).forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.c;if(lock||up.includes(i)||cards[i].ok)return;up.push(i);
+      if(up.length===2){moves++;const [a,c]=up;if(cards[a].k===cards[c].k){cards[a].ok=cards[c].ok=true;found++;up=[];L.ding();draw();if(found===n){host.insertAdjacentHTML("beforeend",L.fb("good",`Tutte le coppie in ${moves} mosse!`,[]));done()}}
+      else{lock=true;draw();later(()=>{up=[];lock=false;draw()},1100)}}else draw()}))}
+  draw();
+ },
+ countdown(host,done){
+  const start=SIMPLE()?100:1000,step=SIMPLE()?10:100;let cur=start;
+  function draw(msg){
+    if(cur<=0){host.innerHTML=`<div class="cd"><div class="big">0! Buon anno!</div><div class="sky" aria-hidden="true">${["🎆","🎇","✨","🎆","🎇"].map((e,i)=>`<span style="left:${8+i*18}%;top:${20+(i%2)*40}px;animation-delay:${i*.25}s">${e}</span>`).join("")}</div></div>`;L.fanfare();done();return}
+    const ok=cur-step,opts=L.shuffle([ok,cur-step*2>=0?cur-step*2:cur+step,cur-1].filter((v,i,a)=>v>=0&&a.indexOf(v)===i));
+    host.innerHTML=`<div class="cd"><p class="cons" style="margin:0">Conta all'indietro di ${step} in ${step}. Dopo questo numero viene…</p><div class="big">${fmt(cur)}</div><div class="cdo">${opts.map(v=>`<button type="button" data-v="${v}">${fmt(v)}</button>`).join("")}</div>${msg||""}<div class="xbar" style="width:100%;max-width:420px"><i style="width:${(start-cur)/start*100}%"></i></div></div>`;
+    $$("[data-v]",host).forEach(b=>b.addEventListener("click",()=>{if(+b.dataset.v===ok){cur=ok;L.ding();draw()}else{L.buzz();draw(`<div class="gfb ko"><b>Non ancora!</b><span>${fmt(cur)} − ${step} = ?</span></div>`)}}));
+  }
+  draw();
+ },
+ calza(host,done){
+  const BANK=[["Ho due pallini: un inizio e una fine. Chi sono?",["il segmento","la retta","la semiretta"]],["Sono il numero che viene subito dopo 999.",["1.000","1.001","990"]],["In 4.582 valgo 500. Che cifra sono?",["5","4","8"]],["Torno sempre al punto di partenza: sono una linea…",["chiusa","aperta","spezzata"]],["Quanto fa 6 × 7?",["42","48","36"]],["Quanto fa 1.000 − 1?",["999","900","1.001"]],["Siamo due rette che non si incontrano mai.",["parallele","perpendicolari","incidenti"]],["L'acqua diventa ghiaccio: è nello stato…",["solido","liquido","gassoso"]]];
+  const EASY=[["Che numero viene dopo 99?",["100","90","98"]],["Una linea che torna al punto di partenza è…",["chiusa","aperta"]],["Quanto fa 5 + 5?",["10","55","15"]],["Il ghiaccio è…",["solido","liquido"]],["Quanto fa 20 + 30?",["50","23","60"]]];
+  const qs=L.shuffle(SIMPLE()?EASY:BANK).slice(0,FEW()?4:6);let i=0,sweet=0,coal=0;
+  function sock(){let s=`<svg class="sock" viewBox="0 0 120 150" role="img" aria-label="La calza con ${sweet} dolcetti"><path d="M35 10 H85 V85 C 85 95, 95 100, 105 105 C 120 112, 115 140, 95 140 H55 C 35 140, 30 120, 35 100 Z" fill="#b3172f" stroke="#8f0f24" stroke-width="3"/><rect x="30" y="6" width="60" height="18" rx="6" fill="#fff"/>`;
+    for(let j=0;j<sweet;j++)s+=`<text x="${42+(j%3)*18}" y="${48+Math.floor(j/3)*22}" font-size="16">${["🍬","🍭","🍫"][j%3]}</text>`;
+    for(let j=0;j<coal;j++)s+=`<circle cx="${60+j*10}" cy="125" r="6" fill="#222"/>`;return s+"</svg>"}
+  function draw(fb){
+    if(i>=qs.length){host.innerHTML=`<div class="cd">${sock()}${L.fb("good",`La calza è pronta: ${sweet} dolcetti!`,[coal?`E ${coal} pezzetti di carbone… di zucchero!`:"Nemmeno un pezzetto di carbone!"])}</div>`;done();return}
+    const [q,o]=qs[i],opts=L.shuffle(o.slice());
+    host.innerHTML=`<div class="cd">${sock()}<p class="rq" data-read>${esc(q)}</p><div class="cdo">${opts.map(v=>`<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>${fb||""}<p class="hint">Indovinello ${i+1} di ${qs.length}</p></div>`;
+    $$("[data-v]",host).forEach(b=>b.addEventListener("click",()=>{const ok=b.dataset.v===o[0];if(ok){sweet++;L.ding()}else{coal++;L.buzz()}i++;draw(ok?"":`<div class="gfb ko"><b>Era: ${esc(o[0])}</b><span>Un pezzetto di carbone nella calza!</span></div>`)}));
+  }
+  draw();
+ }
+};
+
+/* ---------- maestra: anteprima e video ---------- */
+function teacherUI(){
+  const r=$("#prev-n");r.value=PREV;const upd=()=>{PREV=+r.value;$("#prev-v").textContent=PREV;$("#prev-scene").innerHTML=scene(pupil(),PREV);placeHats($("#prev-scene"));$("#prev-name").innerHTML=stageHTML(PREV)};r.oninput=upd;upd();
+  const V=(CQ.settings||{}).calVideo||{};
+  $("#vlinks").innerHTML=DAYS.filter(x=>x.festa).map(x=>{const dt=dateOf(x.d);return `<div><label for="v-${x.d}">${x.ic} ${dt.getDate()} ${MESI[dt.getMonth()]} · ${esc(x.festa)}</label><input id="v-${x.d}" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="${esc(V[x.d]||"")}"></div>`}).join("");
+  $("#vsave").onclick=()=>{const o={};DAYS.filter(x=>x.festa).forEach(x=>{const v=$("#v-"+x.d).value.trim();if(v)o[x.d]=v});CQ.saveSettings({calVideo:o});$("#vmsg").textContent="Salvato per tutta la classe."};
+}
+
+L.init({
+  key:"calendario-v1",col:"calendario",subj:"mat",src:"calendario",title:"Il calendario delle feste",
+  tabs:["lezione","calendario","valuta"],home:"calendario",sets:{},
+  badges:[
+    {id:"primo",n:"Elfo apprendista",d:"Completa la prima casella",ok:S=>Object.keys(((S.extra||{}).cal||{}).done||{}).length>=1},
+    {id:"natale",n:"Spirito del Natale",d:"Completa la casella di Natale",ok:S=>!!(((S.extra||{}).cal||{}).done||{})["12-25"]},
+    {id:"meta",n:"Elfo instancabile",d:"Completa 8 caselle",ok:S=>Object.keys(((S.extra||{}).cal||{}).done||{}).length>=8},
+    {id:"befana",n:"Amico della Befana",d:"Completa la casella dell'Epifania",ok:S=>!!(((S.extra||{}).cal||{}).done||{})["01-06"]},
+    {id:"campione",n:"Campione delle feste",d:"Completa tutte le 15 caselle",ok:S=>Object.keys(((S.extra||{}).cal||{}).done||{}).length>=15},
+    {id:"riflessivo",n:"Elfo riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
+  ],
+  vq:["📅 Ho fatto i compiti delle vacanze un po' ogni giorno.","✏️ Ho lavorato con ordine sul quaderno.","🧠 Gli esercizi di matematica li ho fatti da solo.","🎨 Mi sono impegnato nei disegni e nelle attività creative.","🎮 Mi sono divertito con i giochi delle feste."],
+  likes:["Gli esercizi di matematica","I disegni","L'esperimento del ghiaccio","I giochi delle feste","Vedere crescere il mio avatar"],
+  imprevisti:[["Sorpresa","Oggi tutti cantano una canzone di Natale."]],
+  onEnter:()=>{CUR=null;$("#day").hidden=true},
+  onLeave:()=>stopGame(),
+  onRoute:h=>{if(h==="calendario")renderCal();else stopGame();if(h==="lezione")teacherUI()}
+});
+CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
+})();
+</script>
+<script src="land.js?v=1205a"></script>
+<script src="valuta.js?v=1205a"></script>
+</body></html>
