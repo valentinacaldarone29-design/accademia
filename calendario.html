@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1207c">
-<link rel="stylesheet" href="land.css?v=1207c">
+<link rel="stylesheet" href="cuccioli.css?v=1207d">
+<link rel="stylesheet" href="land.css?v=1207d">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -16,7 +16,14 @@
 .xs{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;margin:0 auto;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1d3b6e 0%,#3f6fb0 55%,#dfeaf7 56%,#ffffff 100%);box-shadow:0 6px 0 #c9d6ea}
 .xs>*{position:absolute}
 .xs .xav{left:10%;top:9%;width:80%;z-index:3}
-.xs .xfig{left:50%;bottom:5%;height:80%;width:auto;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.xs .xfig{left:50%;bottom:5%;height:80%;width:auto;transform:translateX(-50%);z-index:3;transition:filter .6s,height .6s}
+.xs .xq{left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;font:700 15cqw/1 var(--font-display);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.xs .xaura{left:25%;top:14%;width:50%;height:80%;border-radius:50%;z-index:2;background:radial-gradient(closest-side,rgba(255,236,150,.85),rgba(255,236,150,0));animation:xpulse 3s ease-in-out infinite}
+.xs .xaura.big{left:18%;width:64%;background:radial-gradient(closest-side,rgba(255,215,90,.95),rgba(255,215,90,0))}
+.xs .xsp{width:3cqw;height:3cqw;z-index:4;background:#ffe27a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:xtw 1.8s ease-in-out infinite}
+@keyframes xpulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes xtw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.2);opacity:1}}
+@media (prefers-reduced-motion:reduce){.xs .xaura,.xs .xsp{animation:none}}
 .xs .em{line-height:1;z-index:4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .xs .glow{inset:8% 10% 4%;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.75),rgba(255,215,90,0) 65%);z-index:1}
 .xs .frame{inset:0;border-radius:26px;border:10px solid #1f6b45;box-shadow:inset 0 0 0 3px #f2b632;z-index:6;pointer-events:none}
@@ -139,7 +146,7 @@
     <h2>Il calendario delle feste</h2>
     <dl class="facts" style="margin-top:12px">
       <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
-      <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
+      <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Come l'avatar dell'Accademia, anche lui cresce giorno dopo giorno: all'inizio è un'ombra, poi diventa grigio, poi prende i colori, poi arrivano le scintille e un'aura dorata sempre più forte, e cresce un po' di statura. In più ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
       <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Tecnologia (materiali).</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
       <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Quaderni e fogli li controlli al rientro.</dd></div>
@@ -206,7 +213,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1207c"></script>
+<script src="cuccioli.js?v=1207d"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -271,6 +278,7 @@ let PREV=0,CUR=null;
 /* ---------- l'avatar natalizio: ogni casella aggiunge qualcosa ---------- */
 const ST=["Pronto per le feste","Fiocchi di neve","Le stelline magiche","Il mio alberello","Il primo regalo","Le lucine magiche","L'amico pupazzo","La stella cometa","Pioggia di regali","La renna Fulmine","Le campanelle d'oro","La ghirlanda","La slitta volante","I fuochi d'artificio","La calza della Befana","Campione delle feste"];
 function pupil(){const id=CQ.who&&CQ.who();if(id&&CQ.pupils[id])return CQ.pupils[id];if(PREVID&&CQ.pupils[PREVID])return CQ.pupils[PREVID];const ids=Object.keys(CQ.pupils||{});return ids.length?CQ.pupils[ids[0]]:null}
+const okB=(t,li)=>`<div class="gfb ok"><b>${esc(t)}</b>${(li||[]).map(x=>`<span>${x}</span>`).join("")}</div>`;
 function em(ch,l,t,s,extra){return `<span class="em" style="left:${l}%;top:${t}%;font-size:${s}cqw;${extra||""}" aria-hidden="true">${ch}</span>`}
 const HAT=`<svg class="hat" viewBox="0 0 60 44" aria-hidden="true" style="visibility:hidden"><path d="M6 34 C 14 10, 34 -2, 52 10 C 44 14, 40 22, 40 34 Z" fill="#d2232a" stroke="#8f0f24" stroke-width="1.5"/><rect x="2" y="31" width="44" height="10" rx="5" fill="#fff" stroke="#ddd"/><circle cx="53" cy="11" r="6" fill="#fff" stroke="#ddd"/></svg>`;
 /* il cappello va sulla testa vera: guardo dove inizia il disegno nell'immagine dell'avatar (pixel non trasparenti) */
@@ -302,7 +310,14 @@ function scene(p,n){
   if(n>=14)h+=em("🧦",2,36,12);
   /* avatar di Natale disegnato per ogni bambino (img/cXX-xmas.webp); se manca, l'avatar di sempre con il cappello */
   const XM=p&&/^c(0[1-9]|1[0-5])$/.test(p.sp||"");
-  if(XM)h+=`<img class="xfig" src="${CQ.base||""}img/${p.sp}-xmas.webp?v=1" alt="" draggable="false">`;
+  if(XM){
+    /* la figura cresce come l'avatar dell'Accademia: ombra → grigio → colori → scintille → aura dorata */
+    const flt=n===0?"brightness(0) opacity(.32)":n<=2?"grayscale(1)":n===3?"grayscale(.45)":"none",ht=(70+Math.min(n,15)*.9).toFixed(1);
+    if(n>=8)h+=`<div class="xaura${n>=12?" big":""}"></div>`;
+    h+=`<img class="xfig" src="${CQ.base||""}img/${p.sp}-xmas.webp?v=2" alt="" draggable="false" style="height:${ht}%;filter:${flt}${n>=3?" drop-shadow(0 4px 4px rgba(0,0,0,.25))":""}">`;
+    if(n===0)h+=`<span class="xq" aria-hidden="true">?</span>`;
+    if(n>=5)for(let i=0;i<(n>=10?8:5);i++)h+=`<span class="xsp" style="left:${[34,64,30,68,50,40,60,47][i]}%;top:${[30,36,58,62,22,76,80,48][i]}%;animation-delay:${(i*.37).toFixed(2)}s" aria-hidden="true"></span>`;
+  }
   else h+=`<div class="xav">${p?CQ.avatar(p,{subj:null,medals:false,powers:false}):""}</div>`;
   if(n>=2&&p&&!XM)h+=HAT;
   if(n>=2&&XM)h+=em("✨",30,14,9)+em("✨",62,22,7)+em("✨",27,44,6);
@@ -354,7 +369,7 @@ function openDay(k){
 function doneBox(k){
   const x=DAYS.find(z=>z.d===k),c=isT()?TD:C0(),dn=!!c.done[k],box=$("#donebox");if(!box)return;
   const F=[["bene","😀 Facile"],["dubbio","🤔 Un po' difficile"],["aiuto","🆘 Difficile"]];
-  if(dn){box.innerHTML=L.fb("good",x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
+  if(dn){box.innerHTML=okB(x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
     $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(isT()){TD.face[k]=b.dataset.face;doneBox(k);return}C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
   if(x.festa){box.innerHTML="";return}
   box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul ${x.q==="foglio"?"foglio":"quaderno"}</button>`;
@@ -394,7 +409,7 @@ const GAMES={
     host.innerHTML=`<div class="tree">${s}</svg></div><div class="orns">${ops.map((o,i)=>`<button type="button" class="orn" data-o="${i}" aria-pressed="${sel===i}"${o.ok?" disabled":""}>${o.q}</button>`).join("")}</div><div id="gfb" style="margin-top:10px"></div>`;
     $$(".orn",host).forEach(b=>b.addEventListener("click",()=>{sel=+b.dataset.o;draw()}));
     $$(".spot",host).forEach(g=>g.addEventListener("click",()=>{if(sel==null){L.toast("Prima tocca una pallina!");return}const o=ops[sel],sp=spots[+g.dataset.i];
-      if(o.r===sp.r){o.ok=sp.ok=true;sp.c=col[placed%col.length];placed++;sel=null;L.ding();draw();if(placed===n){$("#gfb",host).innerHTML=L.fb("good","L'albero è decorato! Buon Natale!",[]);done()}}
+      if(o.r===sp.r){o.ok=sp.ok=true;sp.c=col[placed%col.length];placed++;sel=null;L.ding();draw();if(placed===n){$("#gfb",host).innerHTML=okB("L'albero è decorato! Buon Natale!",[]);done()}}
       else{L.buzz();$("#gfb",host).innerHTML=`<div class="gfb ko"><b>Non è il cerchio giusto.</b><span>${o.q} non fa ${fmt(sp.r)}: riprova!</span></div>`}}));
   }
   draw();
@@ -403,7 +418,7 @@ const GAMES={
   const n=FEW()?4:6,ops=opsSet(n);let cards=L.shuffle(ops.flatMap((o,i)=>[{t:o.q,k:i},{t:fmt(o.r),k:i}])),up=[],moves=0,found=0,lock=false;
   function draw(){host.innerHTML=`<div class="mem">${cards.map((c,i)=>`<button type="button" class="mc${c.ok?" ok":up.includes(i)?" up":""}" data-c="${i}"${c.ok?" disabled":""} aria-label="${c.ok||up.includes(i)?esc(c.t):"Carta coperta"}">${c.ok||up.includes(i)?esc(c.t):"🎁"}</button>`).join("")}</div><p class="hint" style="text-align:center">Mosse: ${moves} · Coppie trovate: ${found} su ${n}</p>`;
     $$(".mc",host).forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.c;if(lock||up.includes(i)||cards[i].ok)return;up.push(i);
-      if(up.length===2){moves++;const [a,c]=up;if(cards[a].k===cards[c].k){cards[a].ok=cards[c].ok=true;found++;up=[];L.ding();draw();if(found===n){host.insertAdjacentHTML("beforeend",L.fb("good",`Tutte le coppie in ${moves} mosse!`,[]));done()}}
+      if(up.length===2){moves++;const [a,c]=up;if(cards[a].k===cards[c].k){cards[a].ok=cards[c].ok=true;found++;up=[];L.ding();draw();if(found===n){host.insertAdjacentHTML("beforeend",okB(`Tutte le coppie in ${moves} mosse!`,[]));done()}}
       else{lock=true;draw();later(()=>{up=[];lock=false;draw()},1100)}}else draw()}))}
   draw();
  },
@@ -425,7 +440,7 @@ const GAMES={
     for(let j=0;j<sweet;j++)s+=`<text x="${42+(j%3)*18}" y="${48+Math.floor(j/3)*22}" font-size="16">${["🍬","🍭","🍫"][j%3]}</text>`;
     for(let j=0;j<coal;j++)s+=`<circle cx="${60+j*10}" cy="125" r="6" fill="#222"/>`;return s+"</svg>"}
   function draw(fb){
-    if(i>=qs.length){host.innerHTML=`<div class="cd">${sock()}${L.fb("good",`La calza è pronta: ${sweet} dolcetti!`,[coal?`E ${coal} pezzetti di carbone… di zucchero!`:"Nemmeno un pezzetto di carbone!"])}</div>`;done();return}
+    if(i>=qs.length){host.innerHTML=`<div class="cd">${sock()}${okB(`La calza è pronta: ${sweet} dolcetti!`,[coal?`E ${coal} pezzetti di carbone… di zucchero!`:"Nemmeno un pezzetto di carbone!"])}</div>`;done();return}
     const [q,o]=qs[i],opts=L.shuffle(o.slice());
     host.innerHTML=`<div class="cd">${sock()}<p class="rq" data-read>${esc(q)}</p><div class="cdo">${opts.map(v=>`<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>${fb||""}<p class="hint">Indovinello ${i+1} di ${qs.length}</p></div>`;
     $$("[data-v]",host).forEach(b=>b.addEventListener("click",()=>{const ok=b.dataset.v===o[0];if(ok){sweet++;L.ding()}else{coal++;L.buzz()}i++;draw(ok?"":`<div class="gfb ko"><b>Era: ${esc(o[0])}</b><span>Un pezzetto di carbone nella calza!</span></div>`)}));
@@ -496,6 +511,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1207c"></script>
-<script src="valuta.js?v=1207c"></script>
+<script src="land.js?v=1207d"></script>
+<script src="valuta.js?v=1207d"></script>
 </body></html>
