@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1207b">
-<link rel="stylesheet" href="land.css?v=1207b">
+<link rel="stylesheet" href="cuccioli.css?v=1207c">
+<link rel="stylesheet" href="land.css?v=1207c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -16,6 +16,7 @@
 .xs{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;margin:0 auto;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1d3b6e 0%,#3f6fb0 55%,#dfeaf7 56%,#ffffff 100%);box-shadow:0 6px 0 #c9d6ea}
 .xs>*{position:absolute}
 .xs .xav{left:10%;top:9%;width:80%;z-index:3}
+.xs .xfig{left:50%;bottom:5%;height:80%;width:auto;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 .xs .em{line-height:1;z-index:4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .xs .glow{inset:8% 10% 4%;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.75),rgba(255,215,90,0) 65%);z-index:1}
 .xs .frame{inset:0;border-radius:26px;border:10px solid #1f6b45;box-shadow:inset 0 0 0 3px #f2b632;z-index:6;pointer-events:none}
@@ -138,7 +139,7 @@
     <h2>Il calendario delle feste</h2>
     <dl class="facts" style="margin-top:12px">
       <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
-      <div><dt>L'avatar natalizio</dt><dd>Ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, cappello di Babbo Natale, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
+      <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
       <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Tecnologia (materiali).</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
       <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Quaderni e fogli li controlli al rientro.</dd></div>
@@ -205,7 +206,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1207b"></script>
+<script src="cuccioli.js?v=1207c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -268,7 +269,7 @@ const nDone=()=>Object.keys((isT()?TD:C0()).done).length;
 let PREV=0,CUR=null;
 
 /* ---------- l'avatar natalizio: ogni casella aggiunge qualcosa ---------- */
-const ST=["Pronto per le feste","Fiocchi di neve","Il cappello di Babbo Natale","Il mio alberello","Il primo regalo","Le lucine magiche","L'amico pupazzo","La stella cometa","Pioggia di regali","La renna Fulmine","Le campanelle d'oro","La ghirlanda","La slitta volante","I fuochi d'artificio","La calza della Befana","Campione delle feste"];
+const ST=["Pronto per le feste","Fiocchi di neve","Le stelline magiche","Il mio alberello","Il primo regalo","Le lucine magiche","L'amico pupazzo","La stella cometa","Pioggia di regali","La renna Fulmine","Le campanelle d'oro","La ghirlanda","La slitta volante","I fuochi d'artificio","La calza della Befana","Campione delle feste"];
 function pupil(){const id=CQ.who&&CQ.who();if(id&&CQ.pupils[id])return CQ.pupils[id];if(PREVID&&CQ.pupils[PREVID])return CQ.pupils[PREVID];const ids=Object.keys(CQ.pupils||{});return ids.length?CQ.pupils[ids[0]]:null}
 function em(ch,l,t,s,extra){return `<span class="em" style="left:${l}%;top:${t}%;font-size:${s}cqw;${extra||""}" aria-hidden="true">${ch}</span>`}
 const HAT=`<svg class="hat" viewBox="0 0 60 44" aria-hidden="true" style="visibility:hidden"><path d="M6 34 C 14 10, 34 -2, 52 10 C 44 14, 40 22, 40 34 Z" fill="#d2232a" stroke="#8f0f24" stroke-width="1.5"/><rect x="2" y="31" width="44" height="10" rx="5" fill="#fff" stroke="#ddd"/><circle cx="53" cy="11" r="6" fill="#fff" stroke="#ddd"/></svg>`;
@@ -299,8 +300,12 @@ function scene(p,n){
   if(n>=10)h+=em("🔔",78,20,10);
   if(n>=9)h+=em("🦌",80,42,16);
   if(n>=14)h+=em("🧦",2,36,12);
-  h+=`<div class="xav">${p?CQ.avatar(p,{subj:null,medals:false,powers:false}):""}</div>`;
-  if(n>=2&&p)h+=HAT;
+  /* avatar di Natale disegnato per ogni bambino (img/cXX-xmas.webp); se manca, l'avatar di sempre con il cappello */
+  const XM=p&&/^c(0[1-9]|1[0-5])$/.test(p.sp||"");
+  if(XM)h+=`<img class="xfig" src="${CQ.base||""}img/${p.sp}-xmas.webp?v=1" alt="" draggable="false">`;
+  else h+=`<div class="xav">${p?CQ.avatar(p,{subj:null,medals:false,powers:false}):""}</div>`;
+  if(n>=2&&p&&!XM)h+=HAT;
+  if(n>=2&&XM)h+=em("✨",30,14,9)+em("✨",62,22,7)+em("✨",27,44,6);
   if(n>=3)h+=em("🎄",1,62,24);
   if(n>=6)h+=em("⛄",79,66,19);
   if(n>=4)h+=em("🎁",61,81,12);
@@ -491,6 +496,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1207b"></script>
-<script src="valuta.js?v=1207b"></script>
+<script src="land.js?v=1207c"></script>
+<script src="valuta.js?v=1207c"></script>
 </body></html>
