@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1205b">
-<link rel="stylesheet" href="land.css?v=1205b">
+<link rel="stylesheet" href="cuccioli.css?v=1207a">
+<link rel="stylesheet" href="land.css?v=1207a">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -88,6 +88,13 @@
 .vlinks input{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:8px 12px;font:400 16px var(--font-body)}
 .prev{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .prev input[type=range]{width:min(320px,70vw)}
+.prev select{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:6px 10px;font:600 16px var(--font-body)}
+.clg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:12px}
+.clc{display:grid;gap:6px;justify-items:center;text-align:center;padding:8px;border-radius:18px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}
+.clc:hover{border-color:var(--xr)}
+.clc .xs{border-radius:16px}.clc .xs .frame{border-width:6px;border-radius:16px}
+.clc b{font:700 18px var(--font-display)}.clc small{color:var(--muted);font-weight:600}
+.clc .xbar{width:100%;height:10px}
 </style>
 <link rel="stylesheet" href="gioco.css?v=1">
 </head><body>
@@ -138,11 +145,20 @@
     </dl>
   </div>
   <div class="panel">
-    <p class="eyebrow">Anteprima</p>
-    <h3>Come cresce l'avatar</h3>
-    <div class="prev"><label for="prev-n">Caselle completate: <b id="prev-v">0</b></label><input id="prev-n" type="range" min="0" max="15" value="0"></div>
+    <p class="eyebrow">La classe</p>
+    <h3>Gli avatar natalizi dei bambini</h3>
+    <p>Ogni avatar mostra le sorprese conquistate finora: una per ogni casella completata. Tocca un bambino per vedere, qui sotto, come si è evoluto il suo avatar casella dopo casella.</p>
+    <div class="row"><button class="btn ghost" type="button" id="cl-reload">↻ Aggiorna</button><span class="hint" id="cl-sum" aria-live="polite"></span></div>
+    <div class="clg" id="clg"><span class="hint">Carico gli avatar…</span></div>
+  </div>
+  <div class="panel" id="prev-panel">
+    <p class="eyebrow">L'evoluzione</p>
+    <h3>Come cresce l'avatar, casella per casella</h3>
+    <div class="prev"><label for="prev-p">Alunno</label><select id="prev-p"></select>
+      <label for="prev-n">Caselle completate: <b id="prev-v">0</b></label><input id="prev-n" type="range" min="0" max="15" value="0">
+      <button class="btn" type="button" id="prev-play">▶ Guarda l'evoluzione</button></div>
     <div class="xwrap" style="margin-top:10px"><div id="prev-scene"></div><div id="prev-name" class="xstage"></div></div>
-    <p class="hint">In modalità maestra tutte le caselle sono aperte, così puoi provare esercizi e giochi. Non si salva niente.</p>
+    <p class="hint">«Guarda l'evoluzione» mostra le sorprese una dopo l'altra, fino alla casella a cui è arrivato il bambino (o fino alla fine se non ha ancora iniziato). In modalità maestra tutte le caselle del calendario sono aperte, così puoi provare esercizi e giochi: non si salva niente.</p>
   </div>
   <div class="panel">
     <p class="eyebrow">Video dei giorni di festa</p>
@@ -189,7 +205,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1205b"></script>
+<script src="cuccioli.js?v=1207a"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -412,8 +428,41 @@ const GAMES={
 };
 
 /* ---------- maestra: anteprima e video ---------- */
+let ALLC=null,PLAY=null,PREVID=null;
+async function loadCal(){
+  const out={};
+  if(CQ.mode==="db"&&CQ.db){try{const snap=await CQ.db.collection("calendario").get();snap.docs.forEach(d=>{out[d.id]=d.data()})}catch(e){return null}}
+  else Object.keys(CQ.pupils||{}).forEach(id=>{try{const v=JSON.parse(localStorage.getItem("calendario-v1:"+id)||"null");if(v)out[id]=v}catch(e){}});
+  return out;
+}
+const doneOf=id=>Object.keys((((ALLC||{})[id]||{}).extra||{}).cal?.done||{}).length;
+function lastOf(id){const dn=((((ALLC||{})[id]||{}).extra||{}).cal||{}).done||{},k=Object.keys(dn).sort((a,b)=>dn[b]-dn[a])[0];if(!k)return "";const dt=dateOf(k);return "ultima: "+dt.getDate()+" "+MESI[dt.getMonth()].slice(0,3)}
+async function classUI(){
+  const host=$("#clg");host.innerHTML='<span class="hint">Carico gli avatar…</span>';
+  ALLC=await loadCal();if(!ALLC){host.innerHTML='<span class="hint">Non riesco a leggere i dati della classe. Controlla la connessione e tocca «Aggiorna».</span>';return}
+  const ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
+  if(!ids.length){host.innerHTML='<span class="hint">Non ci sono ancora alunni.</span>';return}
+  const tot=ids.reduce((a,id)=>a+doneOf(id),0),started=ids.filter(id=>doneOf(id)>0).length;
+  $("#cl-sum").textContent=`${started} bambini su ${ids.length} hanno iniziato · ${tot} caselle completate in tutto`;
+  host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],n=doneOf(id);return `<button type="button" class="clc" data-pid="${esc(id)}">${scene(p,n)}<b>${esc(p.n)}</b><small>${n} su 15 · ${esc(ST[n])}</small><div class="xbar" aria-hidden="true"><i style="width:${n/15*100}%"></i></div><small>${esc(lastOf(id))}</small></button>`}).join("");
+  placeHats(host);
+  $$("[data-pid]",host).forEach(b=>b.addEventListener("click",()=>{PREVID=b.dataset.pid;PREV=doneOf(PREVID);prevUI();$("#prev-panel").scrollIntoView({behavior:"smooth",block:"start"})}));
+}
+function prevUI(){
+  const sel=$("#prev-p"),ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
+  if(!PREVID||!CQ.pupils[PREVID])PREVID=ids[0]||null;
+  sel.innerHTML=ids.map(id=>`<option value="${esc(id)}"${id===PREVID?" selected":""}>${esc(CQ.pupils[id].n)}${ALLC?` (${doneOf(id)} su 15)`:""}</option>`).join("");
+  const r=$("#prev-n");r.value=PREV;
+  const upd=()=>{PREV=+r.value;$("#prev-v").textContent=PREV;$("#prev-scene").innerHTML=scene(PREVID?CQ.pupils[PREVID]:null,PREV);placeHats($("#prev-scene"));$("#prev-name").innerHTML=stageHTML(PREV)};
+  r.oninput=()=>{stopPlay();upd()};
+  sel.onchange=()=>{stopPlay();PREVID=sel.value;PREV=ALLC?doneOf(PREVID):PREV;r.value=PREV;upd()};
+  $("#prev-play").onclick=()=>{if(PLAY){stopPlay();return}const end=ALLC&&PREVID&&doneOf(PREVID)?doneOf(PREVID):15;PREV=0;r.value=0;upd();$("#prev-play").textContent="⏸ Ferma";
+    PLAY=setInterval(()=>{if(PREV>=end){stopPlay();return}PREV++;r.value=PREV;upd()},1100)};
+  upd();
+}
+function stopPlay(){if(PLAY){clearInterval(PLAY);PLAY=null}const b=$("#prev-play");if(b)b.textContent="▶ Guarda l'evoluzione"}
 function teacherUI(){
-  const r=$("#prev-n");r.value=PREV;const upd=()=>{PREV=+r.value;$("#prev-v").textContent=PREV;$("#prev-scene").innerHTML=scene(pupil(),PREV);placeHats($("#prev-scene"));$("#prev-name").innerHTML=stageHTML(PREV)};r.oninput=upd;upd();
+  prevUI();classUI();$("#cl-reload").onclick=()=>classUI().then(prevUI);
   const V=(CQ.settings||{}).calVideo||{};
   $("#vlinks").innerHTML=DAYS.filter(x=>x.festa).map(x=>{const dt=dateOf(x.d);return `<div><label for="v-${x.d}">${x.ic} ${dt.getDate()} ${MESI[dt.getMonth()]} · ${esc(x.festa)}</label><input id="v-${x.d}" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="${esc(V[x.d]||"")}"></div>`}).join("");
   $("#vsave").onclick=()=>{const o={};DAYS.filter(x=>x.festa).forEach(x=>{const v=$("#v-"+x.d).value.trim();if(v)o[x.d]=v});CQ.saveSettings({calVideo:o});$("#vmsg").textContent="Salvato per tutta la classe."};
@@ -435,11 +484,11 @@ L.init({
   imprevisti:[["Sorpresa","Oggi tutti cantano una canzone di Natale."]],
   onEnter:()=>{CUR=null;$("#day").hidden=true},
   onLeave:()=>stopGame(),
-  onRoute:h=>{if(h==="calendario")renderCal();else stopGame();if(h==="lezione")teacherUI()}
+  onRoute:h=>{if(h==="calendario")renderCal();else stopGame();if(h==="lezione")teacherUI();else stopPlay()}
 });
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1205b"></script>
-<script src="valuta.js?v=1205b"></script>
+<script src="land.js?v=1207a"></script>
+<script src="valuta.js?v=1207a"></script>
 </body></html>

@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1205b">
+<link rel="stylesheet" href="cuccioli.css?v=1207a">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -463,7 +463,7 @@ details.fold>.fbody{padding:14px 18px 18px}
 </div>
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1205b"></script>
+<script src="cuccioli.js?v=1207a"></script>
 <script src="stagioni.js"></script>
 <script>
 (function(){
@@ -988,6 +988,7 @@ function viewResults(){
   if(RS.app==="atteggiamenti")h+='<p class="sec" style="margin-top:4px">Osservazioni</p><div class="subj" role="group" aria-label="Di chi">'+[["me","Le mie"],["all","Di tutte le maestre"]].map(function(x){return '<button class="sj" style="--c:var(--violet)" data-act="rswho" data-v="'+x[0]+'" aria-pressed="'+((RS.who||"me")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
   if(RS.app==="atteggiamenti")h+='<p class="sec" style="margin-top:4px">Periodo</p><div class="subj" role="group" aria-label="Periodo">'+ATTPER.map(function(x){return '<button class="sj" style="--c:var(--sun)" data-act="rsper" data-v="'+x[0]+'" aria-pressed="'+((RS.per||"tutto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p style="color:var(--muted);margin:0 0 10px">I punti che hai dato nel registro degli atteggiamenti, per ogni voce. Utile per le osservazioni e la valutazione del comportamento.</p>';
   if(RES.err)h+='<div class="warn">Non riesco a leggere tutti i risultati. Controlla la connessione.</div>';
+  if(RS.app==="calendario")h+='<div class="row" style="margin:0 0 12px"><a class="btn pri" href="calendario.html#lezione">Guarda gli avatar natalizi della classe</a></div>';
   if(RS.app==="verifica")h+='<div class="row" style="margin:0 0 12px"><a class="btn pri" href="verifica.html#lezione">Guarda le verifiche dei bambini, risposta per risposta</a></div>';
   if(!def.rows.length)h+='<p>Prima inserisci i nomi della classe.</p>';
   else{
