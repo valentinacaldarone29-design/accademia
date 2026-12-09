@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1207e">
+<link rel="stylesheet" href="cuccioli.css?v=1209a">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -463,7 +463,7 @@ details.fold>.fbody{padding:14px 18px 18px}
 </div>
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1207e"></script>
+<script src="cuccioli.js?v=1209a"></script>
 <script src="stagioni.js"></script>
 <script>
 (function(){
@@ -518,7 +518,7 @@ function skills(p){
   }).join("")+'</div>';
 }
 function logPanel(p){
-  var lg=(p.log||[]).slice(-8).reverse(),GN={mille:"Missione Mille",mondo:"Io nel mondo",calcolo:"Officina dei Calcoli",tabelline:"Arcipelago delle Tabelline",materia:"Detective della Materia",stati:"Danza delle Particelle",metodo:"Scienziati in 6 mosse",labirinto:"Nel labirinto dei quadri",suoni:"Suoni e Silenzi",cervello:"Palestra del Cervello",verifica:"Verifica: le migliaia",geometria:"Il Regno della Geometria",problemi:"Gli Investigatori dei Problemi",nuvola:"La Nuvola delle Idee",calendario:"Il calendario delle feste",sullelinee:"3, 2, 1… sulle linee!",maestra:"dalla maestra"};
+  var lg=(p.log||[]).slice(-8).reverse(),GN={mille:"Missione Mille",mondo:"Io nel mondo",calcolo:"Officina dei Calcoli",tabelline:"Arcipelago delle Tabelline",materia:"Detective della Materia",stati:"Danza delle Particelle",metodo:"Scienziati in 6 mosse",labirinto:"Nel labirinto dei quadri",suoni:"Suoni e Silenzi",cervello:"Palestra del Cervello",verifica:"Verifica: le migliaia",geometria:"Il Regno della Geometria",problemi:"Gli Investigatori dei Problemi",nuvola:"La Nuvola delle Idee",calendario:"Il calendario delle feste",linee:"Le linee",sullelinee:"3, 2, 1… sulle linee!",maestra:"dalla maestra"};
   return '<div class="panel"><p class="sec">Ultime stelle</p>'+(lg.length?'<ul class="log">'+lg.map(function(l){var sd=C.subjOf(l.s);var at=l.a&&C.attOf(l.a),tm=l.m&&C.tById(l.m),dm=tm?'dalla '+C.tName(tm):'dalla maestra';if(at)return '<li><span>'+at.i+' '+esc(at.n)+' · '+esc(dm)+'</span><b>+'+(l.ap||l.p)+'</b></li>';return '<li><span>'+(sd?sd.n:"")+(l.g&&GN[l.g]?' · '+GN[l.g]:'')+'</span><b>+'+l.p+'</b></li>'}).join("")+'</ul>':'<p style="color:var(--muted)">Ancora nessuna stella. Gioca per cominciare!</p>')+'</div>';
 }
 
@@ -731,7 +731,7 @@ function attPeriod(k){
 }
 
 /* ---------- fogli dei risultati ---------- */
-var RES={loaded:false,alunni:{},mondo:{},calcolo:{},tabelline:{},materia:{},stati:{},metodo:{},labirinto:{},suoni:{},cervello:{},verifica:{},geometria:{},problemi:{},nuvola:{},calendario:{}},RS={app:"accademia",key:"n",dir:1};
+var RES={loaded:false,alunni:{},mondo:{},calcolo:{},tabelline:{},materia:{},stati:{},metodo:{},labirinto:{},suoni:{},cervello:{},verifica:{},geometria:{},problemi:{},nuvola:{},calendario:{},linee:{}},RS={app:"accademia",key:"n",dir:1};
 var ERRL={riporto:"Dimentica il riporto",riportoprima:"Riporto prima di moltiplicare",inverso:"Inverte la sottrazione",cambio:"Dimentica il cambio",riportoscritto:"Scrive il riporto nel risultato",tabellina:"Tabelline",mancante:"Caselle vuote",quoziente:"Divisione: quante volte ci sta",calcolo:"Errori di calcolo",strategia:"Passaggi delle strategie",proprieta:"Proprietà"};
 var QM=["Fare il cambio fino a 1000", "Cifre al posto giusto sull'abaco", "Scomporre, comporre, confrontare", "Salti di 100", "Formare una cifra con le banconote"];
 var QW=["Cerchi in ordine", "Destra e sinistra", "Regole e turni", "Provo anche se è difficile"];
@@ -758,10 +758,11 @@ function loadResults(){
       var pr=rd("problemi-v1:"+id);if(pr)RES.problemi[id]=pr;
       var nu=rd("nuvola-v1:"+id);if(nu)RES.nuvola[id]=nu;
       var ca=rd("calendario-v1:"+id);if(ca)RES.calendario[id]=ca;
+      var li=rd("linee-v1:"+id);if(li)RES.linee[id]=li;
     });return;
   }
   if(RES.loaded)return;RES.loaded=true;
-  ["alunni","mondo","calcolo","tabelline","materia","stati","metodo","labirinto","suoni","cervello","verifica","geometria","problemi","nuvola","calendario"].forEach(function(col){
+  ["alunni","mondo","calcolo","tabelline","materia","stati","metodo","labirinto","suoni","cervello","verifica","geometria","problemi","nuvola","calendario","linee"].forEach(function(col){
     C.db.collection(col).onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});RES[col]=m;if(hash()==="risultati")render()},function(){RES.err=true;if(hash()==="risultati")render()});
   });
 }
@@ -825,6 +826,17 @@ function sheetDef(app){
       r.diff=CDAYS.filter(function(d){return fc[d]==="aiuto"}).map(function(d){var p=d.split("-");return (+p[1])+"/"+(+p[0])}).join(", ");
       QCA.forEach(function(q,j){r["q"+(j+1)]=va["q"+(j+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QCA;
+  }else if(app==="linee"){
+    var QLI=["Tipi di linee","Aperte, chiuse, regioni","Retta, semiretta, segmento","Parallele e perpendicolari","Disegnare"],ELI=["Tipi di linee","Aperta o chiusa","Regioni","Retta, semiretta, segmento","Posizioni","Disegni sui puntini","Vero o falso"];
+    title="Le linee";
+    cols=[{k:"n",h:"Alunno"},{k:"st",h:"Stato"},{k:"vers",h:"Versione"},{k:"punti",h:"Punti",num:1},{k:"max",h:"Su",num:1},{k:"liv",h:"Livello"}].concat(ELI.map(function(e,j){return {k:"e"+j,h:(j+1)+". "+e}})).concat([{k:"bonus",h:"Sfida (bonus)",num:1},{k:"at",h:"Consegnata"}]).concat(QLI.map(function(q,j){return {k:"q"+(j+1),h:"Autoval. "+(j+1),num:1}})).concat([{k:"like",h:"Preferito"}]);
+    rows=ids.map(function(id){var s=RES.linee[id],r={n:P(id).n};if(!s){r._none=1;return r}var v=(s.extra||{}).lin||{},va=(s.valuta||{}).a||{},mp=v.maxp||[];
+      r.st=v.sub?"consegnata":Object.keys(v.ans||{}).length?"in corso":"non iniziata";r.vers=v.sub?({simple:"semplificata",few:"meno esercizi"}[v.prof]||"completa"):"";
+      r.punti=v.sub?v.score:"";r.max=v.sub?v.max:"";r.liv=v.sub?v.level:"";
+      ELI.forEach(function(e,j){var k=v.prof==="simple"?[0,1,2,3,4][j]:j;r["e"+j]=v.sub&&v.per&&mp[k]!=null&&(v.prof!=="simple"||j<5)?v.per[k]+" / "+mp[k]:""});
+      r.bonus=v.sub&&v.prof!=="simple"?(v.bonus||0):"";r.at=v.at?fmtDate(v.at):"";
+      QLI.forEach(function(q,j){r["q"+(j+1)]=va["q"+(j+1)]||""});r.like=(s.valuta||{}).like||"";r._t=s.ts||0;return r});
+    legend=QLI;
   }else if(app==="nuvola"){
     var QNU=["Idee senza paura", "Parole legate alla domanda", "Voto con attenzione", "Raggruppo le idee", "Scrivo la frase"];
     title="La Nuvola delle Idee";
@@ -980,7 +992,7 @@ function sortedRows(def){
 }
 function viewResults(){
   loadResults();
-  var myId=C.teacherId()||"t1",apps=[["accademia","Accademia"]].concat([["mille","Missione Mille"],["mondo","Io nel mondo"],["calcolo","Officina dei Calcoli"],["tabelline","Arcipelago delle Tabelline"],["materia","Detective della Materia"],["stati","Danza delle Particelle"],["metodo","Scienziati in 6 mosse"],["labirinto","Nel labirinto dei quadri"],["suoni","Suoni e Silenzi"],["cervello","La Palestra del Cervello"],["verifica","Verifica: le migliaia"],["geometria","Il Regno della Geometria"],["problemi","Gli Investigatori dei Problemi"],["nuvola","La Nuvola delle Idee"],["calendario","Il calendario delle feste"]].filter(function(a){return C.appOwner(a[0])===myId})).concat([["atteggiamenti","Atteggiamenti"]]);
+  var myId=C.teacherId()||"t1",apps=[["accademia","Accademia"]].concat([["mille","Missione Mille"],["mondo","Io nel mondo"],["calcolo","Officina dei Calcoli"],["tabelline","Arcipelago delle Tabelline"],["materia","Detective della Materia"],["stati","Danza delle Particelle"],["metodo","Scienziati in 6 mosse"],["labirinto","Nel labirinto dei quadri"],["suoni","Suoni e Silenzi"],["cervello","La Palestra del Cervello"],["verifica","Verifica: le migliaia"],["geometria","Il Regno della Geometria"],["problemi","Gli Investigatori dei Problemi"],["nuvola","La Nuvola delle Idee"],["calendario","Il calendario delle feste"],["linee","Le linee"]].filter(function(a){return C.appOwner(a[0])===myId})).concat([["atteggiamenti","Atteggiamenti"]]);
   if(!apps.some(function(a){return a[0]===RS.app}))RS.app="accademia";
   var def=sheetDef(RS.app),rows=sortedRows(def),played=def.rows.filter(function(r){return !r._none});
   var h=tbar()+'<div class="panel"><h3>Fogli dei risultati</h3><p style="color:var(--muted);margin:6px 0 12px">Un foglio per ogni app. Si aggiorna da solo quando i bambini giocano. Tocca il titolo di una colonna per ordinare.</p>'+
@@ -988,6 +1000,7 @@ function viewResults(){
   if(RS.app==="atteggiamenti")h+='<p class="sec" style="margin-top:4px">Osservazioni</p><div class="subj" role="group" aria-label="Di chi">'+[["me","Le mie"],["all","Di tutte le maestre"]].map(function(x){return '<button class="sj" style="--c:var(--violet)" data-act="rswho" data-v="'+x[0]+'" aria-pressed="'+((RS.who||"me")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
   if(RS.app==="atteggiamenti")h+='<p class="sec" style="margin-top:4px">Periodo</p><div class="subj" role="group" aria-label="Periodo">'+ATTPER.map(function(x){return '<button class="sj" style="--c:var(--sun)" data-act="rsper" data-v="'+x[0]+'" aria-pressed="'+((RS.per||"tutto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p style="color:var(--muted);margin:0 0 10px">I punti che hai dato nel registro degli atteggiamenti, per ogni voce. Utile per le osservazioni e la valutazione del comportamento.</p>';
   if(RES.err)h+='<div class="warn">Non riesco a leggere tutti i risultati. Controlla la connessione.</div>';
+  if(RS.app==="linee")h+='<div class="row" style="margin:0 0 12px"><a class="btn pri" href="linee.html#lezione">Guarda le prove dei bambini, risposta per risposta</a></div>';
   if(RS.app==="calendario")h+='<div class="row" style="margin:0 0 12px"><a class="btn pri" href="calendario.html#lezione">Guarda gli avatar natalizi della classe</a></div>';
   if(RS.app==="verifica")h+='<div class="row" style="margin:0 0 12px"><a class="btn pri" href="verifica.html#lezione">Guarda le verifiche dei bambini, risposta per risposta</a></div>';
   if(!def.rows.length)h+='<p>Prima inserisci i nomi della classe.</p>';
@@ -1088,7 +1101,7 @@ async function bkRestoreFlow(payload){
 /* ---------- instradamento ---------- */
 function route(){
   var h=hash();
-  if(h==="gioca-mille"||h==="gioca-mondo"||h==="gioca-calcolo"||h==="gioca-tabelline"||h==="gioca-materia"||h==="gioca-stati"||h==="gioca-metodo"||h==="gioca-labirinto"||h==="gioca-suoni"||h==="gioca-cervello"||h==="gioca-verifica"||h==="gioca-geometria"||h==="gioca-problemi"||h==="gioca-nuvola"||h==="gioca-calendario"){location.href=({"gioca-calendario":"calendario.html","gioca-geometria":"geometria.html","gioca-problemi":"problemi.html","gioca-nuvola":"nuvola.html","gioca-mille":"mille.html","gioca-mondo":"mondo.html","gioca-calcolo":"calcolo.html","gioca-tabelline":"tabelline.html","gioca-materia":"materia.html","gioca-stati":"stati.html","gioca-metodo":"metodo.html","gioca-labirinto":"labirinto.html","gioca-suoni":"ritmo.html","gioca-cervello":"cervello.html","gioca-verifica":"verifica.html"})[h];return}
+  if(h==="gioca-mille"||h==="gioca-mondo"||h==="gioca-calcolo"||h==="gioca-tabelline"||h==="gioca-materia"||h==="gioca-stati"||h==="gioca-metodo"||h==="gioca-labirinto"||h==="gioca-suoni"||h==="gioca-cervello"||h==="gioca-verifica"||h==="gioca-geometria"||h==="gioca-problemi"||h==="gioca-nuvola"||h==="gioca-calendario"||h==="gioca-linee"){location.href=({"gioca-linee":"linee.html","gioca-calendario":"calendario.html","gioca-geometria":"geometria.html","gioca-problemi":"problemi.html","gioca-nuvola":"nuvola.html","gioca-mille":"mille.html","gioca-mondo":"mondo.html","gioca-calcolo":"calcolo.html","gioca-tabelline":"tabelline.html","gioca-materia":"materia.html","gioca-stati":"stati.html","gioca-metodo":"metodo.html","gioca-labirinto":"labirinto.html","gioca-suoni":"ritmo.html","gioca-cervello":"cervello.html","gioca-verifica":"verifica.html"})[h];return}
   if(!C.loaded){app.innerHTML='<div class="empty"><h3>Sto caricando la classe</h3><p>Un attimo.</p></div>';return}
   var tz=h==="maestra"||h==="codici"||h==="risultati"||h==="backup"||h==="maestre"||h.indexOf("a-")===0||h.indexOf("am-")===0||h.indexOf("cm-")===0||h==="alunni";
   if(tz){

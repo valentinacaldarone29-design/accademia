@@ -1,0 +1,285 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta http-equiv="Cache-Control" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5B3F99"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le linee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1209a">
+<link rel="stylesheet" href="land.css?v=1209a">
+<link rel="stylesheet" href="lab.css">
+<style>
+:root{--lp:#5B3F99;--lp-soft:#EFEAF8}
+.tabs a .ti{margin-right:4px}
+.exh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.exh .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lp);color:#fff;font:700 20px var(--font-display);flex:none}
+.exh h2{margin:0;flex:1;min-width:200px}
+.exh .pts{font:700 15px var(--font-display);color:var(--muted)}
+.cons{font-size:19px;margin:4px 0 10px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.card{display:grid;gap:8px;justify-items:center;align-content:start;padding:10px;border-radius:18px;border:2px solid var(--line);background:var(--surface)}
+.card.exm{border-color:#2E9E5B;background:var(--good-soft)}
+.card.exm small{font-weight:700;color:#2E7D4F}
+.card svg.d{width:100%;max-width:170px;height:auto;background:#F6F8FD;border-radius:12px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.opts button{min-height:44px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;font:700 16px var(--font-display);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--lp);background:var(--lp);color:#fff}
+.opts button:disabled{cursor:default}
+.opts button.ok{border-color:#2E9E5B;background:var(--good-soft);color:var(--ink)}
+.opts button.ko{border-color:#E5484D;background:#FFECEC;color:var(--ink)}
+.card.res-ok{border-color:#2E9E5B}.card.res-ko{border-color:#E5484D}
+.sol{font-weight:700;color:#B3261E;font-size:15px}
+.regw{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.regw{grid-template-columns:minmax(260px,360px) minmax(0,1fr);align-items:start}}
+.regw svg{width:100%;height:auto;background:#F6F8FD;border-radius:16px}
+.regrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.regrow b{font:700 20px var(--font-display);min-width:96px}
+.vf{display:grid;gap:8px}
+.vf .row2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}
+.vf .row2 span{flex:1;min-width:220px;font-size:18px}
+.grid{width:100%;max-width:560px;height:auto;display:block;background:#fff;border:2px solid var(--line);border-radius:14px;touch-action:manipulation}
+.grid .gd{cursor:pointer}
+.gtask{margin:10px 0 18px}
+.gtask h3{margin:0 0 6px}
+.num{width:110px;min-height:48px;border-radius:12px;border:2px solid var(--lp);font:700 22px var(--font-display);text-align:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--surface2);border:2px solid var(--line)}
+.dots i.on{background:var(--lp);border-color:var(--lp)}.dots i.done{background:#c9b8ec}
+.score{font:700 30px var(--font-display);color:var(--lp)}
+.pertab{width:100%;border-collapse:collapse;margin-top:8px}.pertab td{padding:6px 8px;border-bottom:1px solid var(--line)}.pertab td:last-child{text-align:right;font-weight:700}
+.vlist{display:flex;flex-wrap:wrap;gap:8px}
+.banner{border:3px solid var(--lp);background:var(--lp-soft)}
+</style>
+<link rel="stylesheet" href="gioco.css?v=1">
+</head><body>
+
+<header>
+  <svg class="deco" viewBox="0 0 200 170" aria-hidden="true">
+    <line x1="20" y1="140" x2="180" y2="140" stroke="#5B3F99" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <line x1="40" y1="30" x2="40" y2="140" stroke="#F2862E" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M80 120 C 95 40, 150 40, 165 120" fill="none" stroke="#2E9E5B" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  </svg>
+  <div class="wrap">
+    <div class="top"><div>
+      <p class="eyebrow">Geometria · Classe terza</p>
+      <h1>Le linee</h1>
+      <p class="lead">Un esercizio alla volta: leggi la consegna, scegli la risposta e vai avanti. Alla fine tocca «Consegna».</p>
+    </div></div>
+    <div class="board">
+      <div class="stars"><b id="stars">0</b><small>stelle</small></div>
+      <ul class="badges" id="badges" aria-label="Badge"></ul>
+    </div>
+    <div id="cq-chip"></div>
+    <div class="who" id="who" hidden><span>Geometra: <b id="who-name"></b></span><button class="link" id="switch" type="button">Cambia alunno</button><a class="link" href="index.html">Accademia dei Talenti</a></div>
+  </div>
+</header>
+
+<nav aria-label="Argomenti" hidden>
+  <div class="wrap"><div class="tabs">
+    <a href="#lezione" data-teacher hidden>Per la maestra</a>
+    <a href="#prova"><span class="ti" aria-hidden="true">📏</span>Le linee</a>
+    <a href="#valuta"><span class="ti" aria-hidden="true">🪞</span>Come è andata?</a>
+  </div></div>
+</nav>
+
+<main class="wrap" hidden>
+<section class="view" id="sec-lezione" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Per la maestra</p>
+    <h2>Le linee</h2>
+    <dl class="facts" style="margin-top:12px">
+      <div><dt>Che cosa c'è</dt><dd>La stessa prova del PDF «Le linee», da fare sul tablet un esercizio alla volta: tipi di linee, aperte e chiuse, regioni e confine, retta, semiretta e segmento, posizioni e coppie di rette, tre disegni sui puntini (segmento di 7 quadretti, parallela, perpendicolare), vero o falso e la sfida finale. La correzione è automatica.</dd></div>
+      <div><dt>Versioni</dt><dd>Ogni bambino vede la versione scelta nella sua scheda (Bisogni): completa (34 punti + 2 di bonus), «Meno esercizi» (25 + 2), «Versione semplificata» (15 punti, solo scelte tra le risposte, con esempi). Con «Ascolto» c'è il 🔊 su consegne e domande; il maiuscolo si attiva da solo.</dd></div>
+      <div><dt>Risultati</dt><dd>Nei Risultati dell'Accademia, foglio «Le linee». Qui sotto puoi aprire la prova di ogni bambino e vedere le sue risposte.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Le prove dei bambini</p>
+    <h3>Guarda le risposte di un alunno</h3>
+    <div class="vlist" id="vlist"><span class="hint">Carico…</span></div>
+  </div>
+</section>
+
+<section class="view" id="sec-prova" hidden data-lp="off">
+  <div class="panel" id="host"></div>
+</section>
+
+<section class="view" id="sec-valuta" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda di autovalutazione</p>
+    <h2>Come è andata con le linee?</h2>
+    <p class="lead">Scegli il gradino giusto per te. Non ci sono risposte sbagliate.</p>
+    <form id="vform" autocomplete="off"><div id="vitems"></div>
+      <fieldset class="item"><legend>Che cosa mi è piaciuto di più?</legend><div class="likes" id="vlikes"></div></fieldset></form>
+    <div class="row"><button class="btn" id="v-done" type="button" disabled>Ho finito</button></div>
+    <div class="summary" id="v-sum" hidden></div>
+  </div>
+</section>
+<p class="foot">Le stelle fanno crescere il tuo avatar dell'Accademia dei Talenti in Matematica.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1209a"></script>
+<script src="lab.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli;
+const B="#2F6FDE",O="#F2862E",G="#2E9E5B",R="#D2325F",P="#5B3F99",K="#1d1d1f";
+/* ---------- disegni (come nel PDF; rette e semirette con il tratteggio) ---------- */
+const sv=(i,w,h)=>`<svg class="d" viewBox="0 0 ${w||140} ${h||90}" aria-hidden="true">${i}</svg>`;
+const pa=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c||B}" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot=(x,y,c,r)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r||4.5}" fill="${c||K}"/>`;
+function tr(t,ang){const a=ang*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),Lh=50,P2=k=>[70+ux*k,45+uy*k];
+  const s0=t==="ret"?-Lh+26:-Lh,s1=t==="seg"?Lh:Lh-26,ln=(p,q,d)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${B}" stroke-width="4" stroke-linecap="${d?"butt":"round"}"${d?' stroke-dasharray="6 5"':""}/>`;
+  let h=ln(P2(s0),P2(s1));if(t!=="seg")h+=ln(P2(s1+5),P2(Lh+8),1);if(t==="ret")h+=ln(P2(s0-5),P2(-Lh-8),1);if(t!=="ret")h+=dot(...P2(s0));if(t==="seg")h+=dot(...P2(s1));return sv(h)}
+const LT={dritta:["M15 75 L125 15","M20 45 L120 45"],curva:["M10 72 C 40 0, 100 0, 130 72","M10 45 C 35 8, 55 8, 70 45 S 105 82, 130 45","M30 78 C 30 15, 110 15, 110 62"],
+  spezzata:["M10 70 L35 20 L60 70 L85 20 L110 70 L130 40","M15 78 L15 48 L50 48 L50 20 L90 20 L90 52 L125 52"],mista:["M10 70 L60 70 C 90 70, 95 20, 130 20","M70 82 L70 38 C 70 5, 112 5, 112 32","M10 48 C 30 14, 50 14, 60 48 L85 16 L105 48 L130 48"]};
+const lt=(k,i)=>sv(pa(LT[k][i]));
+const CH=[sv(`<circle cx="70" cy="45" r="34" fill="none" stroke="${B}" stroke-width="4"/>`),sv(pa("M30 15 L110 15 L110 75 L30 75 Z")),sv(pa("M70 8 L118 80 L22 80 Z"))];
+const AP=[sv(pa("M104 20 C 72 0, 26 20, 32 48 C 38 76, 82 84, 106 66")),sv(pa("M8 70 L30 20 L52 70 L74 20 L96 70 L118 20")),sv(pa("M10 45 C 30 10, 50 10, 70 45 S 110 80, 130 45")),sv(pa("M38 18 L110 18 L110 75 L30 75 L30 35")),sv(pa("M70 45 C 70 34, 84 34, 84 45 C 84 62, 54 62, 54 45 C 54 22, 100 22, 100 45 C 100 74, 40 74, 40 42"))];
+const pos=k=>sv(pa({verticale:"M70 8 L70 82",orizzontale:"M15 45 L125 45",obliqua:"M20 15 L120 75"}[k]));
+function cop(k,v){const m={parallele:[pa("M15 30 L125 30")+pa("M15 62 L125 62",O),pa("M20 75 L80 10")+pa("M60 80 L120 15",O)],incidenti:[pa("M15 75 L125 15")+pa("M15 25 L125 65",O),pa("M20 70 L120 30")+pa("M45 10 L85 82",O)],perpendicolari:[pa("M70 8 L70 82")+pa("M15 45 L125 45",O),pa("M30 80 L110 10")+pa("M30 10 L110 80",O)]};return sv(m[k][v])}
+const RP={A:[140,80],B:[26,22],C:[205,112],D:[160+115*Math.cos(32*Math.PI/180),92+64*Math.sin(32*Math.PI/180)],E:[300,166],F:[160,28]};
+function regioni(keys){let s=`<ellipse cx="160" cy="92" rx="115" ry="64" fill="none" stroke="${P}" stroke-width="4"/>`;keys.forEach(k=>{const [x,y]=RP[k];s+=dot(x,y,R,6)+`<text x="${(x+9).toFixed(0)}" y="${(y-8).toFixed(0)}" font-size="18" font-weight="700" fill="${K}">${k}</text>`});return `<svg viewBox="0 0 320 185" role="img" aria-label="Una linea chiusa e dei pallini con le lettere">${s}</svg>`}
+
+/* ---------- la prova, nelle tre versioni ---------- */
+const TIPI=["dritta","curva","spezzata","mista"],TR3=["retta","semiretta","segmento"],POS=["verticale","orizzontale","obliqua"],CP=["parallele","incidenti","perpendicolari"],VF=["vero","falso"];
+function prof(){const v=V();if(v.sub&&v.prof!=null)return v.prof;if(VIEW)return VIEW._prof||"";return CQ.need&&CQ.need("simple")?"simple":CQ.need&&CQ.need("few")?"few":""}
+function build(p){
+  const it=(id,pic,opts,ans)=>({id,pic,opts,ans});
+  if(p==="simple")return [
+    {t:"Che linea è? Tocca la parola giusta.",k:"cards",ex:[lt("dritta",1),"dritta",TIPI],items:[it("a1",lt("curva",2),TIPI,"curva"),it("a2",lt("spezzata",1),TIPI,"spezzata"),it("a3",lt("mista",2),TIPI,"mista")]},
+    {t:"Aperta o chiusa?",c:"Una linea chiusa torna al punto di partenza.",k:"cards",ex:[AP[1],"aperta",["aperta","chiusa"]],items:[it("b1",CH[1],["aperta","chiusa"],"chiusa"),it("b2",AP[2],["aperta","chiusa"],"aperta"),it("b3",CH[2],["aperta","chiusa"],"chiusa")]},
+    {t:"Dove sono i pallini?",k:"reg",pts:["A","B","D"],opts:["dentro","fuori","sul confine"],ans:{A:"dentro",B:"fuori",D:"sul confine"}},
+    {t:"Retta, semiretta o segmento?",c:"La retta ha il tratteggio ai due lati, la semiretta un pallino e il tratteggio, il segmento due pallini.",k:"cards",items:[it("d1",tr("seg",25),TR3,"segmento"),it("d2",tr("ret",-15),TR3,"retta"),it("d3",tr("sem",90),TR3,"semiretta")]},
+    {t:"Parallele o perpendicolari?",c:"Parallele: non si incontrano mai. Perpendicolari: si incrociano a croce.",k:"cards",items:[it("e1",cop("parallele",0),["parallele","perpendicolari"],"parallele"),it("e2",cop("perpendicolari",0),["parallele","perpendicolari"],"perpendicolari"),it("e3",cop("parallele",1),["parallele","perpendicolari"],"parallele")]}];
+  const few=p==="few",cut=(a,n)=>few?a.slice(0,n):a;
+  return [
+    {t:"Che linea è?",c:"Tocca: dritta, curva, spezzata o mista.",k:"cards",items:cut([it("a1",lt("spezzata",1),TIPI,"spezzata"),it("a2",lt("curva",2),TIPI,"curva"),it("a3",lt("mista",2),TIPI,"mista"),it("a4",lt("dritta",1),TIPI,"dritta")],3)},
+    {t:"Aperta o chiusa?",k:"cards",items:cut([it("b1",AP[2],["aperta","chiusa"],"aperta"),it("b2",CH[1],["aperta","chiusa"],"chiusa"),it("b3",AP[4],["aperta","chiusa"],"aperta"),it("b4",CH[2],["aperta","chiusa"],"chiusa")],3)},
+    {t:"Guarda i pallini: dove si trova ognuno?",k:"reg",pts:["A","B","C","D","E","F"],opts:["regione interna","regione esterna","sul confine"],ans:{A:"regione interna",B:"regione esterna",C:"regione interna",D:"sul confine",E:"regione esterna",F:"sul confine"}},
+    {t:"Retta, semiretta o segmento?",k:"cards",items:cut([it("d1",tr("sem",-30),TR3,"semiretta"),it("d2",tr("seg",15),TR3,"segmento"),it("d3",tr("ret",0),TR3,"retta"),it("d4",tr("seg",90),TR3,"segmento"),it("d5",tr("ret",-40),TR3,"retta"),it("d6",tr("sem",160),TR3,"semiretta")],4)},
+    {t:"Come sono le linee?",c:"Prima la posizione di ogni linea, poi come sono le due rette.",k:"cards",items:(few?[it("e1",pos("verticale"),POS,"verticale"),it("e2",pos("obliqua"),POS,"obliqua"),it("e4",cop("perpendicolari",1),CP,"perpendicolari"),it("e5",cop("parallele",1),CP,"parallele")]:[it("e1",pos("verticale"),POS,"verticale"),it("e2",pos("obliqua"),POS,"obliqua"),it("e3",pos("orizzontale"),POS,"orizzontale"),it("e4",cop("perpendicolari",1),CP,"perpendicolari"),it("e5",cop("parallele",1),CP,"parallele"),it("e6",cop("incidenti",1),CP,"incidenti")])},
+    {t:"Disegna sui puntini.",c:"Tocca un puntino e poi un altro: si disegna la linea. Se sbagli, tocca «Cancella».",k:"grid",tasks:cut([{id:"g1",q:"a) Disegna un segmento lungo 7 quadretti.",chk:"len7"},{id:"g2",q:"b) Disegna una linea parallela alla linea blu.",chk:"par",given:[[2,1,9,1,B]]},{id:"g3",q:"c) Disegna una linea perpendicolare alla linea verde, che la incroci.",chk:"perp",given:[[8,0,8,5,G]]}],2)},
+    {t:"Vero o falso?",k:"vf",items:cut([["f1","Una linea chiusa ha un confine.","vero"],["f2","Il segmento non ha né inizio né fine.","falso"],["f3","Due rette parallele si incontrano in un punto.","falso"],["f4","Due rette perpendicolari formano 4 angoli retti.","vero"],["f5","La semiretta ha un'origine.","vero"]],3)},
+    {t:"Sfida finale (bonus)",bonus:1,k:"num",items:[["s1","Quanti segmenti ci sono in questa figura?",sv(pa("M15 15 L125 15 L125 75 L15 75 Z")+pa("M15 75 L125 15",O)),5],["s2","Quanti segmenti formano questa linea spezzata chiusa?",sv(pa("M30 20 L80 10 L125 35 L110 78 L50 80 L15 50 Z")),6]]}];
+}
+const ptsOf=e=>e.k==="reg"?e.pts.length:e.k==="grid"?e.tasks.length:e.items.length;
+
+/* ---------- stato ---------- */
+let VIEW=null,VIEWN="",EXS=[],PROF="",PAGE=0;
+function V(){if(VIEW)return VIEW;const S=L.state();S.extra.lin=S.extra.lin||{ans:{},sub:false};return S.extra.lin}
+function put(id,v){if(VIEW)return;const x=V();if(x.sub)return;x.ans[id]=v;L.save()}
+/* ---------- puntini ---------- */
+const GC=16,GR=6,GS=34,GX=20,GY=20;
+function gridSvg(task,val,show){
+  let s=`<svg class="grid" viewBox="0 0 ${GX*2+GS*(GC-1)} ${GY*2+GS*(GR-1)}" data-g="${task.id}" role="img" aria-label="Griglia di puntini">`;
+  for(let y=0;y<GR;y++)for(let x=0;x<GC;x++)s+=`<line x1="${GX+x*GS}" y1="${GY}" x2="${GX+x*GS}" y2="${GY+GS*(GR-1)}" stroke="#e4e9f4" stroke-width="1"/>`.repeat(y===0?1:0);
+  for(let y=0;y<GR;y++)s+=`<line x1="${GX}" y1="${GY+y*GS}" x2="${GX+GS*(GC-1)}" y2="${GY+y*GS}" stroke="#e4e9f4" stroke-width="1"/>`;
+  (task.given||[]).forEach(([a,b,c,d,col])=>{s+=`<line x1="${GX+a*GS}" y1="${GY+b*GS}" x2="${GX+c*GS}" y2="${GY+d*GS}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`});
+  if(val){const p=val.split(",").map(Number);if(p.length===4)s+=`<line x1="${GX+p[0]*GS}" y1="${GY+p[1]*GS}" x2="${GX+p[2]*GS}" y2="${GY+p[3]*GS}" stroke="${show==="ko"?"#E5484D":"#D2325F"}" stroke-width="5" stroke-linecap="round"/>`;
+    else if(p.length===2)s+=`<circle cx="${GX+p[0]*GS}" cy="${GY+p[1]*GS}" r="9" fill="#D2325F" opacity=".5"/>`}
+  for(let y=0;y<GR;y++)for(let x=0;x<GC;x++)s+=`<circle class="gd" data-x="${x}" data-y="${y}" cx="${GX+x*GS}" cy="${GY+y*GS}" r="5" fill="#7b88a8"/><circle class="gd" data-x="${x}" data-y="${y}" cx="${GX+x*GS}" cy="${GY+y*GS}" r="15" fill="transparent"/>`;
+  return s+"</svg>";
+}
+function gridOk(task,val){const p=String(val||"").split(",").map(Number);if(p.length!==4||p.some(isNaN))return false;const [x1,y1,x2,y2]=p,dx=x2-x1,dy=y2-y1;
+  if(task.chk==="len7")return (Math.abs(dx)===7&&dy===0)||(Math.abs(dy)===7&&dx===0);
+  if(task.chk==="par")return dy===0&&dx!==0&&y1!==task.given[0][1];
+  if(task.chk==="perp"){const g=task.given[0];return dy===0&&dx!==0&&Math.min(x1,x2)<g[0]&&Math.max(x1,x2)>g[0]&&y1>g[1]&&y1<g[3]}
+  return false}
+/* ---------- correzione ---------- */
+function grade(){
+  const a=V().ans,per=[],R={};let score=0,bonus=0,tot=0;
+  EXS.forEach((e,i)=>{let s=0;
+    if(e.k==="cards")e.items.forEach(x=>{const ok=a[x.id]===x.ans;R[x.id]={ok,sol:x.ans};if(ok)s++});
+    if(e.k==="reg")e.pts.forEach(k=>{const id="r"+k,ok=a[id]===e.ans[k];R[id]={ok,sol:e.ans[k]};if(ok)s++});
+    if(e.k==="grid")e.tasks.forEach(t=>{const ok=gridOk(t,a[t.id]);R[t.id]={ok};if(ok)s++});
+    if(e.k==="vf")e.items.forEach(([id,,ans])=>{const ok=a[id]===ans;R[id]={ok,sol:ans};if(ok)s++});
+    if(e.k==="num")e.items.forEach(([id,,,ans])=>{const ok=Number(String(a[id]||"").trim())===ans;R[id]={ok,sol:ans};if(ok)s++});
+    per[i]=s;if(e.bonus)bonus+=s;else{score+=s;tot+=ptsOf(e)}});
+  const r=score/(tot||1),level=r>=.91?"Avanzato":r>=.76?"Intermedio":r>=.6?"Base":"In via di prima acquisizione";
+  return {R,per,score,bonus,tot,level};
+}
+/* ---------- disegno di un esercizio ---------- */
+function exHTML(e,i,g){
+  const a=V().ans,lock=!!(V().sub||VIEW),mark=(id)=>g?(g.R[id]&&g.R[id].ok?"ok":"ko"):"";
+  const btns=(id,opts)=>`<div class="opts" role="group">${opts.map(o=>{let c="";if(g){if(o===g.R[id].sol)c="ok";else if(a[id]===o)c="ko"}return `<button type="button" data-a="${id}" data-v="${esc(o)}" aria-pressed="${a[id]===o}"${lock?" disabled":""} class="${c}">${esc(o)}</button>`}).join("")}</div>`;
+  let h=`<div class="exh"><span class="n">${e.bonus?"★":i+1}</span><h2>${esc(e.t)}</h2><span class="pts">${e.bonus?"bonus · ":""}${ptsOf(e)} ${ptsOf(e)===1?"punto":"punti"}${g?" · fatti "+g.per[i]:""}</span></div>`;
+  if(e.c)h+=`<p class="cons">${esc(e.c)}</p>`;
+  if(e.k==="cards")h+=`<div class="cards">${e.ex?`<div class="card exm"><small>Esempio</small>${e.ex[0]}<div class="opts">${e.ex[2].map(o=>`<button type="button" disabled aria-pressed="${o===e.ex[1]}">${esc(o)}</button>`).join("")}</div></div>`:""}${e.items.map(x=>`<div class="card ${g?"res-"+mark(x.id):""}">${x.pic}${btns(x.id,x.opts)}</div>`).join("")}</div>`;
+  if(e.k==="reg")h+=`<div class="regw"><div>${regioni(e.pts.length===6?["A","B","C","D","E","F"]:e.pts)}</div><div>${e.pts.map(k=>`<div class="regrow"><b data-read>Pallino ${k}</b>${btns("r"+k,e.opts)}</div>`).join("")}</div></div>`;
+  if(e.k==="grid")h+=e.tasks.map(t=>`<div class="gtask"><h3 data-read>${esc(t.q)}</h3>${gridSvg(t,a[t.id],g?mark(t.id):"")}${lock?(g?`<p class="${mark(t.id)==="ok"?"":"sol"}">${mark(t.id)==="ok"?"✓ Giusto":"✗ Non è corretto"}</p>`:""):`<div class="row"><button class="btn ghost" type="button" data-clear="${t.id}">Cancella</button></div>`}</div>`).join("");
+  if(e.k==="vf")h+=`<div class="vf">${e.items.map(([id,txt])=>`<div class="row2"><span data-read>${esc(txt)}</span>${btns(id,VF)}</div>`).join("")}</div>`;
+  if(e.k==="num")h+=`<div class="cards">${e.items.map(([id,txt,pic])=>`<div class="card ${g?"res-"+mark(id):""}"><span data-read style="font-weight:700">${esc(txt)}</span>${pic}<input class="num" inputmode="numeric" data-n="${id}" value="${esc(a[id]||"")}"${lock?" disabled":""} aria-label="${esc(txt)}">${g&&!g.R[id].ok?`<span class="sol">Era ${g.R[id].sol}</span>`:""}</div>`).join("")}</div>`;
+  return h;
+}
+/* ---------- pagina ---------- */
+function render(){
+  PROF=prof();EXS=build(PROF);const v=V(),host=$("#host");
+  if(v.sub||VIEW&&VIEW.sub){renderDone();return}
+  PAGE=Math.max(0,Math.min(PAGE,EXS.length-1));const e=EXS[PAGE],last=PAGE===EXS.length-1;
+  host.innerHTML=(VIEW?banner("in corso: non ancora consegnata"):"")+exHTML(e,PAGE,null)+
+    `<div class="nav"><button class="btn ghost" type="button" id="prev"${PAGE?"":" disabled"}>← Indietro</button><div class="dots" aria-label="Esercizio ${PAGE+1} di ${EXS.length}">${EXS.map((x,i)=>`<i class="${i===PAGE?"on":done(x)?"done":""}"></i>`).join("")}</div>${last?(VIEW?"":`<button class="btn" type="button" id="send">Consegna ✓</button>`):`<button class="btn" type="button" id="next">Avanti →</button>`}</div><div id="sendfb"></div>`;
+  wire();
+}
+function done(e){const a=V().ans;if(e.k==="cards"||e.k==="vf"||e.k==="num")return e.items.every(x=>{const id=Array.isArray(x)?x[0]:x.id;return a[id]!=null&&a[id]!==""});if(e.k==="reg")return e.pts.every(k=>a["r"+k]);if(e.k==="grid")return e.tasks.every(t=>String(a[t.id]||"").split(",").length===4);return false}
+function wire(){
+  const host=$("#host");
+  $$("[data-a]",host).forEach(b=>b.addEventListener("click",()=>{put(b.dataset.a,b.dataset.v);$$(`[data-a="${b.dataset.a}"]`,host).forEach(x=>x.setAttribute("aria-pressed",x===b));CQ.tone&&CQ.tone([[660,.05]])}));
+  $$("[data-n]",host).forEach(i=>i.addEventListener("input",()=>put(i.dataset.n,i.value.replace(/\D/g,"").slice(0,3))));
+  $$("svg[data-g]",host).forEach(sg=>sg.addEventListener("click",ev=>{if(V().sub||VIEW)return;const d=ev.target.closest(".gd");if(!d)return;const id=sg.dataset.g,cur=String(V().ans[id]||""),x=d.dataset.x,y=d.dataset.y;
+    const p=cur.split(",").filter(Boolean);let nv;if(p.length===2){if(p[0]===x&&p[1]===y)nv="";else nv=p.concat([x,y]).join(",")}else nv=x+","+y;put(id,nv);render()}));
+  $$("[data-clear]",host).forEach(b=>b.addEventListener("click",()=>{put(b.dataset.clear,"");render()}));
+  const pv=$("#prev");if(pv)pv.onclick=()=>{PAGE--;render();host.scrollIntoView({block:"start"})};
+  const nx=$("#next");if(nx)nx.onclick=()=>{PAGE++;render();host.scrollIntoView({block:"start"})};
+  const sd=$("#send");if(sd)sd.onclick=()=>{const miss=EXS.map((e,i)=>done(e)?null:i+1).filter(Boolean);
+    $("#sendfb").innerHTML=`<div class="fb info" style="margin-top:12px"><b>${miss.length?"Mancano delle risposte negli esercizi "+miss.join(", ")+".":"Hai risposto a tutto."} Vuoi consegnare?</b><div class="row" style="margin-top:8px"><button class="btn" type="button" id="yes">Sì, consegno</button><button class="btn ghost" type="button" id="no">Ricontrollo</button></div></div>`;
+    $("#no").onclick=()=>{$("#sendfb").innerHTML=""};$("#yes").onclick=submit};
+}
+function submit(){
+  const v=V(),g=grade();v.sub=true;v.prof=PROF;v.score=g.score;v.bonus=g.bonus;v.max=g.tot;v.per=g.per;v.maxp=EXS.map(ptsOf);v.level=g.level;v.at=Date.now();L.save();
+  const stars=Math.min(10,Math.round((g.score+g.bonus)/(g.tot+(PROF==="simple"?0:2))*10));renderDone();if(stars)L.add(stars);else L.checkBadges();if(g.score/g.tot>=.76)L.fanfare();
+}
+function banner(st){return `<div class="panel banner" style="margin:0 0 14px"><p class="eyebrow">Sola lettura · ${esc(st)}</p><h2 style="margin:0">La prova di ${esc(VIEWN)}</h2><div class="row"><button class="btn ghost" type="button" id="vback">← Torna all'elenco</button></div></div>`}
+function renderDone(){
+  const g=grade(),host=$("#host");
+  host.innerHTML=(VIEW?banner("consegnata il "+new Date(V().at||Date.now()).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})):"")+
+    `<p class="eyebrow">${VIEW?"Risultato":"Consegnata!"}</p><div class="score">${g.score} su ${g.tot}${g.bonus?` + ${g.bonus} di bonus`:""}</div><p style="margin:4px 0 10px;font-weight:700">Livello: ${esc(g.level)}</p>
+    <table class="pertab">${EXS.map((e,i)=>`<tr><td>${e.bonus?"★":i+1}. ${esc(e.t)}</td><td>${g.per[i]} / ${ptsOf(e)}</td></tr>`).join("")}</table>
+    <p class="hint" style="margin-top:12px">Qui sotto trovi tutte le risposte: verde = giusta, rosso = sbagliata, con la risposta giusta evidenziata.</p>`+
+    EXS.map((e,i)=>`<div class="panel" style="margin-top:14px">${exHTML(e,i,g)}</div>`).join("")+
+    (VIEW?"":`<div class="row" style="margin-top:14px"><a class="btn" href="#valuta">Come è andata? 🪞</a></div>`);
+  const vb=$("#vback");if(vb)vb.onclick=()=>{VIEW=null;location.hash="#lezione"};
+}
+/* ---------- maestra: le prove dei bambini ---------- */
+async function loadAll(){const out={};
+  if(CQ.mode==="db"&&CQ.db){try{const sn=await CQ.db.collection("linee").get();sn.docs.forEach(d=>{out[d.id]=d.data()})}catch(e){return null}}
+  else Object.keys(CQ.pupils||{}).forEach(id=>{try{const v=JSON.parse(localStorage.getItem("linee-v1:"+id)||"null");if(v)out[id]=v}catch(e){}});return out}
+async function vlist(){const host=$("#vlist"),all=await loadAll();if(!all){host.innerHTML='<span class="hint">Non riesco a leggere le prove. Controlla la connessione.</span>';return}
+  const ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
+  host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],v=all[id]&&all[id].extra&&all[id].extra.lin,st=!v?"non iniziata":v.sub?`${v.score} / ${v.max}`:`in corso`;
+    return `<button class="btn${v?"":" ghost"}" type="button" data-vid="${esc(id)}"${v?"":" disabled"}><b>${esc(p.n)}</b>&nbsp;· ${esc(st)}</button>`}).join("")||'<span class="hint">Non ci sono alunni.</span>';
+  $$("[data-vid]",host).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vid,p=CQ.pupils[id]||{};VIEW=JSON.parse(JSON.stringify(all[id].extra.lin));VIEW._prof=p.simple?"simple":p.few?"few":"";VIEWN=p.n||"";PAGE=0;location.hash==="#prova"?render():location.hash="#prova"}));
+}
+
+L.init({
+  key:"linee-v1",col:"linee",subj:"mat",src:"linee",title:"Le linee",
+  tabs:["lezione","prova","valuta"],home:"prova",sets:{},
+  badges:[
+    {id:"cons",n:"Geometra in prova",d:"Consegna la prova sulle linee",ok:S=>!!(((S.extra||{}).lin||{}).sub)},
+    {id:"esp",n:"Esperto delle linee",d:"Almeno tre quarti dei punti",ok:S=>{const v=(S.extra||{}).lin||{};return !!(v.sub&&v.score>=.76*(v.max||34))}},
+    {id:"pieno",n:"Linee perfette",d:"Tutte le risposte giuste",ok:S=>{const v=(S.extra||{}).lin||{};return !!(v.sub&&v.score===v.max)}},
+    {id:"riflessivo",n:"Geometra riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
+  ],
+  vq:["〰️ So riconoscere linee dritte, curve, spezzate e miste.","⭕ So distinguere linee aperte e chiuse, il confine e le regioni.","📏 So distinguere retta, semiretta e segmento.","✖️ So riconoscere linee parallele, incidenti e perpendicolari.","✏️ So disegnare un segmento, una parallela e una perpendicolare."],
+  likes:["Riconoscere le linee","Le regioni","Retta, semiretta, segmento","Disegnare sui puntini","La sfida finale"],
+  imprevisti:[["Silenzio","Si lavora in silenzio per tre minuti."]],
+  onEnter:()=>{PAGE=0;VIEW=null},
+  onRoute:h=>{if(h!=="prova"&&h!=="lezione")VIEW=null;if(h==="prova")render();if(h==="lezione"){VIEW=null;vlist()}}
+});
+})();
+</script>
+<script src="land.js?v=1209a"></script>
+<script src="valuta.js?v=1209a"></script>
+</body></html>
