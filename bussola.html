@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1209c">
-<link rel="stylesheet" href="land.css?v=1209c">
+<link rel="stylesheet" href="cuccioli.css?v=1209d">
+<link rel="stylesheet" href="land.css?v=1209d">
 <link rel="stylesheet" href="lab.css">
 <style>
 .two{display:grid;gap:16px;align-items:start}
@@ -132,7 +132,7 @@
       </ul></div>
     <div class="panel"><p class="eyebrow">Consigli pratici</p><h3>Perché la bussola funzioni bene</h3>
       <ul class="tight">
-        <li>Il tablet va tenuto <b>piatto</b>, come un vassoio. Se la bussola sembra sbagliata, si muove il tablet disegnando un 8 nell'aria per qualche secondo.</li>
+        <li><b>Taratura su iPad:</b> la prima volta, con la bussola vera, si mette il triangolo verso il Nord e si tocca «Il Nord è davanti a me». Resta salvata su quel tablet (una volta in orizzontale e una in verticale, se lo si usa in tutti e due i modi).</li><li>Il tablet va tenuto <b>piatto</b>, come un vassoio. Se la bussola sembra sbagliata, si muove il tablet disegnando un 8 nell'aria per qualche secondo.</li>
         <li>Lontano da calamite, telefoni, casse e parti di metallo: anche le custodie con la calamita (per esempio le cover magnetiche) disturbano.</li>
         <li>Sul tablet la prima volta compare la domanda per usare il sensore: va toccato «Consenti». Se il sensore non c'è, l'app passa da sola alla bussola da girare con le dita.</li>
         <li>Versioni: semplificata e meno esercizi hanno 4 missioni e 5 domande; la semplificata ha anche le parole già pronte da toccare e solo «davanti a te» nel gioco. Ascolto e maiuscolo si attivano da soli.</li>
@@ -190,7 +190,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1209c"></script>
+<script src="cuccioli.js?v=1209d"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -227,11 +227,20 @@ function compassSvg(id,hl){
 
 /* ---------- la bussola vera ---------- */
 let H=137,D=137,MOVED=false,LIVE=false,TRIED=false,raf=null,lastEv=0,TG=null,holdT=0,lastT=0,FOUND=null,drag=null,SPOKEN="";
-function scrAngle(){try{if(screen.orientation&&typeof screen.orientation.angle==="number")return screen.orientation.angle}catch(e){}return typeof window.orientation==="number"?window.orientation:0}
-function onOri(e){let h=null;
-  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+/* rotazione dello schermo: su iPad window.orientation è il valore affidabile */
+function scrAngle(){if(typeof window.orientation==="number")return norm(window.orientation);try{if(screen.orientation&&typeof screen.orientation.angle==="number")return norm(screen.orientation.angle)}catch(e){}return 0}
+/* taratura salvata su questo dispositivo, una per ogni verso dello schermo */
+const TK="bussola-taratura";let TAR={},RAW=null,TILT=false,ACC=null;
+try{TAR=JSON.parse(localStorage.getItem(TK)||"{}")||{}}catch(e){TAR={}}
+function saveTar(){try{localStorage.setItem(TK,JSON.stringify(TAR))}catch(e){}}
+function onOri(e){let h=null,ios=false;
+  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading)&&e.webkitCompassHeading>=0){h=e.webkitCompassHeading;ios=true}
   else if((e.absolute||e.type==="deviceorientationabsolute")&&e.alpha!=null)h=360-e.alpha;
-  if(h==null)return;H=norm(h+scrAngle());lastEv=Date.now();if(!LIVE){LIVE=true;paintStat()}}
+  if(h==null)return;
+  if(e.beta!=null&&e.gamma!=null)TILT=Math.abs(e.beta)>35||Math.abs(e.gamma)>35;
+  ACC=ios&&typeof e.webkitCompassAccuracy==="number"?e.webkitCompassAccuracy:null;
+  const sa=scrAngle();RAW=norm(h+sa);H=norm(RAW+(TAR[sa]||0));lastEv=Date.now();if(!LIVE){LIVE=true;paintStat()}}
+window.addEventListener("orientationchange",()=>{setTimeout(()=>{if(LIVE)paintStat()},300)});
 async function startSensor(){
   TRIED=true;
   try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){paintStat("Il permesso non è stato dato. Puoi usare la bussola da girare con le dita.");return}}}catch(e){}
@@ -241,7 +250,14 @@ async function startSensor(){
 }
 function paintStat(msg){
   const st=$("#stat");if(!st)return;
-  if(LIVE){st.className="stat live";st.innerHTML=`<b data-read>🟢 La bussola vera è accesa.</b><span>Tieni il tablet piatto e gira piano su te stesso. Se sembra sbagliata, disegna un 8 nell'aria con il tablet.</span>`;return}
+  if(LIVE){const sa=scrAngle(),tar=TAR[sa]!=null;st.className="stat live";st.innerHTML=`<b data-read>🟢 La bussola vera è accesa.</b><span>Tieni il tablet piatto, come un vassoio, e gira piano su te stesso.</span>
+    <span id="warn" style="font-weight:700;color:#B3261E"></span>
+    <details${tar?"":" open"}><summary style="font-weight:700;cursor:pointer">🎯 Taratura${tar?" (fatta ✓)":": se il Nord è sbagliato"}</summary>
+    <ol style="margin:6px 0 8px 20px;padding:0"><li>Prendi la bussola vera e guarda dov'è il Nord (oppure usa il cartello blu del Nord).</li><li>Tieni il tablet piatto, con il triangolo nero rivolto verso il Nord.</li><li>Tocca il pulsante qui sotto.</li></ol>
+    <div class="row"><button class="btn" type="button" id="tar">Il Nord è davanti a me</button>${tar?`<button class="btn ghost" type="button" id="untar">Togli la taratura</button>`:""}</div>
+    <span class="hint">La taratura resta salvata su questo tablet. Se giri il tablet dall'altra parte (orizzontale o verticale) va rifatta una volta.</span></details>`;
+    const tb=$("#tar");if(tb)tb.onclick=()=>{if(RAW==null)return;TAR[sa]=norm(-RAW);saveTar();H=0;L.ding();L.toast("Bussola tarata: ora il Nord è giusto!");paintStat()};
+    const ub=$("#untar");if(ub)ub.onclick=()=>{delete TAR[sa];saveTar();paintStat()};return}
   st.className="stat";st.innerHTML=`${msg?`<b data-read>${esc(msg)}</b>`:`<b data-read>Per usare la bussola vera del tablet tocca qui sotto.</b>`}
     ${TRIED?"":`<div class="row"><button class="btn" type="button" id="on">🧭 Accendi la bussola</button></div>`}
     <span>Oppure gira la bussola con le dita, o con i pulsanti:</span>
@@ -261,6 +277,7 @@ function loop(t){
   const dial=$("#cmp .dial");if(!dial)return;dial.setAttribute("transform",`rotate(${f(-D)})`);$$("#cmp .lb").forEach(g=>g.setAttribute("transform",`rotate(${f(D)})`));
   const k=nearest(D),rd=$("#reading");if(rd){const txt=`Davanti a te: <b style="color:${PT[k].c}">${PT[k].n.toUpperCase()}</b>`;if(rd.innerHTML!==txt)rd.innerHTML=txt}
   const dg=$("#deg");if(dg)dg.textContent=Math.round(D)+"°";
+  const wn=$("#warn");if(wn){const w=LIVE&&Date.now()-lastEv>2500?"Il sensore non risponde: riapri la pagina.":TILT?"⚠️ Tieni il tablet più piatto!":ACC!=null&&(ACC<0||ACC>25)?"⚠️ La bussola è confusa: disegna un 8 nell'aria con il tablet, lontano da calamite e cover magnetiche.":"";if(wn.textContent!==w)wn.textContent=w}
   const S=L.state();if(!S.extra.oriented&&(LIVE||MOVED)&&Math.abs(diff(D,0))<8){S.extra.oriented=1;L.save();L.checkBadges()}
   if(TG&&!FOUND){const d=diff(PT[TG].a,D),tn=$("#turn"),hb=$("#hold i");
     if(Math.abs(d)<12){holdT+=dt;if(tn)tn.textContent="Fermo così… ✋";if(hb)hb.style.width=Math.min(100,holdT/1.5*100)+"%";if(holdT>=1.5)found()}
@@ -350,6 +367,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1209c"></script>
-<script src="valuta.js?v=1209c"></script>
+<script src="land.js?v=1209d"></script>
+<script src="valuta.js?v=1209d"></script>
 </body></html>
