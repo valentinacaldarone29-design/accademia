@@ -1,0 +1,438 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5B3F99"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Esploratori del Sole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1209b">
+<link rel="stylesheet" href="land.css?v=1209b">
+<link rel="stylesheet" href="lab.css">
+<style>
+:root{--cN:#2F6FDE;--cE:#E0702A;--cS:#D2325F;--cO:#5B3F99}
+.two{display:grid;gap:16px;align-items:start}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rosew{max-width:440px;width:100%;margin:0 auto}
+.rosew svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.rosew [data-p]{cursor:pointer}
+.info{border-radius:18px;border:3px solid var(--pc,#C2337A);padding:14px 16px;background:var(--surface);display:grid;gap:6px}
+.info .big{font:700 34px/1.1 var(--font-display);color:var(--pc)}
+.info .alt{font:400 26px/1.15 var(--font-hand);color:var(--ink)}
+.info p{margin:0}
+.got{display:flex;flex-wrap:wrap;gap:6px}
+.got span{padding:4px 10px;border-radius:99px;border:2px solid var(--line);font-weight:700;font-size:14px;background:var(--surface2)}
+.got span.on{border-color:var(--good);background:var(--good-soft)}
+.ask{font:700 26px/1.2 var(--font-display);margin:6px 0}
+.ask em{font-style:normal;color:var(--cS)}
+.gfb{padding:12px 14px;border-radius:16px;display:grid;gap:4px;margin-top:10px}
+.gfb b{font:700 20px var(--font-display)}
+.gfb.ok{background:var(--good-soft);border:2px solid #2E9E5B}
+.gfb.ko{background:#FFECEC;border:2px solid #E5484D}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--surface2);border:2px solid var(--line)}
+.dots i.ok{background:#2E9E5B;border-color:#2E9E5B}.dots i.ko{background:#E5484D;border-color:#E5484D}.dots i.now{border-color:var(--ink)}
+/* croci */
+.cross{display:grid;grid-template-columns:1fr 120px 1fr;grid-template-rows:auto 120px auto;gap:6px;align-items:center;justify-items:center;max-width:420px;margin:10px auto}
+.cross .c{grid-column:2;grid-row:2}
+.cross .t{grid-column:2;grid-row:1}.cross .r{grid-column:3;grid-row:2;justify-self:start}.cross .b{grid-column:2;grid-row:3}.cross .l{grid-column:1;grid-row:2;justify-self:end}
+.slot{min-width:112px;min-height:52px;border-radius:14px;border:3px dashed var(--line);background:#fff;font:700 21px var(--font-display);color:var(--ink);cursor:pointer;padding:4px 10px}
+.slot.sel{border-color:var(--cO);border-style:solid;box-shadow:0 0 0 4px #e6ddf6}
+.slot.fill{border-style:solid;border-color:var(--pc)}
+.slot.giv{border:none;background:transparent;cursor:default;font-size:23px}
+.slot.ok{border-color:#2E9E5B;background:var(--good-soft)}.slot.ko{border-color:#E5484D;background:#FFECEC}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chips button{min-height:50px;padding:6px 16px;border-radius:99px;border:3px solid var(--pc);background:#fff;font:700 20px var(--font-display);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pc);color:#fff}
+.tip{border-radius:14px;background:#FFF6D6;border:2px solid #F2C94C;padding:10px 12px;font-weight:700}
+/* sole */
+.sunw{max-width:420px;width:100%;margin:0 auto}
+.sunw svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.sunw [data-end]{cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.seg button{min-height:48px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font:700 18px var(--font-display);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:#F2C94C;border-color:#E0A800}
+.say{font:400 28px/1.2 var(--font-hand);text-align:center;min-height:2.4em;margin:6px 0}
+.mode{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+</style>
+<link rel="stylesheet" href="gioco.css?v=1">
+</head><body>
+
+<header>
+  <svg class="deco" viewBox="0 0 200 170" aria-hidden="true">
+    <g transform="translate(100 88)">
+      <circle r="62" fill="none" stroke="#E0702A" stroke-width="6" opacity=".55"/>
+      <path d="M0-78L12-12L0 0Z" fill="#2F6FDE" opacity=".85"/><path d="M0-78L-12-12L0 0Z" fill="#5B8FE8" opacity=".85"/>
+      <path d="M0 78L-12 12L0 0Z" fill="#D2325F" opacity=".85"/><path d="M0 78L12 12L0 0Z" fill="#E36A8C" opacity=".85"/>
+      <path d="M78 0L12 12L0 0Z" fill="#E0702A" opacity=".85"/><path d="M78 0L12-12L0 0Z" fill="#F2A15E" opacity=".85"/>
+      <path d="M-78 0L-12-12L0 0Z" fill="#5B3F99" opacity=".85"/><path d="M-78 0L-12 12L0 0Z" fill="#8A6CC4" opacity=".85"/>
+    </g>
+    <circle cx="176" cy="26" r="14" fill="#F2C94C"/>
+  </svg>
+  <div class="wrap">
+    <div class="top"><div>
+      <p class="eyebrow">Geografia · Classe terza</p>
+      <h1>Esploratori del Sole</h1>
+      <p class="lead">Punti di riferimento, Rosa dei venti e punti cardinali: impara a orientarti!</p>
+    </div></div>
+    <div class="board">
+      <div class="stars"><b id="stars">0</b><small>stelle</small></div>
+      <ul class="badges" id="badges" aria-label="Badge"></ul>
+    </div>
+    <div id="cq-chip"></div>
+    <div class="who" id="who" hidden><span>Esploratore: <b id="who-name"></b></span><button class="link" id="switch" type="button">Cambia alunno</button><a class="link" href="index.html">Accademia dei Talenti</a></div>
+  </div>
+</header>
+
+<nav aria-label="Sezioni" hidden>
+  <div class="wrap"><div class="tabs">
+    <a href="#lezione" data-teacher hidden>Lezione</a>
+    <a href="#rosa">🧭 La Rosa dei venti</a>
+    <a href="#croci">✚ Completa le croci</a>
+    <a href="#sole">☀️ Il Sole ci guida</a>
+    <a href="#indagini">🗂️ Indagini</a>
+    <a href="#valuta">🪞 Come è andata?</a>
+  </div></div>
+</nav>
+
+<main class="wrap" hidden>
+
+<section class="view" id="sec-lezione" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda attività · L'orientamento</p>
+    <h2>Esploratori del Sole: la caccia ai punti cardinali</h2>
+    <dl class="facts">
+      <div><dt>Metodologia attiva</dt><dd>Gamification e Outdoor Education (osservazione del Sole e laboratorio in aula), con giochi in Cooperative Learning: squadre di 4 con ruoli a rotazione (lettore, esploratore, segretario, portavoce).</dd></div>
+      <div><dt>Durata</dt><dd>3 minuti di aggancio, 5 micro-step e 3 minuti di chiusura (circa 55 minuti). Meglio di mattina, quando il Sole è ancora basso a Est.</dd></div>
+      <div><dt>Obiettivi</dt><dd>Orientarsi negli spazi conosciuti con i punti di riferimento (vicino a, dietro a, a sinistra di); sapere che nei luoghi nuovi servono altri metodi (indicazioni, mappa, navigatore) e che nel passato ci si orientava con il Sole e le stelle; conoscere i punti cardinali, i loro altri nomi e i punti intermedi della Rosa dei venti; orientarsi con il Sole; sapere a che cosa serve la bussola.</dd></div>
+      <div><dt>Materiali</dt><dd>Quattro cartoncini colorati per i cartelli (Nord blu, Est arancione, Sud rosso, Ovest viola), nastro adesivo, una bussola (anche quella del tablet), una scatola chiusa, una torcia, un gessetto o dei coni per il cortile.</dd></div>
+      <div><dt>Collegamenti</dt><dd>Scienze (il movimento apparente del Sole, il magnete della bussola), Matematica (simmetrie e direzioni opposte, mezzo giro e quarto di giro), Inglese e Tecnologia (North, East, West, South: NEWS; bussola e navigatore), Arte (disegnare la propria Rosa dei venti), Scienze motorie (il vento chiama, statue del Sole), Musica (ogni punto cardinale ha il suo suono nel gioco del vento).</dd></div>
+      <div><dt>Libro di testo</dt><dd>Pagine 104–107: l'orientamento e i punti di riferimento (in classe, in bagno, in palestra, da casa a scuola, al parco, dall'amico), i luoghi che non conosci, il Sole e le stelle; i punti cardinali e la Rosa dei venti con i nomi Settentrione, Mezzanotte, Meridione, Mezzogiorno, Oriente, Levante, Occidente, Ponente; «Orientarsi di giorno» con le braccia, l'esercizio delle croci, la bussola e il laboratorio in aula. L'app usa le stesse parole e lo stesso esercizio delle croci.</dd></div>
+      <div><dt>Nell'app</dt><dd>La Rosa dei venti da esplorare e la missione «Trova il punto»; «Completa le croci» come a pagina 107; «Il Sole ci guida» con mattina, mezzogiorno e sera; tre indagini a carte (come mi oriento, i nomi dei punti cardinali, vero o falso); la scheda di autovalutazione. Le stelle fanno crescere l'avatar in Geografia.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">L'aggancio · 3 minuti</p>
+    <h3>Il messaggio di Capitan Bussola</h3>
+    <p>Sulla cattedra c'è una scatola chiusa con un biglietto arrotolato. La maestra lo legge con voce misteriosa: «Aiuto! Sono naufragato su un'isola. Non ho mappa, non ho telefono, non c'è nessuno a cui chiedere. Ho solo il Sole che sorge dietro la palma. La mia nave mi aspetta a Nord. Da che parte devo andare?». Ogni squadra ha un minuto per scrivere un'idea. La scatola resta chiusa fino alla fine: dentro c'è lo strumento che avrebbe salvato il Capitano (la bussola).</p>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Svolgimento a micro-step</p>
+    <ol class="lsteps">
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Movimento</span><h3>Il navigatore umano</h3><p>A coppie: uno è il «robot» e cammina solo seguendo le parole del compagno, che lo guida fino a un oggetto nascosto dalla maestra usando solo punti di riferimento: «vai vicino alla lavagna», «fermati dietro all'armadio», «gira a sinistra della porta». Poi si cambia. Ritorno al posto e pagina 104: punti di riferimento in classe, in bagno, in palestra e da casa a scuola, al parco, dall'amico.</p><div class="row"><button class="btn ghost" type="button" data-timer="10">Timer <span>10 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Riflessione</span><h3>E se il posto è nuovo?</h3><p>Conversazione con le foto di pagina 105: in un luogo che non conosco chiedo indicazioni, guardo una mappa, uso il navigatore; nel passato si usavano il Sole e le stelle. Alla LIM si gioca l'indagine «Come mi oriento?» a squadre. Poi si apre «La Rosa dei venti»: si toccano i punti, si leggono i nomi antichi e la curiosità NEWS di pagina 106.</p><div class="row"><button class="btn ghost" type="button" data-timer="10">Timer <span>10 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>12</b><small>min</small></div><div><span class="chip">Laboratorio</span><h3>Alla ricerca dei punti cardinali in aula</h3><p>Il laboratorio di pagina 107. Alla finestra si osserva da che parte è il Sole del mattino: lì è l'Est. Un bambino fa la «statua dell'esploratore»: braccio destro verso il Sole che sorge (Est), braccio sinistro a Ovest, davanti il Nord, dietro il Sud. Ogni squadra prepara un cartello colorato e lo appende alla parete giusta. Infine si apre la scatola di Capitan Bussola e si controlla il Nord con la bussola.</p><div class="row"><button class="btn ghost" type="button" data-timer="12">Timer <span>12 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Gioco</span><h3>Croci e Sole a squadre</h3><p>Nell'app «Completa le croci» (lo stesso esercizio di pagina 107) e «Il Sole ci guida». Ogni squadra scrive la risposta sulla lavagnetta e la alza al via della maestra; poi un portavoce la tocca alla LIM. Ogni risposta giusta vale un timbro per la squadra.</p><div class="row"><button class="btn ghost" type="button" data-timer="10">Timer <span>10 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>8</b><small>min</small></div><div><span class="chip">Movimento</span><h3>Il vento chiama</h3><p>In palestra o in cortile, con i quattro cartelli sulle pareti (o quattro coni). La maestra chiama un punto cardinale o un suo nome antico: «Levante!», «Mezzanotte!», «Ponente!». Tutti corrono verso la parete giusta. Per i più bravi si aggiungono gli angoli: «Nord-Est!». Chi sbaglia fa tre saltelli sul posto e rientra subito nel gioco.</p><div class="row"><button class="btn ghost" type="button" data-timer="8">Timer <span>8 min</span></button></div></div></li>
+    </ol>
+    <p><b>Chiusura (3 minuti).</b> Si torna al messaggio di Capitan Bussola: che cosa deve fare con il Sole che sorge dietro la palma? (Braccio destro verso la palma: la nave è davanti a lui.) Poi la scheda «Come è andata?».</p>
+  </div>
+  <div class="cols">
+    <div class="panel"><p class="eyebrow">Gamification</p><h3>Stelle, missioni e badge</h3>
+      <ul class="tight">
+        <li><b>Rosa dei venti:</b> esplorare tutti i punti e poi la missione «Trova il punto», fino a 3 stelle migliorando il record.</li>
+        <li><b>Completa le croci</b> e <b>Il Sole ci guida:</b> fino a 3 stelle ciascuno.</li>
+        <li><b>Indagini:</b> fino a 3 stelle ciascuna; 2 stelle per l'autovalutazione.</li>
+        <li><b>Badge:</b> Giramondo, Esploratore della Rosa, Maestro delle croci, Amico del Sole, Voce del vento, Esploratore riflessivo.</li>
+      </ul></div>
+    <div class="panel"><p class="eyebrow">Imprevisti</p><h3>Pesca una carta</h3>
+      <div class="imp" id="imp"><b>Pronti a partire?</b><span>Ogni imprevisto cambia le regole per un minuto.</span></div>
+      <div class="row"><button class="btn" id="draw" type="button">Pesca un imprevisto</button></div></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><p class="eyebrow">Variante di movimento</p><h3>L'orientamento in palestra</h3>
+      <ul class="tight">
+        <li><b>Il vento chiama:</b> cartelli sulle pareti, si corre verso il punto chiamato (con i nomi antichi e, poi, con gli angoli per i punti intermedi).</li>
+        <li><b>Statue del Sole:</b> la maestra è il Sole con la torcia e si mette vicino a una parete. «Alba!»: tutti fanno la statua con il braccio destro verso la torcia. «Tramonto!»: braccio sinistro verso la torcia. «Mezzogiorno!»: la torcia è alle spalle.</li>
+        <li><b>La bussola umana:</b> un bambino al centro è l'ago e indica sempre il Nord; i compagni girano intorno e, al fischio, dicono in coro dove si trovano (a Est, a Sud…).</li>
+        <li><b>Caccia al tesoro orientata:</b> in cortile, gli indizi dicono «3 passi verso Nord, poi 5 verso Est» fino al tesoro.</li>
+      </ul></div>
+    <div class="panel"><p class="eyebrow">Attenzione a tutti</p><h3>Per sostenere chi ha bisogno</h3>
+      <ul class="tight">
+        <li>Ogni bambino vede la versione scelta nella sua scheda (Bisogni). Versione semplificata: solo i quattro punti principali, nelle croci due nomi sono già scritti, nel gioco del Sole c'è solo l'alba. Meno esercizi: 5 domande per gioco.</li>
+        <li>Con «Ascolto» c'è il 🔊 su consegne e domande; il maiuscolo si attiva da solo.</li>
+        <li>Colori fissi per i punti cardinali, gli stessi dei cartelli: Nord blu, Est arancione, Sud rosso, Ovest viola.</li>
+        <li>Ogni risposta ha la spiegazione; nelle croci c'è sempre il promemoria «in senso orario: Nord, Est, Sud, Ovest».</li>
+      </ul></div>
+  </div>
+  <div class="row"><a class="btn" href="#rosa">Apri la Rosa dei venti</a><a class="btn ghost" href="#valuta">Scheda di autovalutazione</a></div>
+</section>
+
+<section class="view" id="sec-rosa" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">La Rosa dei venti</p>
+    <h2>Tocca i punti della Rosa</h2>
+    <p class="cons">Ogni punto corrisponde a un vento. Toccali tutti e scopri i loro nomi. Poi gioca alla missione «Trova il punto».</p>
+    <div id="rosa"></div>
+  </div>
+</section>
+<section class="view" id="sec-croci" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Come a pagina 107</p>
+    <h2>Completa con i punti cardinali mancanti</h2>
+    <div id="croci"></div>
+  </div>
+</section>
+<section class="view" id="sec-sole" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Orientarsi di giorno</p>
+    <h2>Il Sole ci guida</h2>
+    <div id="sole"></div>
+  </div>
+</section>
+<section class="view" id="sec-indagini" hidden>
+  <div class="panel">
+    <p class="eyebrow">Le indagini</p>
+    <h2>Metti ogni carta nel gruppo giusto</h2>
+    <div id="sort"></div>
+  </div>
+</section>
+<section class="view" id="sec-valuta" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda di autovalutazione</p>
+    <h2>Come è andata con l'orientamento?</h2>
+    <p class="lead">Scegli il gradino giusto per te. Non ci sono risposte sbagliate.</p>
+    <form id="vform" autocomplete="off"><div id="vitems"></div>
+      <fieldset class="item"><legend>Che cosa mi è piaciuto di più?</legend><div class="likes" id="vlikes"></div></fieldset></form>
+    <div class="row"><button class="btn" id="v-done" type="button" disabled>Ho finito</button></div>
+    <div class="summary" id="v-sum" hidden></div>
+  </div>
+</section>
+<p class="foot">Le stelle fanno crescere il tuo avatar dell'Accademia dei Talenti in Geografia.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1209b"></script>
+<script src="lab.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli,shuffle=L.shuffle;
+const need=k=>!!(CQ.need&&CQ.need(k));
+const SIMPLE=()=>need("simple"),NQ=()=>(need("few")||need("simple"))?5:8;
+const sf=(sc,n)=>sc>=n?3:sc>=n-2?2:sc>=Math.ceil(n/2)?1:0;
+const gfb=(ok,t,lines)=>`<div class="gfb ${ok?"ok":"ko"}"><b>${t}</b>${(lines||[]).map(x=>`<span>${x}</span>`).join("")}</div>`;
+function record(k,sc,n){const S=L.state(),prev=S.best[k],pn=(S.extra.of||{})[k]||n;const gain=Math.max(0,sf(sc,n)-(prev!=null?sf(prev,pn):0));
+  S.rounds[k]=(S.rounds[k]||0)+1;if(prev==null||sc/n>=prev/pn){S.best[k]=sc;S.extra.of=S.extra.of||{};S.extra.of[k]=n}L.save();if(gain)L.add(gain);else L.checkBadges();return gain}
+
+/* ---------- i punti ---------- */
+const PT={
+  N:{n:"Nord",alt:"Settentrione o Mezzanotte",d:"È il punto opposto al Sud, in cui il Sole non si vede.",c:"#2F6FDE",a:0},
+  E:{n:"Est",alt:"Oriente o Levante",d:"È il punto in cui il Sole sorge.",c:"#E0702A",a:90},
+  S:{n:"Sud",alt:"Meridione o Mezzogiorno",d:"È il punto in cui il Sole è alla massima altezza.",c:"#D2325F",a:180},
+  O:{n:"Ovest",alt:"Occidente o Ponente",d:"È il punto in cui il Sole tramonta, opposto all'Est.",c:"#5B3F99",a:270},
+  NE:{n:"Nord-Est",alt:"punto intermedio",d:"Sta a metà strada tra il Nord e l'Est.",c:"#5E8E1A",a:45},
+  SE:{n:"Sud-Est",alt:"punto intermedio",d:"Sta a metà strada tra il Sud e l'Est.",c:"#5E8E1A",a:135},
+  SO:{n:"Sud-Ovest",alt:"punto intermedio",d:"Sta a metà strada tra il Sud e l'Ovest.",c:"#5E8E1A",a:225},
+  NO:{n:"Nord-Ovest",alt:"punto intermedio",d:"Sta a metà strada tra il Nord e l'Ovest.",c:"#5E8E1A",a:315}};
+const MAIN=["N","E","S","O"],INT=["NE","SE","SO","NO"],ALL=["N","NE","E","SE","S","SO","O","NO"];
+const xy=(a,r)=>{const t=a*Math.PI/180;return [r*Math.sin(t),-r*Math.cos(t)]};
+const f=v=>v.toFixed(1);
+function roseSvg(hl){
+  hl=hl||{};const simple=SIMPLE();
+  let s=`<svg viewBox="-170 -170 340 340" role="img" aria-label="La Rosa dei venti">`;
+  s+=`<circle r="96" fill="#FDF1E4" stroke="#E0702A" stroke-width="10" stroke-dasharray="6 5"/><circle r="70" fill="#E3F2F1"/>`;
+  const arm=(p,R,w)=>{const a=PT[p].a,[tx,ty]=xy(a,R),[lx,ly]=xy(a-90,w),[rx,ry]=xy(a+90,w);return `<g data-p="${p}"><path d="M0 0L${f(tx)} ${f(ty)}L${f(lx)} ${f(ly)}Z" fill="#B8A44A"/><path d="M0 0L${f(tx)} ${f(ty)}L${f(rx)} ${f(ry)}Z" fill="#E8D97A"/></g>`};
+  INT.forEach(p=>{if(!simple)s+=arm(p,82,15)});MAIN.forEach(p=>{s+=arm(p,128,20)});
+  s+=`<circle r="16" fill="#76C3C0" stroke="#E0702A" stroke-width="4"/><circle r="8" fill="#7a7a7a"/>`;
+  (simple?MAIN:ALL).forEach(p=>{const m=MAIN.includes(p),[x,y]=xy(PT[p].a,m?150:112),st=hl[p];
+    const fill=st==="ok"?"#C9EED7":st==="ko"?"#FFD0D0":st==="sel"?PT[p].c:"#fff";
+    s+=`<g data-p="${p}"><circle cx="${f(x)}" cy="${f(y)}" r="${m?20:18}" fill="${fill}" stroke="${PT[p].c}" stroke-width="${st?4:2.5}"/><text x="${f(x)}" y="${f(y+7)}" text-anchor="middle" font-size="${m?20:15}" font-weight="700" font-family="Fredoka,sans-serif" fill="${st==="sel"?"#fff":PT[p].c}">${p}</text></g>`});
+  return s+"</svg>";
+}
+/* ---------- Rosa: esplora e missione ---------- */
+let RQ=null,RSEL=null;
+function rosa(){
+  const S=L.state(),host=$("#rosa"),pts=SIMPLE()?MAIN:ALL;S.extra.seen=S.extra.seen||{};
+  if(RQ)return rosaQuiz();
+  const p=RSEL,inf=p?PT[p]:null,seen=pts.filter(k=>S.extra.seen[k]).length;
+  host.innerHTML=`<div class="two"><div class="rosew" id="rw">${roseSvg(p?{[p]:"sel"}:{})}</div><div style="display:grid;gap:12px">
+    ${inf?`<div class="info" style="--pc:${inf.c}"><span class="big" data-read>${esc(inf.n)} (${p})</span>${MAIN.includes(p)?`<span class="alt" data-read>detto anche ${esc(inf.alt)}</span>`:`<span class="alt">punto intermedio</span>`}<p data-read>${esc(inf.d)}</p></div>`:`<div class="info" style="--pc:#C2337A"><span class="alt" data-read>Tocca una lettera della Rosa dei venti.</span></div>`}
+    <div><p class="eyebrow" style="margin-bottom:6px">Punti scoperti: ${seen} su ${pts.length}</p><div class="got">${pts.map(k=>`<span class="${S.extra.seen[k]?"on":""}">${k}</span>`).join("")}</div></div>
+    <div class="tip" data-read>Curiosità: la parola inglese «news» (notizie) è fatta con le iniziali dei punti cardinali in inglese: North, East, West, South. Le notizie arrivano da ogni parte!</div>
+    <div class="row"><button class="btn" type="button" id="rq">🎯 Missione: trova il punto</button></div>
+    ${S.best.rosa!=null?`<p class="hint">Record: ${S.best.rosa} su ${(S.extra.of||{}).rosa||NQ()}</p>`:""}</div></div>`;
+  $$("[data-p]",$("#rw")).forEach(g=>g.addEventListener("click",()=>{const k=g.dataset.p;if(!pts.includes(k))return;RSEL=k;const first=!S.extra.seen[k];S.extra.seen[k]=1;L.save();CQ.tone&&CQ.tone([[523+ALL.indexOf(k)*60,.12]]);
+    if(CQ.need&&(CQ.need("audio")||CQ.need("caps"))&&CQ.speak)CQ.speak(PT[k].n+(MAIN.includes(k)?", detto anche "+PT[k].alt:"")+". "+PT[k].d);
+    rosa();if(first&&pts.every(x=>S.extra.seen[x])){L.toast("Hai scoperto tutti i punti della Rosa dei venti!");L.add(1)}}));
+  $("#rq").onclick=()=>{RQ={qs:rosaQs(),i:0,res:[],ans:null};rosa()};
+}
+function rosaQs(){
+  const n=NQ(),q=[];
+  if(SIMPLE()){shuffle(MAIN).forEach(k=>q.push({a:k,t:`Tocca il <em>${PT[k].n}</em>.`}));q.push({a:"E",t:"Tocca il punto in cui il Sole <em>sorge</em>."});return q.slice(0,n)}
+  const ALTN={Settentrione:"N",Mezzanotte:"N",Meridione:"S",Mezzogiorno:"S",Oriente:"E",Levante:"E",Occidente:"O",Ponente:"O"};
+  const SUN=[["E","Tocca il punto in cui il Sole <em>sorge</em>."],["O","Tocca il punto in cui il Sole <em>tramonta</em>."],["S","Tocca il punto in cui il Sole è alla <em>massima altezza</em>."],["N","Tocca il punto in cui il Sole <em>non si vede</em> mai."]];
+  shuffle(MAIN).slice(0,2).forEach(k=>q.push({a:k,t:`Tocca il <em>${PT[k].n}</em>.`}));
+  shuffle(Object.keys(ALTN)).slice(0,n===8?3:1).forEach(w=>q.push({a:ALTN[w],t:`Tocca il punto che si chiama anche <em>${w}</em>.`}));
+  shuffle(SUN).slice(0,1).forEach(([a,t])=>q.push({a,t}));
+  shuffle(INT).slice(0,n===8?2:1).forEach(k=>q.push({a:k,t:`Tocca il <em>${PT[k].n}</em>.`}));
+  return shuffle(q).slice(0,n);
+}
+function rosaQuiz(){
+  const host=$("#rosa"),q=RQ.qs[RQ.i],n=RQ.qs.length;
+  if(RQ.done){const sc=RQ.res.filter(Boolean).length;host.innerHTML=gfb(sc>=n-1,`${sc} su ${n} ${"★".repeat(sf(sc,n))}${"☆".repeat(3-sf(sc,n))}`,[sc===n?"Perfetto: conosci la Rosa dei venti!":"Gioca ancora per migliorare il record."])+`<div class="row" style="margin-top:12px"><button class="btn" type="button" id="ra">Gioca ancora</button><button class="btn ghost" type="button" id="rx">Torna alla Rosa</button></div>`;
+    $("#ra").onclick=()=>{RQ={qs:rosaQs(),i:0,res:[],ans:null};rosa()};$("#rx").onclick=()=>{RQ=null;rosa()};return}
+  const hl={};if(RQ.ans){hl[q.a]="ok";if(RQ.ans!==q.a)hl[RQ.ans]="ko"}
+  host.innerHTML=`<div class="two"><div class="rosew" id="rw">${roseSvg(hl)}</div><div>
+    <div class="dots">${RQ.qs.map((x,j)=>`<i class="${RQ.res[j]===true?"ok":RQ.res[j]===false?"ko":j===RQ.i?"now":""}"></i>`).join("")}</div>
+    <p class="ask" data-read>${q.t}</p>
+    ${RQ.ans?gfb(RQ.ans===q.a,RQ.ans===q.a?"Esatto!":"Era il "+esc(PT[q.a].n)+" ("+q.a+")",[esc(PT[q.a].n+(MAIN.includes(q.a)?": detto anche "+PT[q.a].alt+".":": "+PT[q.a].d))])+`<div class="row" style="margin-top:10px"><button class="btn" type="button" id="rn">${RQ.i===n-1?"Vedi il risultato":"Avanti →"}</button></div>`:""}
+    ${RQ.i===Math.floor(n/2)&&!RQ.ans?`<div class="move"><b>Pausa in movimento</b><span>Alzati e girati verso il Nord della classe (dove c'è il cartello blu). Ora fai un quarto di giro a destra: dove guardi?</span></div>`:""}
+    <div class="row" style="margin-top:10px"><button class="link" type="button" id="rx">← Torna alla Rosa</button></div></div></div>`;
+  $("#rx").onclick=()=>{RQ=null;rosa()};
+  if(!RQ.ans)$$("[data-p]",$("#rw")).forEach(g=>g.addEventListener("click",()=>{const k=g.dataset.p;RQ.ans=k;const ok=k===q.a;RQ.res[RQ.i]=ok;if(ok)L.ding();else{L.buzz();const S=L.state();S.err[q.t.replace(/<[^>]+>/g,"")]=(S.err[q.t.replace(/<[^>]+>/g,"")]||0)+1;L.save()}rosaQuiz()}));
+  const nb=$("#rn");if(nb)nb.onclick=()=>{if(RQ.i===n-1){RQ.done=true;const sc=RQ.res.filter(Boolean).length;record("rosa",sc,n);if(sc>=n-1)L.fanfare()}else{RQ.i++;RQ.ans=null}rosaQuiz()};
+}
+/* ---------- Completa le croci ---------- */
+const POS=["t","r","b","l"],NM={N:"Nord",E:"Est",S:"Sud",O:"Ovest"};
+const crossSvg=`<svg viewBox="-60 -60 120 120" width="120" height="120" aria-hidden="true"><g stroke="#6BB33A" stroke-width="9" stroke-linecap="round" fill="none"><path d="M0-44V44M-44 0H44"/><path d="M-14-30L0-46L14-30M-14 30L0 46L14 30M-30-14L-46 0L-30 14M30-14L46 0L30 14"/></g></svg>`;
+let CR=null;
+function crossRounds(){
+  const n=SIMPLE()?4:need("few")?4:6,book=[[3,"N"],[0,"O"],[0,"S"],[3,"E"]],out=[];
+  for(let i=0;i<n;i++){const [p,k]=i<4?book[i]:[Math.floor(Math.random()*4),MAIN[Math.floor(Math.random()*4)]];
+    const ki=MAIN.indexOf(k),map={};for(let j=0;j<4;j++)map[POS[(p+j)%4]]=MAIN[(ki+j)%4];
+    const giv=[POS[p]];if(SIMPLE())giv.push(POS[(p+1)%4]);out.push({map,giv,fill:{}})}
+  return out;
+}
+function croci(){
+  const host=$("#croci");if(!CR)CR={rs:crossRounds(),i:0,ok:0,sel:null,chip:null,chk:false};
+  const n=CR.rs.length;
+  if(CR.i>=n){const sc=CR.ok;host.innerHTML=gfb(sc>=n-1,`${sc} croci giuste su ${n} ${"★".repeat(sf(sc,n))}${"☆".repeat(3-sf(sc,n))}`,[sc===n?"Bravissimo: le croci non hanno segreti!":"Ricorda: in senso orario Nord, Est, Sud, Ovest."])+`<div class="move"><b>Sfida in movimento</b><span>Mettiti in piedi: la maestra dice dove è il Nord. Indica con il braccio l'Est, poi il Sud, poi l'Ovest, girando come le lancette dell'orologio.</span></div><div class="row"><button class="btn" type="button" id="ca">Gioca ancora</button></div>`;
+    $("#ca").onclick=()=>{CR=null;croci()};return}
+  const r=CR.rs[CR.i];
+  const slot=p=>{if(r.giv.includes(p))return `<span class="slot giv" style="color:${PT[r.map[p]].c}">${NM[r.map[p]]}</span>`;const v=r.fill[p],st=CR.chk?(v===r.map[p]?" ok":" ko"):"";
+    return `<button type="button" class="slot${v?" fill":""}${CR.sel===p?" sel":""}${st}" data-s="${p}" style="--pc:${v?PT[v].c:"#ccc"}"${CR.chk?" disabled":""} aria-label="Spazio vuoto">${v?NM[v]:"…"}${CR.chk&&v!==r.map[p]?`<br><small style="color:#B3261E">${NM[r.map[p]]}</small>`:""}</button>`};
+  host.innerHTML=`<div class="dots">${CR.rs.map((x,j)=>`<i class="${j<CR.i?(x.ok?"ok":"ko"):j===CR.i?"now":""}"></i>`).join("")}</div>
+    <p class="cons" data-read>Croce ${CR.i+1} di ${n}. Tocca uno spazio vuoto e poi il nome giusto.</p>
+    <div class="cross">${POS.map(p=>`<div class="${p}">${slot(p)}</div>`).join("")}<div class="c">${crossSvg}</div></div>
+    ${CR.chk?"":`<div class="chips">${MAIN.filter(k=>!r.giv.map(p=>r.map[p]).includes(k)).map(k=>`<button type="button" data-c="${k}" style="--pc:${PT[k].c}">${NM[k]}</button>`).join("")}</div>`}
+    <div class="tip" data-read>${SIMPLE()?"Nord e Sud sono opposti. Est e Ovest sono opposti.":"Promemoria: girando come le lancette dell'orologio trovi Nord, Est, Sud, Ovest. Nord e Sud sono opposti, Est e Ovest sono opposti."}</div>
+    <div id="cfb"></div>
+    <div class="row" style="margin-top:12px">${CR.chk?`<button class="btn" type="button" id="cn">${CR.i===n-1?"Vedi il risultato":"Avanti →"}</button>`:`<button class="btn" type="button" id="cc"${POS.every(p=>r.giv.includes(p)||r.fill[p])?"":" disabled"}>Controlla ✓</button><button class="btn ghost" type="button" id="cz">Cancella</button>`}</div>`;
+  if(CR.chk){const ok=POS.every(p=>r.giv.includes(p)||r.fill[p]===r.map[p]);$("#cfb").innerHTML=gfb(ok,ok?"Croce perfetta!":"Quasi! Guarda le correzioni in rosso.",[])}
+  $$("[data-s]",host).forEach(b=>b.onclick=()=>{const p=b.dataset.s;if(CR.chip){r.fill[p]=CR.chip;CR.chip=null;CR.sel=null;L.ding&&CQ.tone([[660,.05]])}else CR.sel=p;croci()});
+  $$("[data-c]",host).forEach(b=>b.onclick=()=>{const k=b.dataset.c;if(CR.sel){r.fill[CR.sel]=k;CR.sel=null;CQ.tone([[660,.05]])}else{CR.chip=k;$$("[data-c]",host).forEach(x=>x.setAttribute("aria-pressed",x===b));return}croci()});
+  const cc=$("#cc");if(cc)cc.onclick=()=>{CR.chk=true;r.ok=POS.every(p=>r.giv.includes(p)||r.fill[p]===r.map[p]);if(r.ok){CR.ok++;L.ding()}else{L.buzz();const S=L.state();S.err["Croce con "+NM[r.map[r.giv[0]]]]=(S.err["Croce con "+NM[r.map[r.giv[0]]]]||0)+1;L.save()}croci()};
+  const cz=$("#cz");if(cz)cz.onclick=()=>{r.fill={};CR.sel=null;CR.chip=null;croci()};
+  const cn=$("#cn");if(cn)cn.onclick=()=>{CR.i++;CR.chk=false;CR.sel=null;CR.chip=null;if(CR.i>=n){record("croci",CR.ok,n);if(CR.ok>=n-1)L.fanfare()}croci();host.scrollIntoView({block:"start"})};
+}
+/* ---------- Il Sole ci guida ---------- */
+const SUNI=(x,y,r)=>`<g transform="translate(${f(x)} ${f(y)})"><g stroke="#F2A900" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const [a1,b1]=xy(a,r+4),[a2,b2]=xy(a,r+12);return `<line x1="${f(a1)}" y1="${f(b1)}" x2="${f(a2)}" y2="${f(b2)}"/>`}).join("")}</g><circle r="${r}" fill="#F2C94C" stroke="#E0A800" stroke-width="3"/></g>`;
+const KID=`<g><ellipse cx="0" cy="6" rx="34" ry="14" fill="#E0702A"/><line x1="-30" y1="4" x2="-78" y2="4" stroke="#E0702A" stroke-width="11" stroke-linecap="round"/><line x1="30" y1="4" x2="78" y2="4" stroke="#E0702A" stroke-width="11" stroke-linecap="round"/><circle cx="-80" cy="4" r="7" fill="#F6C9A8"/><circle cx="80" cy="4" r="7" fill="#F6C9A8"/><circle cx="0" cy="0" r="17" fill="#F2D06B"/><path d="M-6-14L0-26L6-14Z" fill="#F6C9A8"/></g>`;
+const SPOT={mattina:{k:"E",t:"Al mattino il Sole sorge a Est. Il braccio destro indica l'Est, il sinistro l'Ovest: davanti c'è il Nord, alle spalle il Sud."},mezzogiorno:{k:"S",t:"A mezzogiorno il Sole è alla massima altezza, a Sud: se lo guardi, il Nord è alle tue spalle."},sera:{k:"O",t:"La sera il Sole tramonta a Ovest, dalla parte opposta all'Est."}};
+let SM="spiega",SOL="mattina",SQ=null;
+function sole(){
+  const host=$("#sole");
+  host.innerHTML=`<div class="mode"><button class="btn${SM==="spiega"?"":" ghost"}" type="button" data-m="spiega">👀 Guarda il Sole</button><button class="btn${SM==="gioca"?"":" ghost"}" type="button" data-m="gioca">🎯 Gioca: dov'è il punto?</button></div><div id="sbox"></div>`;
+  $$("[data-m]",host).forEach(b=>b.onclick=()=>{SM=b.dataset.m;if(SM==="gioca")SQ=null;sole()});
+  SM==="spiega"?soleSpiega():soleGioca();
+}
+function soleSpiega(){
+  const box=$("#sbox"),sp=SPOT[SOL],[sx,sy]=xy(PT[sp.k].a+({E:24,S:0,O:-24})[sp.k],112);
+  let s=`<svg viewBox="-170 -170 340 340" role="img" aria-label="Bambina vista dall'alto con il Sole">`;
+  s+=`<circle r="150" fill="#E8F4DD"/><path d="M112 0A112 112 0 0 1 -112 0" fill="none" stroke="#F2C94C" stroke-width="3" stroke-dasharray="6 6"/>`;
+  MAIN.forEach(k=>{const [x,y]=xy(PT[k].a,128);s+=`<text x="${f(x)}" y="${f(y+7)}" text-anchor="middle" font-size="19" font-weight="700" font-family="Fredoka,sans-serif" fill="${PT[k].c}">${NM[k].toUpperCase()}</text>`});
+  s+=KID+SUNI(sx,sy,20)+`</svg>`;
+  box.innerHTML=`<div class="two"><div class="sunw">${s}</div><div><p class="cons" data-read>Gli antichi si orientavano con il Sole. Scegli il momento della giornata e guarda dove si trova il Sole.</p>
+    <div class="seg">${Object.keys(SPOT).map(k=>`<button type="button" data-t="${k}" aria-pressed="${k===SOL}">${{mattina:"🌅 Mattina",mezzogiorno:"☀️ Mezzogiorno",sera:"🌇 Sera"}[k]}</button>`).join("")}</div>
+    <p class="say" data-read>${esc(sp.t)}</p>
+    <div class="move"><b>Prova tu: la statua dell'esploratore</b><span>Alzati. Allarga le braccia. Il braccio destro indica dove sorge il Sole (Est). Che cosa hai davanti? E alle spalle?</span></div></div></div>`;
+  $$("[data-t]",box).forEach(b=>b.onclick=()=>{SOL=b.dataset.t;CQ.tone([[587,.08],[784,.12]]);soleSpiega()});
+}
+function soleQs(){const n=NQ(),out=[],simple=SIMPLE();
+  for(let i=0;i<n;i++){const rot=Math.floor(Math.random()*4),type=simple?"mattina":["mattina","mezzogiorno","sera"][i%3],sk=SPOT[type].k;
+    const ask=simple?(i%2?"O":"E"):shuffle(MAIN.filter(k=>k!==sk))[0];out.push({rot,type,sk,ask})}
+  return shuffle(out)}
+function soleGioca(){
+  const box=$("#sbox");if(!SQ)SQ={qs:soleQs(),i:0,res:[],ans:null};const n=SQ.qs.length;
+  if(SQ.done){const sc=SQ.res.filter(Boolean).length;box.innerHTML=gfb(sc>=n-1,`${sc} su ${n} ${"★".repeat(sf(sc,n))}${"☆".repeat(3-sf(sc,n))}`,[sc===n?"Sei un vero amico del Sole!":"Ricorda la statua: braccio destro verso il Sole che sorge."])+`<div class="row" style="margin-top:12px"><button class="btn" type="button" id="sa">Gioca ancora</button></div>`;$("#sa").onclick=()=>{SQ=null;soleGioca()};return}
+  const q=SQ.qs[SQ.i],posOf=k=>(q.rot+MAIN.indexOf(k))%4,ang=p=>p*90;
+  const [sx,sy]=xy(ang(posOf(q.sk)),132);
+  let s=`<svg viewBox="-170 -170 340 340" role="img" aria-label="Croce con il Sole">`;
+  s+=`<circle r="150" fill="#E8F4DD"/><g stroke="#6BB33A" stroke-width="12" stroke-linecap="round"><line x1="0" y1="-78" x2="0" y2="78"/><line x1="-78" y1="0" x2="78" y2="0"/></g>`;
+  for(let p=0;p<4;p++){const k=MAIN.find(x=>posOf(x)===p),[x,y]=xy(ang(p),78),showK=SQ.ans!=null||k===q.sk&&false;
+    const st=SQ.ans==null?"":(k===q.ask?"ok":SQ.ans===p?"ko":"");
+    s+=`<g data-end="${p}"><circle cx="${f(x)}" cy="${f(y)}" r="27" fill="${st==="ok"?"#C9EED7":st==="ko"?"#FFD0D0":"#fff"}" stroke="${SQ.ans!=null?PT[k].c:"#6BB33A"}" stroke-width="4"/><text x="${f(x)}" y="${f(y+8)}" text-anchor="middle" font-size="22" font-weight="700" font-family="Fredoka,sans-serif" fill="${SQ.ans!=null?PT[k].c:"#6BB33A"}">${SQ.ans!=null?k:"?"}</text></g>`}
+  const vert=Math.abs(sx)<5;s+=SUNI(sx,sy,18)+`<text x="${f(vert?sx+36:sx)}" y="${f(vert?sy+6:sy+(sy>0?-34:46))}" text-anchor="${vert?"start":"middle"}" font-size="15" font-weight="700" font-family="Fredoka,sans-serif" fill="#8a6500">${{mattina:"alba",mezzogiorno:"mezzogiorno",sera:"tramonto"}[q.type]}</text></svg>`;
+  const lead={mattina:"È mattina: il Sole sta sorgendo.",mezzogiorno:"È mezzogiorno: il Sole è alla massima altezza.",sera:"È sera: il Sole sta tramontando."}[q.type];
+  const ok=SQ.ans!=null&&MAIN.find(x=>posOf(x)===SQ.ans)===q.ask;
+  box.innerHTML=`<div class="two"><div class="sunw" id="sw">${s}</div><div>
+    <div class="dots">${SQ.qs.map((x,j)=>`<i class="${SQ.res[j]===true?"ok":SQ.res[j]===false?"ko":j===SQ.i?"now":""}"></i>`).join("")}</div>
+    <p class="cons" data-read>${lead}</p><p class="ask" data-read>Tocca il punto dove c'è <em>${({N:"il Nord",E:"l'Est",S:"il Sud",O:"l'Ovest"})[q.ask]}</em>.</p>
+    ${SQ.ans!=null?gfb(ok,ok?"Esatto!":"Non proprio.",[esc(SPOT[q.type].t)])+`<div class="row" style="margin-top:10px"><button class="btn" type="button" id="sn">${SQ.i===n-1?"Vedi il risultato":"Avanti →"}</button></div>`:""}</div></div>`;
+  if(SQ.ans==null)$$("[data-end]",$("#sw")).forEach(g=>g.onclick=()=>{SQ.ans=+g.dataset.end;const good=MAIN.find(x=>posOf(x)===SQ.ans)===q.ask;SQ.res[SQ.i]=good;if(good)L.ding();else{L.buzz();const S=L.state(),e="Sole: "+q.type+", trova "+NM[q.ask];S.err[e]=(S.err[e]||0)+1;L.save()}soleGioca()});
+  const nb=$("#sn");if(nb)nb.onclick=()=>{if(SQ.i===n-1){SQ.done=true;const sc=SQ.res.filter(Boolean).length;record("sole",sc,n);if(sc>=n-1)L.fanfare()}else{SQ.i++;SQ.ans=null}soleGioca()};
+}
+/* ---------- indagini ---------- */
+const BN={k:"N",t:"Nord",i:"⬆️",c:"#2F6FDE"},BE={k:"E",t:"Est",i:"➡️",c:"#E0702A"},BS={k:"S",t:"Sud",i:"⬇️",c:"#D2325F"},BO={k:"O",t:"Ovest",i:"⬅️",c:"#5B3F99"};
+const SETS={
+  riferimento:{t:"Come mi oriento?",d:"Luoghi che conosco, luoghi nuovi, il passato",ask:"Dove ci si orienta così?",emo:"🗺️",c:"#FDE3CF",n:8,
+    move:"Punto di riferimento! Senza parlare, indica con il braccio la lavagna, poi la porta, poi la finestra più vicina.",
+    bins:[{k:"con",t:"In un luogo che conosco",d:"Uso i punti di riferimento",i:"🏫",c:"#E0702A"},{k:"nuovo",t:"In un luogo che non conosco",d:"Indicazioni, mappa, navigatore",i:"🧭",c:"#2F6FDE"},{k:"pass",t:"Nel passato",d:"Il Sole e le stelle",i:"⭐",c:"#5B3F99"}],items:[
+    {t:"Il bagno è dopo la porta della classe, a destra",i:"🚻",a:"con",w:"La scuola la conosci bene: ti bastano i punti di riferimento."},
+    {t:"In palestra mi metto vicino alla spalliera",i:"🤸",a:"con",w:"La spalliera è un punto di riferimento della palestra."},
+    {t:"Il mio banco è vicino alla finestra, dietro la cattedra",i:"🪑",a:"con",w:"In classe usi vicino a, dietro a: sono punti di riferimento."},
+    {t:"Per andare a scuola passo davanti al forno",i:"🥖",a:"con",w:"Il forno è un punto di riferimento della strada che conosci."},
+    {t:"Al parco ci troviamo vicino alle altalene",i:"🛝",a:"con",w:"Le altalene sono un punto di riferimento del parco."},
+    {t:"In una città nuova chiedo indicazioni a un vigile",i:"👮",a:"nuovo",w:"Nei luoghi che non conosci puoi chiedere indicazioni."},
+    {t:"In gita guardo la mappa del museo",i:"🗺️",a:"nuovo",w:"Il museo è nuovo per te: la mappa ti aiuta."},
+    {t:"Papà usa il navigatore satellitare per trovare l'albergo",i:"📱",a:"nuovo",w:"Il navigatore aiuta nei luoghi che non conosci."},
+    {t:"Seguo i cartelli stradali per arrivare in un paese nuovo",i:"🪧",a:"nuovo",w:"I cartelli aiutano chi non conosce la strada."},
+    {t:"I marinai antichi guardano le stelle di notte",i:"⛵",a:"pass",w:"Nel passato ci si orientava con le stelle."},
+    {t:"I viaggiatori di tanto tempo fa guardano dove sorge il Sole",i:"🌅",a:"pass",w:"Il Sole sorge sempre dalla stessa parte: gli antichi lo usavano per orientarsi."},
+    {t:"Nel deserto, le carovane seguono una stella luminosa",i:"🐫",a:"pass",w:"Senza strade, le stelle indicavano la direzione."}]},
+  nomi:{t:"I nomi dei punti cardinali",d:"Nomi antichi, Sole, bussola e NEWS",ask:"Di quale punto cardinale si parla?",emo:"🧭",c:"#DDE8F7",n:8,
+    move:"Il vento chiama: la maestra dice un nome antico (Levante, Ponente, Mezzanotte…) e tutti si girano verso quella parete.",
+    bins:[BN,BE,BS,BO],items:[
+    {t:"Settentrione",i:"📜",a:"N",w:"Settentrione è un altro nome del Nord."},{t:"Mezzanotte",i:"🌙",a:"N",w:"Mezzanotte è un altro nome del Nord."},
+    {t:"Meridione",i:"📜",a:"S",w:"Meridione è un altro nome del Sud."},{t:"Mezzogiorno",i:"🕛",a:"S",w:"Mezzogiorno è il Sud: lì il Sole è alla massima altezza."},
+    {t:"Oriente",i:"📜",a:"E",w:"Oriente è un altro nome dell'Est."},{t:"Levante",i:"🌅",a:"E",w:"Levante: dove il Sole si «leva», cioè sorge. È l'Est."},
+    {t:"Occidente",i:"📜",a:"O",w:"Occidente è un altro nome dell'Ovest."},{t:"Ponente",i:"🌇",a:"O",w:"Ponente: dove il Sole si «pone», cioè tramonta. È l'Ovest."},
+    {t:"Qui il Sole sorge",i:"🌄",a:"E",w:"Il Sole sorge a Est."},{t:"Qui il Sole tramonta",i:"🌆",a:"O",w:"Il Sole tramonta a Ovest."},
+    {t:"Qui il Sole è alla massima altezza",i:"☀️",a:"S",w:"A mezzogiorno il Sole è alto, verso Sud."},{t:"Qui il Sole non si vede mai",i:"🌑",a:"N",w:"Il Nord è opposto al Sud: lì il Sole non si vede."},
+    {t:"L'ago della bussola indica sempre questo punto",i:"🧭",a:"N",w:"L'ago magnetico della bussola indica sempre il Nord."},
+    {t:"La N di NEWS: North",i:"📰",a:"N",w:"North in inglese vuol dire Nord."},{t:"La W di NEWS: West",i:"📰",a:"O",w:"West in inglese vuol dire Ovest."},
+    {t:"La E di NEWS: East",i:"📰",a:"E",w:"East in inglese vuol dire Est."},{t:"La S di NEWS: South",i:"📰",a:"S",w:"South in inglese vuol dire Sud."},
+    {t:"Braccio destro verso il Sole che sorge: questo punto è davanti a te",i:"🧍",a:"N",w:"Con il braccio destro a Est, davanti hai il Nord."},
+    {t:"Braccio destro verso il Sole che sorge: questo punto è alle tue spalle",i:"🧍",a:"S",w:"Con il braccio destro a Est, alle spalle hai il Sud."}]},
+  vf:{t:"Vero o falso?",d:"Orientamento, Rosa dei venti e bussola",ask:"Questa frase è vera o falsa?",emo:"✅",c:"#E6DDF6",n:8,
+    move:"Vero: braccia in alto come i raggi del Sole. Falso: accovacciati come il Sole che tramonta.",
+    bins:[{k:"v",t:"Vero",i:"✅",c:"#2E9E5B"},{k:"f",t:"Falso",i:"❌",c:"#E5484D"}],items:[
+    {t:"Per orientarti devi sapere dove ti trovi e che direzione prendere",i:"📍",a:"v",w:"È proprio questo orientarsi."},
+    {t:"Il Sole sorge sempre dalla stessa parte",i:"🌅",a:"v",w:"Sorge sempre a Est e tramonta sempre a Ovest."},
+    {t:"Il Sole sorge a Ovest",i:"🌇",a:"f",w:"Il Sole sorge a Est; a Ovest tramonta."},
+    {t:"Ogni punto della Rosa dei venti corrisponde a un vento",i:"🌬️",a:"v",w:"Per questo si chiama Rosa dei venti."},
+    {t:"L'ago della bussola indica sempre il Sud",i:"🧭",a:"f",w:"L'ago magnetico indica sempre il Nord."},
+    {t:"Est e Ovest sono punti opposti",i:"↔️",a:"v",w:"Sono uno di fronte all'altro, come Nord e Sud."},
+    {t:"Il Nord-Est è a metà strada tra il Nord e l'Est",i:"↗️",a:"v",w:"È un punto intermedio della Rosa dei venti."},
+    {t:"Il Sud si chiama anche Settentrione",i:"📜",a:"f",w:"Settentrione è il Nord. Il Sud è Meridione o Mezzogiorno."},
+    {t:"La parola inglese news viene dalle iniziali dei punti cardinali",i:"📰",a:"v",w:"North, East, West, South: le notizie arrivano da ogni parte!"},
+    {t:"In un luogo che conosco non servono punti di riferimento",i:"🏫",a:"f",w:"Proprio nei luoghi che conosci usi i punti di riferimento."},
+    {t:"Con il braccio destro verso l'Est, davanti a te c'è il Sud",i:"🧍",a:"f",w:"Davanti c'è il Nord; il Sud è alle spalle."},
+    {t:"Una mappa aiuta a orientarsi in un luogo che non conosco",i:"🗺️",a:"v",w:"Mappa, navigatore e indicazioni aiutano nei luoghi nuovi."}]}
+};
+L.init({
+  key:"orientamento-v1",col:"orientamento",subj:"geo",src:"orientamento",title:"Esploratori del Sole",
+  tabs:["lezione","rosa","croci","sole","indagini","valuta"],home:"rosa",sets:SETS,
+  badges:[
+    {id:"giro",n:"Giramondo",d:"Scopri tutti i punti della Rosa dei venti",ok:S=>{const s=(S.extra||{}).seen||{};return (SIMPLE()?MAIN:ALL).every(k=>s[k])}},
+    {id:"rosa",n:"Esploratore della Rosa",d:"Quasi tutto giusto nella missione «Trova il punto»",ok:S=>S.best.rosa!=null&&S.best.rosa>=((S.extra.of||{}).rosa||8)-1},
+    {id:"croci",n:"Maestro delle croci",d:"Quasi tutte le croci giuste",ok:S=>S.best.croci!=null&&S.best.croci>=((S.extra.of||{}).croci||6)-1},
+    {id:"sole",n:"Amico del Sole",d:"Quasi tutto giusto in «Il Sole ci guida»",ok:S=>S.best.sole!=null&&S.best.sole>=((S.extra.of||{}).sole||8)-1},
+    {id:"vento",n:"Voce del vento",d:"Almeno 7 su 8 nei nomi dei punti cardinali",ok:S=>(S.best.nomi||0)>=Math.min(7,L.nCards(SETS.nomi)-1)},
+    {id:"riflessivo",n:"Esploratore riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
+  ],
+  vq:["🏫 So usare i punti di riferimento nei luoghi che conosco.","🗺️ So come orientarmi in un luogo nuovo e come si faceva nel passato.","🧭 So i punti cardinali e i loro altri nomi.","✚ So completare la croce dei punti cardinali.","☀️ So orientarmi con il Sole."],
+  likes:["La Rosa dei venti","Completa le croci","Il Sole ci guida","Le indagini","Il vento chiama in palestra"],
+  imprevisti:[["Nuvolone!","Il Sole sparisce: per un minuto si risponde usando solo i nomi antichi (Levante, Ponente, Mezzanotte, Mezzogiorno)."],["Notte stellata","Luci spente: si risponde solo sussurrando, come i marinai che guardano le stelle."],["Bussola impazzita","Tutti girano su se stessi tre volte e poi indicano il Nord della classe."],["Vento di Levante","La prossima risposta giusta vale due timbri per la squadra."],["Mappa perduta","Un bambino spiega a un compagno come andare in bagno usando solo punti di riferimento."],["NEWS","Si dicono i punti cardinali in inglese: North, East, South, West."]],
+  onEnter:()=>{RQ=null;RSEL=null;CR=null;SQ=null},
+  onRoute:h=>{
+    if(h==="rosa")rosa();
+    if(h==="croci")croci();
+    if(h==="sole")sole();
+    if(h==="indagini")L.sortChooser($("#sort"),["riferimento","nomi","vf"]);
+  }
+});
+})();
+</script>
+<script src="land.js?v=1209b"></script>
+<script src="valuta.js?v=1209b"></script>
+</body></html>
