@@ -1,0 +1,355 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5B3F99"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La bussola dell'esploratore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1209c">
+<link rel="stylesheet" href="land.css?v=1209c">
+<link rel="stylesheet" href="lab.css">
+<style>
+.two{display:grid;gap:16px;align-items:start}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cmpw{max-width:430px;width:100%;margin:0 auto;position:relative}
+.cmpw svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.reading{text-align:center;font:700 30px/1.15 var(--font-display);margin:6px 0 2px}
+.reading b{color:var(--pc,#2F6FDE)}
+.deg{text-align:center;color:var(--muted);font-weight:700;font-size:14px}
+.stat{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--surface2);display:grid;gap:8px}
+.stat.live{border-color:#2E9E5B;background:var(--good-soft)}
+.rot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rot button{min-width:64px;min-height:54px;border-radius:16px;border:2px solid var(--line);background:#fff;font:700 22px var(--font-display);cursor:pointer}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg button{min-height:48px;padding:6px 14px;border-radius:99px;border:3px solid var(--pc);background:#fff;font:700 18px var(--font-display);color:var(--ink);cursor:pointer}
+.tg button.on{background:var(--pc);color:#fff}
+.tg button.done{background:var(--good-soft);border-color:#2E9E5B}
+.hold{height:16px;border-radius:99px;background:var(--surface2);overflow:hidden;border:2px solid var(--line)}
+.hold i{display:block;height:100%;width:0;background:#2E9E5B;transition:width .1s}
+.turn{font:400 30px/1.15 var(--font-hand);text-align:center;min-height:1.3em}
+.gfb{padding:12px 14px;border-radius:16px;display:grid;gap:6px;margin-top:10px}
+.gfb b{font:700 20px var(--font-display)}
+.gfb.ok{background:var(--good-soft);border:2px solid #2E9E5B}
+.gfb.ko{background:#FFECEC;border:2px solid #E5484D}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchips button{min-height:42px;padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;font:700 16px var(--font-display);cursor:pointer}
+.winp{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--lp,#5B3F99);font:700 20px var(--font-body,inherit);padding:6px 12px}
+.roomw{max-width:420px;margin:0 auto}
+.roomw svg{width:100%;height:auto;display:block}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--surface2);border:2px solid var(--line)}
+.dots i.ok{background:#2E9E5B;border-color:#2E9E5B}.dots i.ko{background:#E5484D;border-color:#E5484D}.dots i.now{border-color:var(--ink)}
+.ask{font:700 25px/1.2 var(--font-display);margin:6px 0}
+.ask em{font-style:normal;color:#D2325F}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:52px;min-width:110px;padding:6px 14px;border-radius:14px;border:3px solid var(--pc);background:#fff;font:700 19px var(--font-display);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--good-soft);border-color:#2E9E5B}.opts button.wrong{background:#FFECEC;border-color:#E5484D}
+.opts button:disabled{cursor:default}
+</style>
+<link rel="stylesheet" href="gioco.css?v=1">
+</head><body>
+
+<header>
+  <svg class="deco" viewBox="0 0 200 170" aria-hidden="true">
+    <circle cx="100" cy="86" r="66" fill="#fff" stroke="#9aa3b5" stroke-width="10" opacity=".9"/>
+    <circle cx="100" cy="86" r="52" fill="none" stroke="#E0702A" stroke-width="3" stroke-dasharray="4 5"/>
+    <path d="M100 34L111 86H89Z" fill="#E5484D"/><path d="M100 138L111 86H89Z" fill="#2F6FDE"/>
+    <circle cx="100" cy="86" r="7" fill="#555"/><circle cx="100" cy="14" r="8" fill="none" stroke="#9aa3b5" stroke-width="5"/>
+  </svg>
+  <div class="wrap">
+    <div class="top"><div>
+      <p class="eyebrow">Geografia · Classe terza</p>
+      <h1>La bussola dell'esploratore</h1>
+      <p class="lead">L'ago magnetico indica sempre il Nord. Trova i punti cardinali della tua classe!</p>
+    </div></div>
+    <div class="board">
+      <div class="stars"><b id="stars">0</b><small>stelle</small></div>
+      <ul class="badges" id="badges" aria-label="Badge"></ul>
+    </div>
+    <div id="cq-chip"></div>
+    <div class="who" id="who" hidden><span>Esploratore: <b id="who-name"></b></span><button class="link" id="switch" type="button">Cambia alunno</button><a class="link" href="index.html">Accademia dei Talenti</a></div>
+  </div>
+</header>
+
+<nav aria-label="Sezioni" hidden>
+  <div class="wrap"><div class="tabs">
+    <a href="#lezione" data-teacher hidden>Lezione</a>
+    <a href="#bussola">🧭 La bussola</a>
+    <a href="#classe">🏫 La Rosa della classe</a>
+    <a href="#leggi">🎯 Leggi la bussola</a>
+    <a href="#valuta">🪞 Come è andata?</a>
+  </div></div>
+</nav>
+
+<main class="wrap" hidden>
+
+<section class="view" id="sec-lezione" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda attività · La bussola</p>
+    <h2>L'ago testardo: la bussola dell'esploratore</h2>
+    <dl class="facts">
+      <div><dt>Metodologia attiva</dt><dd>Tinkering (si costruisce una bussola con un ago calamitato) e Gamification, con missioni a coppie in classe e Outdoor Education in cortile.</dd></div>
+      <div><dt>Durata</dt><dd>3 minuti di aggancio, 5 micro-step e 3 minuti di chiusura (circa 55 minuti). Va bene dopo «Esploratori del Sole».</dd></div>
+      <div><dt>Obiettivi</dt><dd>Sapere che la bussola ha un ago magnetico che indica sempre il Nord e la Rosa dei venti al centro (pagina 107); orientare la bussola; trovare i punti cardinali e intermedi della propria classe; leggere una bussola e capire che cosa c'è davanti, dietro, a destra e a sinistra.</dd></div>
+      <div><dt>Materiali</dt><dd>Una bussola vera, una calamita, una graffetta raddrizzata o un ago (lo maneggia la maestra), un tappo di sughero tagliato a rondella, una bacinella d'acqua, i tablet con l'app, i quattro cartelli dei punti cardinali, gessetti o coni per il cortile.</dd></div>
+      <div><dt>Collegamenti</dt><dd>Scienze (calamite e magnetismo, materiali attratti e no), Tecnologia (dalla bussola al sensore del tablet e al navigatore), Matematica (giri, mezzi giri, quarti di giro; angoli), Arte (la Rosa dei venti della classe disegnata), Scienze motorie (caccia al tesoro con la bussola).</dd></div>
+      <div><dt>Libro di testo</dt><dd>Pagina 107, «Curiosando – Grandi invenzioni»: grazie ai punti cardinali è stata inventata la bussola, con la Rosa dei venti al centro e l'ago magnetico che indica sempre il Nord; il laboratorio «procuratevi una bussola e trovate il Nord».</dd></div>
+      <div><dt>Nell'app</dt><dd>«La bussola» usa il sensore del tablet: le missioni chiedono di trovare i punti cardinali e di scrivere che cosa si vede. Con le parole dei bambini si forma «La Rosa della classe». «Leggi la bussola» è il gioco per allenarsi. Dove il sensore non c'è (LIM, computer, alcuni tablet) la bussola si gira con le dita o con i pulsanti.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">L'aggancio · 3 minuti</p>
+    <h3>L'ago testardo</h3>
+    <p>La maestra mostra una bussola vera e la gira in tutti i modi, la capovolge, la scuote: l'ago torna sempre dalla stessa parte. «Perché è così testardo? Da che parte guarda?» Poi avvicina di nascosto una calamita: l'ago impazzisce! Ogni squadra ha un minuto per scrivere un'ipotesi: che cosa fa muovere l'ago? Il mistero si scioglie nel laboratorio.</p>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Svolgimento a micro-step</p>
+    <ol class="lsteps">
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Riflessione</span><h3>Com'è fatta una bussola</h3><p>Si legge «Grandi invenzioni» a pagina 107. La bussola vera passa di banco in banco, sempre tenuta piatta: si osservano la Rosa dei venti e l'ago (la punta rossa è il Nord). Alla LIM si apre «La bussola»: si gira con le dita e si scopre la regola per <b>orientare la bussola</b>: si gira finché l'ago rosso è sopra la N; da quel momento ogni lettera indica la direzione vera.</p><div class="row"><button class="btn ghost" type="button" data-timer="10">Timer <span>10 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>12</b><small>min</small></div><div><span class="chip">Tinkering</span><h3>Costruiamo una bussola</h3><p>A gruppi, con la maestra che maneggia l'ago o la graffetta: si strofina 30 volte con la calamita, sempre nello stesso verso. Si appoggia sul tappo di sughero che galleggia nella bacinella e si aspetta: piano piano si ferma in direzione Nord–Sud. Si controlla con la bussola vera e con il tablet. Si sposta la calamita vicino: che cosa succede? (È la risposta al mistero dell'aggancio.)</p><div class="row"><button class="btn ghost" type="button" data-timer="12">Timer <span>12 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Movimento</span><h3>Missione: la Rosa della classe</h3><p>A coppie con il tablet tenuto piatto: si accende la bussola e si fanno le missioni. Si gira su se stessi lentamente finché il punto da trovare arriva sotto il triangolo; poi si scrive che cosa si vede in quella direzione (la finestra, la lavagna, la porta…). Le parole formano la Rosa della classe. Alla fine si appendono i cartelli sulle pareti giuste.</p><div class="row"><button class="btn ghost" type="button" data-timer="10">Timer <span>10 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>10</b><small>min</small></div><div><span class="chip">Gioco</span><h3>Leggi la bussola</h3><p>Alla LIM, a squadre: compare la bussola di un esploratore e si deve dire dove sta guardando, che cosa ha alle spalle, a destra, a sinistra. Ogni squadra mostra la risposta sulla lavagnetta; ogni risposta giusta vale un timbro.</p><div class="row"><button class="btn ghost" type="button" data-timer="10">Timer <span>10 min</span></button></div></div></li>
+      <li class="lstep"><div class="mins"><b>8</b><small>min</small></div><div><span class="chip">Movimento</span><h3>Caccia al tesoro con la bussola</h3><p>In cortile: ogni squadra ha una bussola (o un tablet) e un biglietto: «5 passi verso Nord, 3 passi verso Est…». Alla fine del percorso c'è il prossimo biglietto, fino al tesoro (il badge di classe disegnato o un timbro speciale).</p><div class="row"><button class="btn ghost" type="button" data-timer="8">Timer <span>8 min</span></button></div></div></li>
+    </ol>
+    <p><b>Chiusura (3 minuti).</b> Si confrontano le Rose della classe: abbiamo scritto le stesse cose? Poi la scheda «Come è andata?».</p>
+  </div>
+  <div class="cols">
+    <div class="panel"><p class="eyebrow">Gamification</p><h3>Stelle, missioni e badge</h3>
+      <ul class="tight">
+        <li><b>Missioni della bussola:</b> una stella per ogni punto trovato e scritto (4 punti nella versione semplificata e con meno esercizi, 8 nella completa).</li>
+        <li><b>Leggi la bussola:</b> fino a 3 stelle migliorando il record; 2 stelle per l'autovalutazione.</li>
+        <li><b>Badge:</b> Ago testardo, Esploratore dei quattro venti, Rosa completa, Lettore di bussole, Esploratore riflessivo.</li>
+      </ul></div>
+    <div class="panel"><p class="eyebrow">Imprevisti</p><h3>Pesca una carta</h3>
+      <div class="imp" id="imp"><b>Bussole pronte?</b><span>Ogni imprevisto cambia le regole per un minuto.</span></div>
+      <div class="row"><button class="btn" id="draw" type="button">Pesca un imprevisto</button></div></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><p class="eyebrow">Variante di movimento</p><h3>La bussola in palestra</h3>
+      <ul class="tight">
+        <li><b>L'ago umano:</b> un bambino al centro con le braccia tese è l'ago e indica sempre il Nord; la maestra fa girare la «scatola» (i compagni in cerchio), ma l'ago non si sposta.</li>
+        <li><b>Calamita e ferro:</b> metà classe sono calamite, metà oggetti; al via le calamite «attirano» un compagno che si fa portare per mano verso il Nord.</li>
+        <li><b>Caccia al tesoro con i passi:</b> percorsi con i punti cardinali e il numero di passi, anche con i punti intermedi.</li>
+        <li><b>Il vento chiama con la bussola:</b> la maestra dice «Sud-Ovest!» e le squadre devono mettersi in fila verso quella direzione controllando con il tablet.</li>
+      </ul></div>
+    <div class="panel"><p class="eyebrow">Consigli pratici</p><h3>Perché la bussola funzioni bene</h3>
+      <ul class="tight">
+        <li>Il tablet va tenuto <b>piatto</b>, come un vassoio. Se la bussola sembra sbagliata, si muove il tablet disegnando un 8 nell'aria per qualche secondo.</li>
+        <li>Lontano da calamite, telefoni, casse e parti di metallo: anche le custodie con la calamita (per esempio le cover magnetiche) disturbano.</li>
+        <li>Sul tablet la prima volta compare la domanda per usare il sensore: va toccato «Consenti». Se il sensore non c'è, l'app passa da sola alla bussola da girare con le dita.</li>
+        <li>Versioni: semplificata e meno esercizi hanno 4 missioni e 5 domande; la semplificata ha anche le parole già pronte da toccare e solo «davanti a te» nel gioco. Ascolto e maiuscolo si attivano da soli.</li>
+      </ul></div>
+  </div>
+  <div class="row"><a class="btn" href="#bussola">Apri la bussola</a><a class="btn ghost" href="#valuta">Scheda di autovalutazione</a></div>
+</section>
+
+<section class="view" id="sec-bussola" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">La bussola</p>
+    <h2>Tieni il tablet piatto, come un vassoio</h2>
+    <div class="two">
+      <div>
+        <div class="cmpw" id="cmpw"></div>
+        <p class="reading" id="reading" aria-live="polite"></p>
+        <p class="deg" id="deg"></p>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="stat" id="stat"></div>
+        <div id="mis"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="sec-classe" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Le mie scoperte</p>
+    <h2>La Rosa della nostra classe</h2>
+    <p class="cons">Ecco che cosa hai visto in ogni direzione con la bussola.</p>
+    <div class="roomw" id="room"></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><a class="btn" href="#bussola">🧭 Torna alla bussola</a></div>
+  </div>
+</section>
+<section class="view" id="sec-leggi" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Allenamento</p>
+    <h2>Leggi la bussola</h2>
+    <div id="leggi"></div>
+  </div>
+</section>
+<section class="view" id="sec-valuta" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda di autovalutazione</p>
+    <h2>Come è andata con la bussola?</h2>
+    <p class="lead">Scegli il gradino giusto per te. Non ci sono risposte sbagliate.</p>
+    <form id="vform" autocomplete="off"><div id="vitems"></div>
+      <fieldset class="item"><legend>Che cosa mi è piaciuto di più?</legend><div class="likes" id="vlikes"></div></fieldset></form>
+    <div class="row"><button class="btn" id="v-done" type="button" disabled>Ho finito</button></div>
+    <div class="summary" id="v-sum" hidden></div>
+  </div>
+</section>
+<p class="foot">Le stelle fanno crescere il tuo avatar dell'Accademia dei Talenti in Geografia.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="registro.js"></script>
+<script src="cuccioli.js?v=1209c"></script>
+<script src="lab.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli,shuffle=L.shuffle;
+const need=k=>!!(CQ.need&&CQ.need(k));
+const SIMPLE=()=>need("simple"),SHORT=()=>need("few")||need("simple");
+const sf=(sc,n)=>sc>=n?3:sc>=n-2?2:sc>=Math.ceil(n/2)?1:0;
+const gfb=(ok,t,lines)=>`<div class="gfb ${ok?"ok":"ko"}"><b>${t}</b>${(lines||[]).map(x=>`<span>${x}</span>`).join("")}</div>`;
+const f=v=>(+v).toFixed(1),xy=(a,r)=>{const t=a*Math.PI/180;return [r*Math.sin(t),-r*Math.cos(t)]};
+const norm=a=>((a%360)+360)%360,diff=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
+const PT={N:{n:"Nord",a:0,c:"#2F6FDE"},NE:{n:"Nord-Est",a:45,c:"#5E8E1A"},E:{n:"Est",a:90,c:"#E0702A"},SE:{n:"Sud-Est",a:135,c:"#5E8E1A"},S:{n:"Sud",a:180,c:"#D2325F"},SO:{n:"Sud-Ovest",a:225,c:"#5E8E1A"},O:{n:"Ovest",a:270,c:"#5B3F99"},NO:{n:"Nord-Ovest",a:315,c:"#5E8E1A"}};
+const MAIN=["N","E","S","O"],ALL=["N","NE","E","SE","S","SO","O","NO"];
+const targets=()=>SHORT()?MAIN:ALL;
+const nearest=h=>{h=norm(h);return ALL[Math.round(h/45)%8]};
+const nearestMain=h=>{h=norm(h);return MAIN[Math.round(h/90)%4]};
+const art=k=>({N:"il Nord",NE:"il Nord-Est",E:"l'Est",SE:"il Sud-Est",S:"il Sud",SO:"il Sud-Ovest",O:"l'Ovest",NO:"il Nord-Ovest"})[k];
+
+/* ---------- disegno della bussola ---------- */
+function compassSvg(id,hl){
+  let s=`<svg viewBox="-170 -180 340 350" ${id?`id="${id}"`:""} role="img" aria-label="Bussola">`;
+  s+=`<circle cx="0" cy="-163" r="12" fill="none" stroke="#9aa3b5" stroke-width="6"/>`;
+  s+=`<circle r="160" fill="#c9cfdb"/><circle r="150" fill="#fff" stroke="#9aa3b5" stroke-width="3"/>`;
+  s+=`<g class="dial">`;
+  for(let a=0;a<360;a+=15){const [x1,y1]=xy(a,140),[x2,y2]=xy(a,a%45?132:124);s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#9aa3b5" stroke-width="${a%45?2:3}"/>`}
+  ALL.forEach(k=>{const m=MAIN.includes(k),[x,y]=xy(PT[k].a,m?104:108),h=hl&&hl[k];
+    s+=`<g transform="translate(${f(x)} ${f(y)})"><g class="lb">${h?`<circle r="${m?24:20}" fill="${h}" opacity=".9"/>`:""}<text y="${m?9:6}" text-anchor="middle" font-size="${m?28:17}" font-weight="700" font-family="Fredoka,sans-serif" fill="${h?"#fff":PT[k].c}">${k}</text></g></g>`});
+  [["N",0],["E",90],["S",180],["O",270]].forEach(([k,a])=>{const [tx,ty]=xy(a,76),[lx,ly]=xy(a-90,12),[rx,ry]=xy(a+90,12);s+=`<path d="M0 0L${f(tx)} ${f(ty)}L${f(lx)} ${f(ly)}Z" fill="#E8D97A"/><path d="M0 0L${f(tx)} ${f(ty)}L${f(rx)} ${f(ry)}Z" fill="#B8A44A"/>`});
+  s+=`<path d="M0-96L11 0H-11Z" fill="#E5484D"/><path d="M0 96L11 0H-11Z" fill="#2F6FDE"/><circle r="9" fill="#555"/>`;
+  s+=`</g>`;
+  s+=`<path d="M0-178L-13-156H13Z" fill="#1d1d1f"/><text x="0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#555" font-family="Fredoka,sans-serif">▲ il triangolo è davanti a te</text>`;
+  return s+"</svg>";
+}
+
+/* ---------- la bussola vera ---------- */
+let H=137,D=137,MOVED=false,LIVE=false,TRIED=false,raf=null,lastEv=0,TG=null,holdT=0,lastT=0,FOUND=null,drag=null,SPOKEN="";
+function scrAngle(){try{if(screen.orientation&&typeof screen.orientation.angle==="number")return screen.orientation.angle}catch(e){}return typeof window.orientation==="number"?window.orientation:0}
+function onOri(e){let h=null;
+  if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if((e.absolute||e.type==="deviceorientationabsolute")&&e.alpha!=null)h=360-e.alpha;
+  if(h==null)return;H=norm(h+scrAngle());lastEv=Date.now();if(!LIVE){LIVE=true;paintStat()}}
+async function startSensor(){
+  TRIED=true;
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){paintStat("Il permesso non è stato dato. Puoi usare la bussola da girare con le dita.");return}}}catch(e){}
+  window.addEventListener("deviceorientationabsolute",onOri);window.addEventListener("deviceorientation",onOri);
+  paintStat("Cerco il sensore…");
+  setTimeout(()=>{if(!LIVE)paintStat("Su questo dispositivo la bussola vera non funziona. Gira la bussola con le dita o con i pulsanti.")},3000);
+}
+function paintStat(msg){
+  const st=$("#stat");if(!st)return;
+  if(LIVE){st.className="stat live";st.innerHTML=`<b data-read>🟢 La bussola vera è accesa.</b><span>Tieni il tablet piatto e gira piano su te stesso. Se sembra sbagliata, disegna un 8 nell'aria con il tablet.</span>`;return}
+  st.className="stat";st.innerHTML=`${msg?`<b data-read>${esc(msg)}</b>`:`<b data-read>Per usare la bussola vera del tablet tocca qui sotto.</b>`}
+    ${TRIED?"":`<div class="row"><button class="btn" type="button" id="on">🧭 Accendi la bussola</button></div>`}
+    <span>Oppure gira la bussola con le dita, o con i pulsanti:</span>
+    <div class="rot"><button type="button" data-r="-45" aria-label="Gira a sinistra di molto">⟲ 45</button><button type="button" data-r="-10" aria-label="Gira un po' a sinistra">⟲</button><button type="button" data-r="10" aria-label="Gira un po' a destra">⟳</button><button type="button" data-r="45" aria-label="Gira a destra di molto">⟳ 45</button></div>`;
+  const on=$("#on");if(on)on.onclick=startSensor;
+  $$("[data-r]",st).forEach(b=>b.onclick=()=>{MOVED=true;H=norm(H+ +b.dataset.r)});
+}
+function bindDrag(svg){
+  const ang=ev=>{const r=svg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*(180/350);return Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*180/Math.PI};
+  svg.addEventListener("pointerdown",ev=>{if(LIVE)return;drag=ang(ev);try{svg.setPointerCapture(ev.pointerId)}catch(e){}});
+  svg.addEventListener("pointermove",ev=>{if(drag==null||LIVE)return;const a=ang(ev);MOVED=true;H=norm(H-diff(a,drag));drag=a});
+  const up=()=>{drag=null};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+}
+function loop(t){
+  raf=requestAnimationFrame(loop);const dt=Math.min(.1,(t-(lastT||t))/1000);lastT=t;
+  D=norm(D+diff(H,D)*Math.min(1,dt*(LIVE?6:14)));
+  const dial=$("#cmp .dial");if(!dial)return;dial.setAttribute("transform",`rotate(${f(-D)})`);$$("#cmp .lb").forEach(g=>g.setAttribute("transform",`rotate(${f(D)})`));
+  const k=nearest(D),rd=$("#reading");if(rd){const txt=`Davanti a te: <b style="color:${PT[k].c}">${PT[k].n.toUpperCase()}</b>`;if(rd.innerHTML!==txt)rd.innerHTML=txt}
+  const dg=$("#deg");if(dg)dg.textContent=Math.round(D)+"°";
+  const S=L.state();if(!S.extra.oriented&&(LIVE||MOVED)&&Math.abs(diff(D,0))<8){S.extra.oriented=1;L.save();L.checkBadges()}
+  if(TG&&!FOUND){const d=diff(PT[TG].a,D),tn=$("#turn"),hb=$("#hold i");
+    if(Math.abs(d)<12){holdT+=dt;if(tn)tn.textContent="Fermo così… ✋";if(hb)hb.style.width=Math.min(100,holdT/1.5*100)+"%";if(holdT>=1.5)found()}
+    else{holdT=0;if(hb)hb.style.width="0";if(tn)tn.textContent=d>0?"Gira verso destra ⟳":"Gira verso sinistra ⟲"}}
+}
+function bussola(){
+  const w=$("#cmpw");w.innerHTML=compassSvg("cmp",TG?{[TG]:PT[TG].c}:null);bindDrag($("#cmp"));
+  paintStat();mis();if(!raf){lastT=0;raf=requestAnimationFrame(loop)}
+}
+function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=null}
+const WORDS=["la finestra","la porta","la lavagna","la cattedra","l'armadio","la LIM","il cestino","la parete","il corridoio","il lavandino"];
+function mis(){
+  const S=L.state(),room=S.extra.room=S.extra.room||{},box=$("#mis"),ts=targets(),done=ts.filter(k=>room[k]).length;
+  if(FOUND){const k=FOUND;box.innerHTML=gfb(true,`Bravo! Stai guardando verso ${esc(PT[k].n)}.`,[`L'ago rosso indica il Nord: ${k==="N"?"è proprio davanti a te.":k==="S"?"è alle tue spalle.":k==="E"?"è alla tua sinistra.":k==="O"?"è alla tua destra.":"guardalo sulla bussola."}`])+
+    `<p class="ask" data-read>Che cosa vedi verso ${esc(art(k))}?</p>${SIMPLE()?`<div class="wchips">${WORDS.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""}
+    <input class="winp" id="win" maxlength="40" placeholder="Scrivi che cosa vedi" value="${esc(room[k]||"")}" aria-label="Che cosa vedi"><div class="row" style="margin-top:8px"><button class="btn" type="button" id="wok">Salva ✓</button></div>`;
+    $$("[data-w]",box).forEach(b=>b.onclick=()=>{$("#win").value=b.dataset.w});
+    $("#wok").onclick=()=>{const v=$("#win").value.trim();if(!v){$("#win").focus();return}const first=!room[k];room[k]=v;L.save();FOUND=null;TG=null;if(first)L.add(1);else L.checkBadges();
+      if(ts.every(x=>room[x])){L.fanfare();L.toast("Hai completato la Rosa della classe!")}bussola()};
+    return}
+  if(TG){box.innerHTML=`<p class="ask" data-read>Trova <em>${esc(art(TG))}</em>!</p><p class="cons" data-read>Gira piano finché la lettera <b>${TG}</b> colorata arriva sotto il triangolo nero.</p><p class="turn" id="turn"></p><div class="hold" id="hold"><i></i></div><div class="row" style="margin-top:10px"><button class="link" type="button" id="tx">Annulla la missione</button></div>`;
+    $("#tx").onclick=()=>{TG=null;bussola()};return}
+  box.innerHTML=`<p class="eyebrow">Missioni: ${done} su ${ts.length}</p><p class="cons" data-read>Scegli un punto cardinale da trovare nella tua classe.</p>
+    <div class="tg">${ts.map(k=>`<button type="button" data-tg="${k}" class="${room[k]?"done":""}" style="--pc:${PT[k].c}">${room[k]?"✓ ":""}${PT[k].n}</button>`).join("")}</div>
+    ${done?`<div class="row" style="margin-top:10px"><a class="btn ghost" href="#classe">🏫 Guarda la Rosa della classe</a></div>`:""}`;
+  $$("[data-tg]",box).forEach(b=>b.onclick=()=>{TG=b.dataset.tg;holdT=0;bussola();if(CQ.need&&(need("audio")||need("caps"))&&CQ.speak)CQ.speak("Trova "+art(TG))});
+}
+function found(){FOUND=TG;holdT=0;L.fanfare();mis()}
+function roomView(){
+  const S=L.state(),room=(S.extra.room)||{};
+  let s=`<svg viewBox="-200 -200 400 400" role="img" aria-label="La Rosa della classe"><rect x="-190" y="-190" width="380" height="380" rx="24" fill="#FDF6EA" stroke="#E0C48A" stroke-width="3"/>`;
+  s+=`<g opacity=".9">${[0,90,180,270].map(a=>{const [tx,ty]=xy(a,60),[lx,ly]=xy(a-90,10),[rx,ry]=xy(a+90,10);return `<path d="M0 0L${f(tx)} ${f(ty)}L${f(lx)} ${f(ly)}Z" fill="#E8D97A"/><path d="M0 0L${f(tx)} ${f(ty)}L${f(rx)} ${f(ry)}Z" fill="#B8A44A"/>`}).join("")}</g>`;
+  ALL.forEach(k=>{const m=MAIN.includes(k),[x,y]=xy(PT[k].a,m?82:80),[wx,wy]=xy(PT[k].a,m?140:142);
+    s+=`<text x="${f(x)}" y="${f(y+7)}" text-anchor="middle" font-size="${m?22:15}" font-weight="700" font-family="Fredoka,sans-serif" fill="${PT[k].c}">${k}</text>`;
+    if(room[k]){const w=room[k].length>16?room[k].slice(0,15)+"…":room[k];s+=`<text x="${f(wx)}" y="${f(wy+6)}" text-anchor="middle" font-size="17" font-family="Patrick Hand,cursive" fill="#1d1d1f">${esc(w)}</text>`}});
+  s+="</svg>";
+  const ts=targets(),miss=ts.filter(k=>!room[k]);
+  $("#room").innerHTML=s+(miss.length?`<p class="hint" style="text-align:center">Ti mancano: ${miss.map(k=>PT[k].n).join(", ")}.</p>`:`<p class="hint" style="text-align:center;font-weight:700">Rosa completa! 🌟</p>`);
+}
+
+/* ---------- Leggi la bussola ---------- */
+let LQ=null;
+const REL={davanti:0,spalle:180,destra:90,sinistra:270},RELT={davanti:"davanti a sé",spalle:"alle spalle",destra:"alla sua destra",sinistra:"alla sua sinistra"};
+function leggiQs(){const n=SHORT()?5:8,out=[];
+  for(let i=0;i<n;i++){const step=SIMPLE()?90:(i<3?90:45);const h=Math.floor(Math.random()*(360/step))*step;
+    const rel=SIMPLE()?"davanti":(i%4===0?"davanti":["spalle","destra","sinistra","davanti"][i%4]);
+    const ans=nearest(h+REL[rel]);out.push({h,rel,ans})}
+  return shuffle(out)}
+function leggi(){
+  const host=$("#leggi");if(!LQ)LQ={qs:leggiQs(),i:0,res:[],ans:null};const n=LQ.qs.length;
+  if(LQ.done){const sc=LQ.res.filter(Boolean).length;host.innerHTML=gfb(sc>=n-1,`${sc} su ${n} ${"★".repeat(sf(sc,n))}${"☆".repeat(3-sf(sc,n))}`,[sc===n?"Sai leggere la bussola come un vero esploratore!":"Ricorda: la lettera sotto il triangolo è dove guardi."])+`<div class="move"><b>Sfida in movimento</b><span>In piedi! La maestra dice dov'è il Nord. Guarda verso l'Est: che cosa hai alla tua destra? Dillo a un compagno.</span></div><div class="row"><button class="btn" type="button" id="la">Gioca ancora</button></div>`;$("#la").onclick=()=>{LQ=null;leggi()};return}
+  const q=LQ.qs[LQ.i],opts=SIMPLE()||q.h%90===0&&REL[q.rel]%90===0&&!(q.h%90)?MAIN:ALL;
+  host.innerHTML=`<div class="two"><div class="cmpw" id="lw">${compassSvg("lcmp")}</div><div>
+    <div class="dots">${LQ.qs.map((x,j)=>`<i class="${LQ.res[j]===true?"ok":LQ.res[j]===false?"ko":j===LQ.i?"now":""}"></i>`).join("")}</div>
+    <p class="cons" data-read>Questa è la bussola di un esploratore. Il triangolo nero è davanti a lui.</p>
+    <p class="ask" data-read>Che cosa c'è <em>${RELT[q.rel]}</em>?</p>
+    <div class="opts">${opts.map(k=>`<button type="button" data-o="${k}" style="--pc:${PT[k].c}">${PT[k].n}</button>`).join("")}</div>
+    ${q.rel!=="davanti"&&!LQ.ans?`<p class="hint">Aiuto: prima trova dove guarda (sotto il triangolo), poi gira come serve.</p>`:""}
+    <div id="lfb"></div>
+    ${LQ.i===Math.floor(n/2)&&!LQ.ans?`<div class="move"><b>Pausa in movimento</b><span>Alzati e fai l'ago della bussola: braccio teso verso il Nord della classe. Gira tutto il corpo, ma il braccio resta fermo!</span></div>`:""}</div></div>`;
+  $("#lcmp .dial").setAttribute("transform",`rotate(${-q.h})`);$$("#lcmp .lb").forEach(g=>g.setAttribute("transform",`rotate(${q.h})`));
+  $$("[data-o]",host).forEach(b=>b.onclick=()=>{if(LQ.ans)return;LQ.ans=b.dataset.o;const ok=LQ.ans===q.ans;LQ.res[LQ.i]=ok;
+    $$("[data-o]",host).forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    const front=nearest(q.h);
+    if(ok)L.ding();else{L.buzz();const S=L.state(),e="Leggi: "+RELT[q.rel];S.err[e]=(S.err[e]||0)+1;L.save()}
+    $("#lfb").innerHTML=gfb(ok,ok?"Esatto!":"Era "+esc(art(q.ans)),[`L'esploratore guarda verso ${esc(art(front))}${q.rel==="davanti"?".":"; "+RELT[q.rel]+" ha "+esc(art(q.ans))+"."}`])+`<div class="row" style="margin-top:10px"><button class="btn" type="button" id="ln">${LQ.i===n-1?"Vedi il risultato":"Avanti →"}</button></div>`;
+    $("#ln").onclick=()=>{if(LQ.i===n-1){LQ.done=true;const sc=LQ.res.filter(Boolean).length,S=L.state(),prev=S.best.leggi,pn=(S.extra.of||{}).leggi||n,gain=Math.max(0,sf(sc,n)-(prev!=null?sf(prev,pn):0));
+      S.rounds.leggi=(S.rounds.leggi||0)+1;if(prev==null||sc/n>=prev/pn){S.best.leggi=sc;S.extra.of=S.extra.of||{};S.extra.of.leggi=n}L.save();if(gain)L.add(gain);else L.checkBadges();if(sc>=n-1)L.fanfare()}else{LQ.i++;LQ.ans=null}leggi()}});
+}
+
+L.init({
+  key:"bussola-v1",col:"bussola",subj:"geo",src:"bussola",title:"La bussola dell'esploratore",
+  tabs:["lezione","bussola","classe","leggi","valuta"],home:"bussola",sets:{},
+  badges:[
+    {id:"ago",n:"Ago testardo",d:"Orienta la bussola: l'ago rosso sopra la N",ok:S=>!!(S.extra||{}).oriented},
+    {id:"quattro",n:"Esploratore dei quattro venti",d:"Trova Nord, Est, Sud e Ovest nella tua classe",ok:S=>{const r=(S.extra||{}).room||{};return MAIN.every(k=>r[k])}},
+    {id:"rosa",n:"Rosa completa",d:"Trova tutti i punti della tua Rosa della classe",ok:S=>{const r=(S.extra||{}).room||{};return targets().every(k=>r[k])}},
+    {id:"lettore",n:"Lettore di bussole",d:"Quasi tutto giusto in «Leggi la bussola»",ok:S=>S.best.leggi!=null&&S.best.leggi>=((S.extra.of||{}).leggi||8)-1},
+    {id:"riflessivo",n:"Esploratore riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
+  ],
+  vq:["🧭 So com'è fatta una bussola e che l'ago indica il Nord.","🔄 So orientare la bussola: l'ago rosso sopra la N.","🏫 So trovare i punti cardinali nella mia classe.","👀 So leggere la bussola: dove guardo, che cosa ho dietro, a destra, a sinistra.","🧲 So spiegare che cosa fa muovere l'ago."],
+  likes:["La bussola vera","La Rosa della classe","Leggi la bussola","Costruire la bussola","La caccia al tesoro"],
+  imprevisti:[["Calamita nascosta!","Per un minuto l'ago impazzisce: si risponde indicando con il braccio invece di parlare."],["Nebbia fitta","Non si vede nulla: si lavora a occhi chiusi, il compagno guida con i punti cardinali."],["Bussola d'oro","La prossima risposta giusta vale due timbri per la squadra."],["Mezzo giro","Tutti fanno mezzo giro: dove guardate adesso? Ditelo in coro."],["Il vento chiama","La maestra dice un punto cardinale: tutti indicano quella direzione."],["Esploratore muto","Si risponde solo con i gesti, senza parlare."]],
+  onEnter:()=>{TG=null;FOUND=null;LQ=null},
+  onLeave:()=>stopLoop(),
+  onRoute:h=>{if(h==="bussola")bussola();else stopLoop();if(h==="classe")roomView();if(h==="leggi")leggi()}
+});
+})();
+</script>
+<script src="land.js?v=1209c"></script>
+<script src="valuta.js?v=1209c"></script>
+</body></html>

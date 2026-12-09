@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1209b">
-<link rel="stylesheet" href="land.css?v=1209b">
+<link rel="stylesheet" href="cuccioli.css?v=1209c">
+<link rel="stylesheet" href="land.css?v=1209c">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--cN:#2F6FDE;--cE:#E0702A;--cS:#D2325F;--cO:#5B3F99}
@@ -200,7 +200,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1209b"></script>
+<script src="cuccioli.js?v=1209c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -248,7 +248,7 @@ function rosa(){
     ${inf?`<div class="info" style="--pc:${inf.c}"><span class="big" data-read>${esc(inf.n)} (${p})</span>${MAIN.includes(p)?`<span class="alt" data-read>detto anche ${esc(inf.alt)}</span>`:`<span class="alt">punto intermedio</span>`}<p data-read>${esc(inf.d)}</p></div>`:`<div class="info" style="--pc:#C2337A"><span class="alt" data-read>Tocca una lettera della Rosa dei venti.</span></div>`}
     <div><p class="eyebrow" style="margin-bottom:6px">Punti scoperti: ${seen} su ${pts.length}</p><div class="got">${pts.map(k=>`<span class="${S.extra.seen[k]?"on":""}">${k}</span>`).join("")}</div></div>
     <div class="tip" data-read>Curiosità: la parola inglese «news» (notizie) è fatta con le iniziali dei punti cardinali in inglese: North, East, West, South. Le notizie arrivano da ogni parte!</div>
-    <div class="row"><button class="btn" type="button" id="rq">🎯 Missione: trova il punto</button></div>
+    <div class="row"><button class="btn" type="button" id="rq">🎯 Missione: trova il punto</button><a class="btn ghost" href="bussola.html">🧭 Usa la bussola vera</a></div>
     ${S.best.rosa!=null?`<p class="hint">Record: ${S.best.rosa} su ${(S.extra.of||{}).rosa||NQ()}</p>`:""}</div></div>`;
   $$("[data-p]",$("#rw")).forEach(g=>g.addEventListener("click",()=>{const k=g.dataset.p;if(!pts.includes(k))return;RSEL=k;const first=!S.extra.seen[k];S.extra.seen[k]=1;L.save();CQ.tone&&CQ.tone([[523+ALL.indexOf(k)*60,.12]]);
     if(CQ.need&&(CQ.need("audio")||CQ.need("caps"))&&CQ.speak)CQ.speak(PT[k].n+(MAIN.includes(k)?", detto anche "+PT[k].alt:"")+". "+PT[k].d);
@@ -433,6 +433,6 @@ L.init({
 });
 })();
 </script>
-<script src="land.js?v=1209b"></script>
-<script src="valuta.js?v=1209b"></script>
+<script src="land.js?v=1209c"></script>
+<script src="valuta.js?v=1209c"></script>
 </body></html>

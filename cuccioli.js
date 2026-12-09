@@ -34,6 +34,7 @@ C.POW=[null,
 C.GAMES=[
   {k:"mille",by:"t1",t:"Missione Mille",s:"mat",href:"mille.html",d:"Costruisci il numero 1000 e conquista stelle."},
   {k:"orientamento",by:"t1",t:"Esploratori del Sole",s:"geo",href:"orientamento.html",d:"L'orientamento: punti di riferimento, la Rosa dei venti, completa le croci dei punti cardinali e orientati con il Sole."},
+  {k:"bussola",by:"t1",t:"La bussola dell'esploratore",s:"geo",href:"bussola.html",d:"Una bussola vera sul tablet: orientala, trova i punti cardinali della classe e scrivi che cosa vedi. Poi allenati a leggere la bussola."},
   {k:"mondo",by:"t1",t:"Io nel mondo",s:"geo",href:"mondo.html",d:"Dai cerchi di casa tua fino al pianeta Terra."},
   {k:"calcolo",by:"t1",t:"Officina dei Calcoli",s:"mat",href:"calcolo.html",d:"Strategie, operazioni in colonna, proprietà e caccia all'errore."},
   {k:"tabelline",by:"t1",t:"L'Arcipelago delle Tabelline",s:"mat",href:"tabelline.html",d:"Nove isole, nove tabelline: conquistale tutte e trova il tesoro."},
@@ -52,7 +53,7 @@ C.GAMES=[
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1209b";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1209c";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
@@ -284,7 +285,7 @@ C.saveSettings=function(patch){
 C.newId=function(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
 
 /* ===== backup: copia di tutti i dati della classe e di tutte le app ===== */
-var BKCOLS=["pupils","meta","alunni","mondo","calcolo","tabelline","materia","stati","metodo","labirinto","suoni","cervello","verifica","geometria","problemi","nuvola","sullelinee","calendario","linee","orientamento"],BKLS="accademia-backup-v1",BKCHUNK=200000,BKKEEP=25,BKEVERY=20*60*1000;
+var BKCOLS=["pupils","meta","alunni","mondo","calcolo","tabelline","materia","stati","metodo","labirinto","suoni","cervello","verifica","geometria","problemi","nuvola","sullelinee","calendario","linee","orientamento","bussola"],BKLS="accademia-backup-v1",BKCHUNK=200000,BKKEEP=25,BKEVERY=20*60*1000;
 C.BK_EVERY_MIN=BKEVERY/60000;C.BK_KEEP=BKKEEP;
 function colDocs(col){
   return new Promise(function(res,rej){
