@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1210f">
+<link rel="stylesheet" href="cuccioli.css?v=1210g">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -462,9 +462,9 @@ details.fold>.fbody{padding:14px 18px 18px}
   <p class="note" id="saveState"></p>
 </div>
 <script src="config.js"></script>
-<script src="registro.js?v=1210f"></script>
-<script src="cuccioli.js?v=1210f"></script>
-<script src="stagioni.js?v=1210f"></script>
+<script src="registro.js?v=1210g"></script>
+<script src="cuccioli.js?v=1210g"></script>
+<script src="stagioni.js?v=1210g"></script>
 <script>
 (function(){
 "use strict";
@@ -841,7 +841,7 @@ function sheetDef(app){
       QLI.forEach(function(q,j){r["q"+(j+1)]=va["q"+(j+1)]||""});r.like=(s.valuta||{}).like||"";r._t=s.ts||0;return r});
     legend=QLI;
   }else if(app==="orientamento"){
-    var QOR=["Punti di riferimento","Luoghi nuovi e passato","Punti cardinali e nomi","Le croci","Orientarsi con il Sole"],GOR=[["rosa","Trova il punto"],["croci","Croci"],["sole","Il Sole ci guida"],["riferimento","Come mi oriento?"],["nomi","Nomi dei punti cardinali"],["vf","Vero o falso"]];
+    var QOR=["Punti di riferimento","Luoghi nuovi e passato","Punti cardinali e nomi","Le croci","Orientarsi con il Sole","Orientarsi con le stelle"],GOR=[["rosa","Trova il punto"],["croci","Croci"],["sole","Il Sole ci guida"],["notte","Dov'è la Polare?"],["cart","Cartellini (pag. 108)"],["riferimento","Come mi oriento?"],["nomi","Nomi dei punti cardinali"],["vf","Vero o falso"]];
     title="Esploratori del Sole";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"seen",h:"Punti scoperti",num:1}].concat(GOR.map(function(g){return {k:"b_"+g[0],h:"Record "+g[1]}})).concat([{k:"giri",h:"Partite giocate",num:1},{k:"badge",h:"Badge",num:1},{k:"errn",h:"Errori fatti",num:1},{k:"errs",h:"Più difficili",wide:1}]).concat(QOR.map(function(q,j){return {k:"q"+(j+1),h:"Autoval. "+(j+1),num:1}})).concat([{k:"like",h:"Preferito"},{k:"last",h:"Ultimo accesso"}]);
     rows=ids.map(function(id){var s=RES.orientamento[id],r={n:P(id).n};if(!s){r._none=1;return r}var b=s.best||{},xt=s.extra||{},of=xt.of||{},rd2=s.rounds||{},e=s.err||{},va=(s.valuta||{}).a||{};
