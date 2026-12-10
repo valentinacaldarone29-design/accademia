@@ -52,7 +52,8 @@ var q=(location.search.match(/[?&]tema=([a-z]+)/)||[])[1];
 var k=(q&&T[q])?q:pick(new Date()),th=T[k];
 function lt(h,f){h=h.replace("#","");var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16);return Math.round(v+(255-v)*f)});return "#"+c.map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("")}
 /* sfondo della pagina chiaro, tema per tema */
-var LB={"autunno": ["#F6CFA6", "#F3E2CC", "#FBF2E6"], "inverno": ["#C9DEF5", "#DDEAF8", "#F1F6FC"], "primavera": ["#F8D3E3", "#D8EEDD", "#F3FAF4"], "estate": ["#BFE7F5", "#DDF2F9", "#FFF8DC"], "halloween": ["#E3CCF0", "#F5DCC4", "#FBF1E8"], "natale": ["#F2C4C4", "#CFE6D5", "#EEF6F0"], "capodanno": ["#D8D2F3", "#E6E3F8", "#F6F4FD"], "befana": ["#DCD4F0", "#EAE5F6", "#FBF6E8"], "carnevale": ["#F1CDEB", "#D9D6F5", "#FFF6D8"], "pasqua": ["#D6EDDD", "#E2E6F7", "#FFF7DA"], "valentino": ["#F7CBDC", "#EED9F1", "#FCF1F5"], "papa": ["#C9DEF5", "#DCE4F5", "#F2F6FC"], "mamma": ["#F6CDE0", "#E8DBF1", "#FCF1F6"]};
+var LB={"autunno": ["#F6CFA6", "#F3E2CC", "#FBF2E6"], "inverno": ["#C9DEF5", "#DDEAF8", "#F1F6FC"], "primavera": ["#F8D3E3", "#D8EEDD", "#F3FAF4"], "estate": ["#BFE7F5", "#DDF2F9", "#FFF8DC"], "halloween": ["#E3CCF0", "#F5DCC4", "#FBF1E8"], "natale": ["#E0464E","#B5202B","#8E1520"], "capodanno": ["#D8D2F3", "#E6E3F8", "#F6F4FD"], "befana": ["#DCD4F0", "#EAE5F6", "#FBF6E8"], "carnevale": ["#F1CDEB", "#D9D6F5", "#FFF6D8"], "pasqua": ["#D6EDDD", "#E2E6F7", "#FFF7DA"], "valentino": ["#F7CBDC", "#EED9F1", "#FCF1F5"], "papa": ["#C9DEF5", "#DCE4F5", "#F2F6FC"], "mamma": ["#F6CDE0", "#E8DBF1", "#FCF1F6"]};
+var DARK={natale:1};
 var PB=LB[k]||[lt(th.bg[0],.6),lt(th.bg[1],.7),lt(th.bg[2],.8)];
 document.documentElement.classList.add("th-"+k);
 
@@ -60,10 +61,10 @@ var css=
 "html.th-"+k+" body{background:radial-gradient(ellipse 85% 55% at 50% -10%,"+PB[0]+" 0%,rgba(0,0,0,0) 72%),radial-gradient(ellipse 60% 40% at 100% 100%,"+PB[1]+" 0%,rgba(0,0,0,0) 70%),linear-gradient("+PB[1]+","+PB[2]+")!important;background-attachment:scroll!important}"+
 "html.th-"+k+"{background:"+PB[2]+"!important}"+
 "html.th-"+k+" .top h1{filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(0,0,0,.25))}"+
-"html.th-"+k+" .top .eyebrow{color:#4B2E8F;text-shadow:none}"+
-"html.th-"+k+" .hello b,html.th-"+k+" .tbar b,html.th-"+k+" .back{color:#4B2E8F!important;text-shadow:none!important}"+
+(DARK[k]?"html.th-"+k+" .top .eyebrow{color:#FFE9B0}":"html.th-"+k+" .top .eyebrow{color:#4B2E8F;text-shadow:none}"+
+"html.th-"+k+" .hello b,html.th-"+k+" .tbar b,html.th-"+k+" .back{color:#4B2E8F!important;text-shadow:none!important}")+
 "html.th-"+k+" body::before,html.th-"+k+" body::after{display:none}"+
-"#sfx i{text-shadow:0 1px 2px rgba(0,0,0,.25)}"+
+"#sfx i{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}"+
 ".wrap{position:relative;z-index:1}"+
 "#sfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}"+
 "#sfx i{position:absolute;top:-8vh;font-style:normal;line-height:1;opacity:.85;will-change:transform;animation:sfx-fall linear infinite}"+
@@ -94,7 +95,7 @@ function build(){
     h+='<i style="left:'+left+'%;font-size:'+sz+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:'+del.toFixed(1)+'s;'+pos+'">'+th.fx[i%th.fx.length]+'</i>';
   }
   fx.innerHTML=h;document.body.insertBefore(fx,document.body.firstChild);
-  if(th.lights){var L=document.createElement("div");L.className="slights";L.setAttribute("aria-hidden","true");var lc=["#FF4D4D","#FFD23F","#3BCE6C","#4DA3FF"],lh="";for(var j=0;j<Math.min(16,Math.round(innerWidth/80));j++)lh+='<b style="color:'+lc[j%4]+';background:'+lc[j%4]+';animation-delay:'+(j%4*.4)+'s"></b>';L.innerHTML=lh;document.body.insertBefore(L,fx)}
+  if(th.lights){var L=document.createElement("div");L.className="slights";L.setAttribute("aria-hidden","true");var lc=DARK[k]?["#FFFFFF","#FFD23F","#3BCE6C","#4DA3FF"]:["#FF4D4D","#FFD23F","#3BCE6C","#4DA3FF"],lh="";for(var j=0;j<Math.min(16,Math.round(innerWidth/80));j++)lh+='<b style="color:'+lc[j%4]+';background:'+lc[j%4]+';animation-delay:'+(j%4*.4)+'s"></b>';L.innerHTML=lh;document.body.insertBefore(L,fx)}
   var eb=document.querySelector(".top .brand .eyebrow");
   if(eb){var g=document.createElement("div");g.className="sgreet";g.innerHTML='<span aria-hidden="true">'+th.e+'</span>'+th.n;eb.parentNode.appendChild(g)}
 }
