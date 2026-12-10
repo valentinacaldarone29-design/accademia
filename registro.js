@@ -7,7 +7,7 @@
   var URL_ = window.REGISTRO_URL;
   if (!URL_ || (window.claude && window.claude.use)) return;
 
-  var AK = "registro-auth", POLL = 25000;
+  var AK = "registro-auth", POLL = 45000;
   var cache = {}, watch = {}, listeners = [], rev = 0, pending = {}, flushT = null, pollT = null, waiters = [];
 
   function readAuth() {
