@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1209d">
-<link rel="stylesheet" href="land.css?v=1209d">
+<link rel="stylesheet" href="cuccioli.css?v=1210a">
+<link rel="stylesheet" href="land.css?v=1210a">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -15,8 +15,11 @@
 @media(min-width:900px){.xwrap{grid-template-columns:minmax(260px,380px) minmax(0,1fr);align-items:start}}
 .xs{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;margin:0 auto;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1d3b6e 0%,#3f6fb0 55%,#dfeaf7 56%,#ffffff 100%);box-shadow:0 6px 0 #c9d6ea}
 .xs>*{position:absolute}
+.xs .flake,.xs .xsp,.xs .xaura,.xs .lights{will-change:transform,opacity}
+.xs:not(.run) *{animation-play-state:paused!important}
+.xs.still *{animation:none!important}
 .xs .xav{left:10%;top:9%;width:80%;z-index:3}
-.xs .xfig{left:50%;bottom:5%;height:80%;width:auto;transform:translateX(-50%);z-index:3;transition:filter .6s,height .6s}
+.xs .xfig{left:50%;bottom:5%;height:80%;width:auto;transform:translateX(-50%);z-index:3}
 .xs .xq{left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;font:700 15cqw/1 var(--font-display);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 .xs .xaura{left:25%;top:14%;width:50%;height:80%;border-radius:50%;z-index:2;background:radial-gradient(closest-side,rgba(255,236,150,.85),rgba(255,236,150,0));animation:xpulse 3s ease-in-out infinite}
 .xs .xaura.big{left:18%;width:64%;background:radial-gradient(closest-side,rgba(255,215,90,.95),rgba(255,215,90,0))}
@@ -24,7 +27,7 @@
 @keyframes xpulse{0%,100%{opacity:.75}50%{opacity:1}}
 @keyframes xtw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.2);opacity:1}}
 @media (prefers-reduced-motion:reduce){.xs .xaura,.xs .xsp{animation:none}}
-.xs .em{line-height:1;z-index:4;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.xs .em{line-height:1;z-index:4;text-shadow:0 2px 2px rgba(0,0,0,.2)}
 .xs .glow{inset:8% 10% 4%;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.75),rgba(255,215,90,0) 65%);z-index:1}
 .xs .frame{inset:0;border-radius:26px;border:10px solid #1f6b45;box-shadow:inset 0 0 0 3px #f2b632;z-index:6;pointer-events:none}
 .xs .berry{width:5%;height:5%;border-radius:50%;background:#d2325f;z-index:7;border:2px solid #fff}
@@ -33,9 +36,8 @@
 .xs .flake{color:#fff;z-index:2;animation:xfall linear infinite;opacity:.9}
 @keyframes xfall{from{transform:translateY(-20%)}to{transform:translateY(560%)}}
 @keyframes xbulb{0%,100%{opacity:1}50%{opacity:.35}}
-.xs .lights circle{animation:xbulb 1.6s ease-in-out infinite}
-.xs .lights circle:nth-child(odd){animation-delay:.8s}
-@media (prefers-reduced-motion:reduce){.xs .flake,.xs .lights circle{animation:none}}
+.xs .lights{animation:xbulb 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.xs .flake,.xs .lights{animation:none}}
 .xstage{text-align:center;display:grid;gap:4px}
 .xstage b{font:700 24px/1.15 var(--font-display);color:var(--xr)}
 .xbar{height:14px;border-radius:99px;background:var(--surface2);overflow:hidden}
@@ -213,7 +215,7 @@
 
 <script src="config.js"></script>
 <script src="registro.js"></script>
-<script src="cuccioli.js?v=1209d"></script>
+<script src="cuccioli.js?v=1210a"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -298,10 +300,13 @@ function placeHats(root){
       hat.style.width=(w/R.width*100)+"%";hat.style.left=((hx-w*.46)/R.width*100)+"%";hat.style.top=((ht-w*.33)/R.width*100)+"%";hat.style.visibility="visible"};
     if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})});
 }
-function scene(p,n){
-  let h=`<div class="xs" style="container-type:inline-size">`;
+/* le animazioni partono solo quando la scena è sullo schermo */
+const VIS=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("run",e.isIntersecting)),{threshold:.05}):null;
+function runVis(root){const xs=root&&root.querySelector(".xs");if(!xs)return;if(VIS)VIS.observe(xs);else xs.classList.add("run")}
+function scene(p,n,still){
+  let h=`<div class="xs${still?" still":""}" style="container-type:inline-size">`;
   if(n>=15)h+=`<div class="glow"></div>`;
-  if(n>=1)for(let i=0;i<14;i++)h+=`<span class="flake" style="left:${(i*7.3+3)%97}%;top:-6%;font-size:${3+i%3*1.5}cqw;animation-duration:${6+i%5*1.7}s;animation-delay:-${(i*1.3)%8}s" aria-hidden="true">❄</span>`;
+  if(n>=1&&!still)for(let i=0;i<8;i++)h+=`<span class="flake" style="left:${(i*12.1+4)%96}%;top:-6%;font-size:${3+i%3*1.5}cqw;animation-duration:${6+i%5*1.7}s;animation-delay:-${(i*1.3)%8}s" aria-hidden="true">❄</span>`;
   if(n>=7)h+=em("⭐",6,5,12);
   if(n>=12)h+=em("🛷",3,21,11,"transform:rotate(-8deg)");
   if(n>=13)h+=em("🎆",76,3,15)+em("🎇",30,2,10);
@@ -314,9 +319,9 @@ function scene(p,n){
     /* la figura cresce come l'avatar dell'Accademia: ombra → grigio → colori → scintille → aura dorata */
     const flt=n===0?"brightness(0) opacity(.32)":n<=2?"grayscale(1)":n===3?"grayscale(.45)":"none",ht=(70+Math.min(n,15)*.9).toFixed(1);
     if(n>=8)h+=`<div class="xaura${n>=12?" big":""}"></div>`;
-    h+=`<img class="xfig" src="${CQ.base||""}img/${p.sp}-xmas.webp?v=2" alt="" draggable="false" style="height:${ht}%;filter:${flt}${n>=3?" drop-shadow(0 4px 4px rgba(0,0,0,.25))":""}">`;
+    h+=`<img class="xfig" decoding="async"${still?' loading="lazy"':""} src="${CQ.base||""}img/${p.sp}-xmas.webp?v=2" alt="" draggable="false" style="height:${ht}%;filter:${flt}">`;
     if(n===0)h+=`<span class="xq" aria-hidden="true">?</span>`;
-    if(n>=5)for(let i=0;i<(n>=10?8:5);i++)h+=`<span class="xsp" style="left:${[34,64,30,68,50,40,60,47][i]}%;top:${[30,36,58,62,22,76,80,48][i]}%;animation-delay:${(i*.37).toFixed(2)}s" aria-hidden="true"></span>`;
+    if(n>=5&&!still)for(let i=0;i<(n>=10?6:4);i++)h+=`<span class="xsp" style="left:${[34,64,30,68,50,40,60,47][i]}%;top:${[30,36,58,62,22,76,80,48][i]}%;animation-delay:${(i*.37).toFixed(2)}s" aria-hidden="true"></span>`;
   }
   else h+=`<div class="xav">${p?CQ.avatar(p,{subj:null,medals:false,powers:false}):""}</div>`;
   if(n>=2&&p&&!XM)h+=HAT;
@@ -337,7 +342,7 @@ function stageHTML(n){
 /* ---------- il calendario ---------- */
 function renderCal(){
   const p=pupil(),n=nDone(),c=isT()?TD:C0(),t=today();
-  $("#scene").innerHTML=scene(p,n);placeHats($("#scene"));$("#stage").innerHTML=stageHTML(n);
+  $("#scene").innerHTML=scene(p,n);runVis($("#scene"));placeHats($("#scene"));$("#stage").innerHTML=stageHTML(n);
   const first=dateOf(DAYS[0].d);
   $("#cal-msg").innerHTML=isT()?`<div class="fb info"><b>Prova della maestra</b><ul><li>Apri le caselle e tocca «Ho finito» o completa i giochi: vedrai l'avatar${p?" di "+esc(p.n):""} evolversi. Niente viene salvato.</li></ul><div class="row" style="margin-top:8px">${Object.keys(CQ.pupils||{}).length>1?`<label for="tp">Avatar di</label><select id="tp" style="min-height:40px;border-radius:10px">${(CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils)).map(id=>`<option value="${esc(id)}"${p&&CQ.pupils[id]===p?" selected":""}>${esc(CQ.pupils[id].n)}</option>`).join("")}</select>`:""}<button class="btn ghost" type="button" id="treset">↺ Ricomincia la prova</button><button class="btn ghost" type="button" id="tall">Completa tutto</button></div></div>`:!isT()&&t<first?L.fb("info",`Il calendario si apre il 23 dicembre.`,[`Mancano ${Math.round((first-t)/864e5)} giorni. Intanto guarda le caselle: si aprono una al giorno!`]):"";
   $("#doors").innerHTML=DAYS.map(x=>{const dt=dateOf(x.d),op=open(x.d),dn=!!c.done[x.d],td=dt.getTime()===t.getTime();
@@ -466,7 +471,7 @@ async function classUI(){
   if(!ids.length){host.innerHTML='<span class="hint">Non ci sono ancora alunni.</span>';return}
   const tot=ids.reduce((a,id)=>a+doneOf(id),0),started=ids.filter(id=>doneOf(id)>0).length;
   $("#cl-sum").textContent=`${started} bambini su ${ids.length} hanno iniziato · ${tot} caselle completate in tutto`;
-  host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],n=doneOf(id);return `<button type="button" class="clc" data-pid="${esc(id)}">${scene(p,n)}<b>${esc(p.n)}</b><small>${n} su 15 · ${esc(ST[n])}</small><div class="xbar" aria-hidden="true"><i style="width:${n/15*100}%"></i></div><small>${esc(lastOf(id))}</small></button>`}).join("");
+  host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],n=doneOf(id);return `<button type="button" class="clc" data-pid="${esc(id)}">${scene(p,n,1)}<b>${esc(p.n)}</b><small>${n} su 15 · ${esc(ST[n])}</small><div class="xbar" aria-hidden="true"><i style="width:${n/15*100}%"></i></div><small>${esc(lastOf(id))}</small></button>`}).join("");
   placeHats(host);
   $$("[data-pid]",host).forEach(b=>b.addEventListener("click",()=>{PREVID=b.dataset.pid;PREV=doneOf(PREVID);prevUI();$("#prev-panel").scrollIntoView({behavior:"smooth",block:"start"})}));
 }
@@ -475,7 +480,7 @@ function prevUI(){
   if(!PREVID||!CQ.pupils[PREVID])PREVID=ids[0]||null;
   sel.innerHTML=ids.map(id=>`<option value="${esc(id)}"${id===PREVID?" selected":""}>${esc(CQ.pupils[id].n)}${ALLC?` (${doneOf(id)} su 15)`:""}</option>`).join("");
   const r=$("#prev-n");r.value=PREV;
-  const upd=()=>{PREV=+r.value;$("#prev-v").textContent=PREV;$("#prev-scene").innerHTML=scene(PREVID?CQ.pupils[PREVID]:null,PREV);placeHats($("#prev-scene"));$("#prev-name").innerHTML=stageHTML(PREV)};
+  const upd=()=>{PREV=+r.value;$("#prev-v").textContent=PREV;$("#prev-scene").innerHTML=scene(PREVID?CQ.pupils[PREVID]:null,PREV);runVis($("#prev-scene"));placeHats($("#prev-scene"));$("#prev-name").innerHTML=stageHTML(PREV)};
   r.oninput=()=>{stopPlay();upd()};
   sel.onchange=()=>{stopPlay();PREVID=sel.value;PREV=ALLC?doneOf(PREVID):PREV;r.value=PREV;upd()};
   $("#prev-play").onclick=()=>{if(PLAY){stopPlay();return}const end=ALLC&&PREVID&&doneOf(PREVID)?doneOf(PREVID):15;PREV=0;r.value=0;upd();$("#prev-play").textContent="⏸ Ferma";
@@ -511,6 +516,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1209d"></script>
-<script src="valuta.js?v=1209d"></script>
+<script src="land.js?v=1210a"></script>
+<script src="valuta.js?v=1210a"></script>
 </body></html>
