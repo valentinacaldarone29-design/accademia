@@ -24,7 +24,7 @@ var T={
 };
 
 /* sfondo del riquadro di benvenuto e messaggio, tema per tema */
-var WEL={"autunno": {"hb": ["#C88459", "#7D665A"], "t": "Benvenuto nell'Accademia d'autunno!", "p": "Cadono le foglie e cresce la magia."}, "inverno": {"hb": ["#6999CE", "#5A6982"], "t": "Brrr, che freddo all'Accademia!", "p": "Fuori fa freddo, ma qui dentro la magia ti scalda."}, "primavera": {"hb": ["#76B78F", "#667D97"], "t": "È primavera all'Accademia!", "p": "Tutto fiorisce, anche i tuoi talenti."}, "estate": {"hb": ["#5DB7D4", "#5C849C"], "t": "Che sole all'Accademia!", "p": "Il sole splende sui tuoi talenti."}, "halloween": {"hb": ["#9765B0", "#665470"], "t": "Dolcetto o scherzetto?", "p": "Zucche e pipistrelli sono arrivati all'Accademia."}, "natale": {"hb": ["#4FAE7C", "#22704A"], "t": "Buon Natale, piccoli maghi!", "p": "L'Accademia si è vestita a festa: ti aspettano il calendario delle feste e tante sorprese."}, "capodanno": {"hb": ["#7265B5", "#4F4F6A"], "t": "Buon anno nuovo!", "p": "Un anno nuovo pieno di magia e di talenti da scoprire."}, "befana": {"hb": ["#7265A4", "#5D5B75"], "t": "È arrivata la Befana!", "p": "Speriamo che nella tua calza ci siano tanti dolci e niente carbone."}, "carnevale": {"hb": ["#B565C8", "#69669F"], "t": "Buon Carnevale!", "p": "Coriandoli e maschere: a Carnevale ogni scherzo vale!"}, "pasqua": {"hb": ["#82B79A", "#7D8CB6"], "t": "Buona Pasqua!", "p": "Uova, pulcini e fiori colorati: è festa all'Accademia."}, "valentino": {"hb": ["#CF6E97", "#7D5D88"], "t": "Buon San Valentino!", "p": "Oggi festeggiamo l'amicizia: regala un sorriso a un compagno."}, "papa": {"hb": ["#6999CE", "#606A88"], "t": "Auguri a tutti i papà!", "p": "Oggi è la festa del papà: prepariamo una sorpresa speciale."}, "mamma": {"hb": ["#CF7EA4", "#746688"], "t": "Auguri a tutte le mamme!", "p": "Oggi è la festa della mamma: un abbraccio grande grande."}};
+var WEL={"autunno": {"hb": ["#B8612A", "#4A2A1A"], "t": "Benvenuto nell'Accademia d'autunno!", "p": "Cadono le foglie e cresce la magia."}, "inverno": {"hb": ["#3F7CC0", "#1A2F52"], "t": "Brrr, che freddo all'Accademia!", "p": "Fuori fa freddo, ma qui dentro la magia ti scalda."}, "primavera": {"hb": ["#4FA36F", "#2A4A6E"], "t": "È primavera all'Accademia!", "p": "Tutto fiorisce, anche i tuoi talenti."}, "estate": {"hb": ["#2FA3C8", "#1D5476"], "t": "Che sole all'Accademia!", "p": "Il sole splende sui tuoi talenti."}, "halloween": {"hb": ["#7A3A9A", "#2A1238"], "t": "Dolcetto o scherzetto?", "p": "Zucche e pipistrelli sono arrivati all'Accademia."}, "natale": {"hb": ["#1E6B47", "#0B2E1E"], "t": "Buon Natale, piccoli maghi!", "p": "L'Accademia si è vestita a festa: ti aspettano il calendario delle feste e tante sorprese."}, "capodanno": {"hb": ["#4A3AA0", "#0B0B30"], "t": "Buon anno nuovo!", "p": "Un anno nuovo pieno di magia e di talenti da scoprire."}, "befana": {"hb": ["#4A3A8A", "#1E1B40"], "t": "È arrivata la Befana!", "p": "Speriamo che nella tua calza ci siano tanti dolci e niente carbone."}, "carnevale": {"hb": ["#A03AB8", "#2E2A7A"], "t": "Buon Carnevale!", "p": "Coriandoli e maschere: a Carnevale ogni scherzo vale!"}, "pasqua": {"hb": ["#5FA37E", "#4A5F9A"], "t": "Buona Pasqua!", "p": "Uova, pulcini e fiori colorati: è festa all'Accademia."}, "valentino": {"hb": ["#C2457A", "#4A1E5A"], "t": "Buon San Valentino!", "p": "Oggi festeggiamo l'amicizia: regala un sorriso a un compagno."}, "papa": {"hb": ["#3F7CC0", "#22305A"], "t": "Auguri a tutti i papà!", "p": "Oggi è la festa del papà: prepariamo una sorpresa speciale."}, "mamma": {"hb": ["#C25A8A", "#3E2A5A"], "t": "Auguri a tutte le mamme!", "p": "Oggi è la festa della mamma: un abbraccio grande grande."}};
 var SNOW={natale:1,inverno:1,capodanno:1,befana:1};
 
 function pick(now){
@@ -50,11 +50,20 @@ function pick(now){
 
 var q=(location.search.match(/[?&]tema=([a-z]+)/)||[])[1];
 var k=(q&&T[q])?q:pick(new Date()),th=T[k];
+function lt(h,f){h=h.replace("#","");var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16);return Math.round(v+(255-v)*f)});return "#"+c.map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("")}
+/* sfondo della pagina chiaro, tema per tema */
+var LB={"autunno": ["#F6CFA6", "#F3E2CC", "#FBF2E6"], "inverno": ["#C9DEF5", "#DDEAF8", "#F1F6FC"], "primavera": ["#F8D3E3", "#D8EEDD", "#F3FAF4"], "estate": ["#BFE7F5", "#DDF2F9", "#FFF8DC"], "halloween": ["#E3CCF0", "#F5DCC4", "#FBF1E8"], "natale": ["#F2C4C4", "#CFE6D5", "#EEF6F0"], "capodanno": ["#D8D2F3", "#E6E3F8", "#F6F4FD"], "befana": ["#DCD4F0", "#EAE5F6", "#FBF6E8"], "carnevale": ["#F1CDEB", "#D9D6F5", "#FFF6D8"], "pasqua": ["#D6EDDD", "#E2E6F7", "#FFF7DA"], "valentino": ["#F7CBDC", "#EED9F1", "#FCF1F5"], "papa": ["#C9DEF5", "#DCE4F5", "#F2F6FC"], "mamma": ["#F6CDE0", "#E8DBF1", "#FCF1F6"]};
+var PB=LB[k]||[lt(th.bg[0],.6),lt(th.bg[1],.7),lt(th.bg[2],.8)];
 document.documentElement.classList.add("th-"+k);
 
 var css=
-"html.th-"+k+" body{background:radial-gradient(ellipse 85% 55% at 50% -10%,"+th.bg[0]+" 0%,rgba(0,0,0,0) 72%),radial-gradient(ellipse 60% 40% at 100% 100%,"+th.bg[1]+" 0%,rgba(0,0,0,0) 70%),linear-gradient("+th.bg[1]+","+th.bg[2]+")!important;background-attachment:scroll!important}"+
-"html.th-"+k+"{background:"+th.bg[2]+"!important}"+
+"html.th-"+k+" body{background:radial-gradient(ellipse 85% 55% at 50% -10%,"+PB[0]+" 0%,rgba(0,0,0,0) 72%),radial-gradient(ellipse 60% 40% at 100% 100%,"+PB[1]+" 0%,rgba(0,0,0,0) 70%),linear-gradient("+PB[1]+","+PB[2]+")!important;background-attachment:scroll!important}"+
+"html.th-"+k+"{background:"+PB[2]+"!important}"+
+"html.th-"+k+" .top h1{filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(0,0,0,.25))}"+
+"html.th-"+k+" .top .eyebrow{color:#4B2E8F;text-shadow:none}"+
+"html.th-"+k+" .hello b,html.th-"+k+" .tbar b,html.th-"+k+" .back{color:#4B2E8F!important;text-shadow:none!important}"+
+"html.th-"+k+" body::before,html.th-"+k+" body::after{display:none}"+
+"#sfx i{text-shadow:0 1px 2px rgba(0,0,0,.25)}"+
 ".wrap{position:relative;z-index:1}"+
 "#sfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}"+
 "#sfx i{position:absolute;top:-8vh;font-style:normal;line-height:1;opacity:.85;will-change:transform;animation:sfx-fall linear infinite}"+
