@@ -23,6 +23,10 @@ var T={
   mamma:    {n:"Auguri a tutte le mamme!",e:"💐",fx:["🌹","💐","💗","🌷","💖"],dir:"up",bg:["#8A3F6A","#3E2A5A","#1C1430"],sky:"#FFC7DD"}
 };
 
+/* sfondo del riquadro di benvenuto e messaggio, tema per tema */
+var WEL={"autunno": {"hb": ["#B8612A", "#4A2A1A"], "t": "Benvenuto nell'Accademia d'autunno!", "p": "Cadono le foglie e cresce la magia."}, "inverno": {"hb": ["#3F7CC0", "#1A2F52"], "t": "Brrr, che freddo all'Accademia!", "p": "Fuori fa freddo, ma qui dentro la magia ti scalda."}, "primavera": {"hb": ["#4FA36F", "#2A4A6E"], "t": "È primavera all'Accademia!", "p": "Tutto fiorisce, anche i tuoi talenti."}, "estate": {"hb": ["#2FA3C8", "#1D5476"], "t": "Che sole all'Accademia!", "p": "Il sole splende sui tuoi talenti."}, "halloween": {"hb": ["#7A3A9A", "#2A1238"], "t": "Dolcetto o scherzetto?", "p": "Zucche e pipistrelli sono arrivati all'Accademia."}, "natale": {"hb": ["#1E6B47", "#0B2E1E"], "t": "Buon Natale, piccoli maghi!", "p": "L'Accademia si è vestita a festa: ti aspettano il calendario delle feste e tante sorprese."}, "capodanno": {"hb": ["#4A3AA0", "#0B0B30"], "t": "Buon anno nuovo!", "p": "Un anno nuovo pieno di magia e di talenti da scoprire."}, "befana": {"hb": ["#4A3A8A", "#1E1B40"], "t": "È arrivata la Befana!", "p": "Speriamo che nella tua calza ci siano tanti dolci e niente carbone."}, "carnevale": {"hb": ["#A03AB8", "#2E2A7A"], "t": "Buon Carnevale!", "p": "Coriandoli e maschere: a Carnevale ogni scherzo vale!"}, "pasqua": {"hb": ["#5FA37E", "#4A5F9A"], "t": "Buona Pasqua!", "p": "Uova, pulcini e fiori colorati: è festa all'Accademia."}, "valentino": {"hb": ["#C2457A", "#4A1E5A"], "t": "Buon San Valentino!", "p": "Oggi festeggiamo l'amicizia: regala un sorriso a un compagno."}, "papa": {"hb": ["#3F7CC0", "#22305A"], "t": "Auguri a tutti i papà!", "p": "Oggi è la festa del papà: prepariamo una sorpresa speciale."}, "mamma": {"hb": ["#C25A8A", "#3E2A5A"], "t": "Auguri a tutte le mamme!", "p": "Oggi è la festa della mamma: un abbraccio grande grande."}};
+var SNOW={natale:1,inverno:1,capodanno:1,befana:1};
+
 function pick(now){
   var t=day(now),y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(),E=easter(y);
   var D=function(mm,dd){return new Date(y,mm-1,dd)};
@@ -64,6 +68,9 @@ var css=
 ".slights:before{content:'';position:absolute;left:0;right:0;top:6px;height:2px;background:#2B3A2B}"+
 "@keyframes sl-blink{from{opacity:.35}to{opacity:1}}"+
 "@media (prefers-reduced-motion:reduce){#sfx i{animation:none!important;top:auto}#sfx i{bottom:auto}.slights b{animation:none}}";
+var wl=WEL[k]||{};
+if(wl.hb)css+="html.th-"+k+" .hero{background:radial-gradient(circle at 88% 18%,rgba(255,230,150,.35),rgba(255,230,150,0) 38%),radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 75% 40%,#fff,transparent),linear-gradient(135deg,"+wl.hb[0]+" 0%,"+wl.hb[1]+" 100%)!important}";
+if(SNOW[k])css+="html.th-"+k+" .welcome::before{content:'';position:absolute;left:-6%;right:-6%;bottom:-22px;height:60px;background:linear-gradient(#FFFFFF,#DCE8F7);border-radius:50% 50% 0 0/100% 100% 0 0;z-index:1;opacity:.95;pointer-events:none}";
 var st=document.createElement("style");st.id="stagioni";st.textContent=css;document.head.appendChild(st);
 
 function build(){
@@ -82,5 +89,5 @@ function build(){
   if(eb){var g=document.createElement("div");g.className="sgreet";g.innerHTML='<span aria-hidden="true">'+th.e+'</span>'+th.n;eb.parentNode.appendChild(g)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
-window.Stagioni={tema:k,temi:Object.keys(T),scegli:pick};
+window.Stagioni={tema:k,temi:Object.keys(T),scegli:pick,benvenuto:WEL[k]||null};
 })();
