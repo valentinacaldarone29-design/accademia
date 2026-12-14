@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1214f">
+<link rel="stylesheet" href="cuccioli.css?v=1214g">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -462,9 +462,9 @@ details.fold>.fbody{padding:14px 18px 18px}
   <p class="note" id="saveState"></p>
 </div>
 <script src="config.js"></script>
-<script src="registro.js?v=1214f"></script>
-<script src="cuccioli.js?v=1214f"></script>
-<script src="stagioni.js?v=1214f"></script>
+<script src="registro.js?v=1214g"></script>
+<script src="cuccioli.js?v=1214g"></script>
+<script src="stagioni.js?v=1214g"></script>
 <script>
 (function(){
 "use strict";
@@ -823,10 +823,11 @@ function sheetDef(app){
     var QCA=["Ogni giorno","Ordine sul quaderno","Matematica da solo","Disegni e attività","Giochi delle feste"];
     title="Il calendario delle feste";
     cols=[{k:"n",h:"Alunno"},{k:"stelle",h:"Stelle",num:1},{k:"tot",h:"Caselle (su 15)",num:1}].concat(CDAYS.map(function(d){var p=d.split("-");return {k:"d"+d,h:(+p[1])+"/"+(+p[0])}}))
-      .concat([{k:"diff",h:"Caselle difficili"}]).concat(QCA.map(function(q,j){return {k:"q"+(j+1),h:"Autoval. "+(j+1),num:1}})).concat([{k:"like",h:"Preferito"},{k:"last",h:"Ultimo accesso"}]);
+      .concat([{k:"diff",h:"Caselle difficili"},{k:"stor",h:"Storie Rodari (su 4)",num:1},{k:"fin",h:"Finali scelti"}]).concat(QCA.map(function(q,j){return {k:"q"+(j+1),h:"Autoval. "+(j+1),num:1}})).concat([{k:"like",h:"Preferito"},{k:"last",h:"Ultimo accesso"}]);
     rows=ids.map(function(id){var s=RES.calendario[id],r={n:P(id).n};if(!s){r._none=1;return r}var c=(s.extra||{}).cal||{},dn=c.done||{},fc=c.face||{},va=(s.valuta||{}).a||{};
       r.stelle=s.stars||0;r.tot=Object.keys(dn).length;CDAYS.forEach(function(d){r["d"+d]=dn[d]?"✓"+(fc[d]?" "+FACE[fc[d]]:""):""});
       r.diff=CDAYS.filter(function(d){return fc[d]==="aiuto"}).map(function(d){var p=d.split("-");return (+p[1])+"/"+(+p[0])}).join(", ");
+      var lt=c.lett||{};r.stor=Object.keys(lt).filter(function(d){return lt[d]&&lt[d].ok}).length;r.fin=Object.keys(lt).filter(function(d){return lt[d]&&lt[d].f}).map(function(d){var p=d.split("-");return (+p[1])+"/"+(+p[0])+": "+lt[d].f+"°"}).join(", ");
       QCA.forEach(function(q,j){r["q"+(j+1)]=va["q"+(j+1)]||""});r.like=(s.valuta||{}).like||"";r.last=fmtDate(s.ts);r._t=s.ts||0;return r});
     legend=QCA;
   }else if(app==="linee"){
