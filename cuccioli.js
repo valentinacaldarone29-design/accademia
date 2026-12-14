@@ -51,9 +51,12 @@ C.GAMES=[
   {k:"calendario",by:"t1",shared:1,t:"Il calendario delle feste",s:"mat",href:"calendario.html",d:"Dal 23 dicembre al 6 gennaio: ogni giorno una casella con un esercizio da fare sul quaderno o un gioco delle feste, e l'avatar natalizio che cresce."},
   {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
-  {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
+  {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."},
+  /* app d'italiano della maestra Chiara (siti esterni): visibili in tutte e due le versioni dell'Accademia */
+  {k:"ita-crucipuzzle",byName:"Chiara",ext:true,t:"Crucipuzzle",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/crucipuzzlesalva/",d:"Inventa tu un crucipuzzle."},
+  {k:"ita-schiaccianoci",byName:"Chiara",ext:true,t:"Il laboratorio dello Schiaccianoci",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/schiaccianoci/",d:"Lettura e grammatica."},
 ];
-C.BUILD="1214c";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1214d";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
@@ -804,8 +807,11 @@ C.simplePath=function(){
   apply();setInterval(apply,700);C.on(apply);
 };
 C.allGames=function(){
-  var links=(C.settings.links||[]).map(function(l){return {k:l.id,by:l.by,t:l.t,s:l.s,href:l.href,d:l.d||"",ext:true}});
-  return C.GAMES.concat(links);
+  var tt=(C.teachers&&C.teachers())||[],built={};
+  var games=C.GAMES.map(function(g){if(!g.byName)return g;built[g.href]=1;var t=tt.filter(function(x){return (x.n||"").toLowerCase()===g.byName.toLowerCase()})[0];return Object.assign({},g,{by:t?t.id:"t1"})});
+  /* i collegamenti aggiunti dalle maestre; se un'app è già nell'elenco fisso non la ripeto */
+  var links=(C.settings.links||[]).filter(function(l){return !built[l.href]}).map(function(l){return {k:l.id,by:l.by,t:l.t,s:l.s,href:l.href,d:l.d||"",ext:true}});
+  return games.concat(links);
 };
 /* app disattivate dalla maestra: spariscono dalla pagina dei bambini e non si aprono senza PIN */
 C.isOff=function(k){return !!(C.settings.off||{})[k]};
