@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1214k">
-<link rel="stylesheet" href="land.css?v=1214k">
+<link rel="stylesheet" href="cuccioli.css?v=1214l">
+<link rel="stylesheet" href="land.css?v=1214l">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -111,6 +111,20 @@
 @keyframes xboom{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:scale(1.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sky span{animation:none}}
 .sock{width:min(200px,50vw)}
+.lens{width:min(300px,78vw);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;margin:0 auto;background:radial-gradient(circle at 35% 30%,#fff,#e8f1ff 70%);border:12px solid var(--xo);box-shadow:0 0 0 5px #8a6a10,0 12px 28px rgba(0,0,0,.25)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.45),transparent 28%);pointer-events:none}
+.lens .zp{position:absolute;inset:0;display:grid;place-items:center;font-size:min(220px,57vw);line-height:1;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.zlv{display:flex;gap:8px;justify-content:center;font-size:15px}.zlv span{padding:3px 10px;border-radius:99px;background:#eef3f7}.zlv span.on{background:var(--xo);font-weight:700}
+.bomb{width:min(220px,60vw);height:auto;display:block;margin:0 auto}
+.bomb.lit{animation:shake .5s ease-in-out infinite}
+.bomb .sp{transform-box:fill-box;transform-origin:center;animation:twirl .4s linear infinite}
+.syl{font:700 clamp(48px,11vw,80px)/1 var(--font-display);color:var(--xr);letter-spacing:.04em}
+.slots{display:flex;gap:6px;justify-content:center}.slots i{width:58px;height:46px;border:3px dashed #9aa8b4;border-radius:12px;display:grid;place-items:center;font:700 18px var(--font-display);font-style:normal}.slots i.on{border-style:solid;border-color:var(--xr);background:var(--xr);color:#fff}
+.wrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.wrow input{min-height:56px;width:min(320px,80vw);border-radius:14px;border:3px solid var(--xg);padding:6px 14px;font:700 24px var(--font-display);text-transform:uppercase}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.wlist span{background:#E3F2E8;border-radius:99px;padding:3px 12px;font-weight:700}.wlist span.ko{background:#fde4e4}
+.boomx{font:700 clamp(48px,12vw,90px)/1 var(--font-display);color:var(--xr)}
+@media (prefers-reduced-motion:reduce){.bomb.lit,.bomb .sp{animation:none}}
 .rq{font:700 24px/1.3 var(--font-display);margin:0}
 .gfb{padding:12px 14px;border-radius:16px;display:grid;gap:4px;text-align:left;width:100%}
 .gfb b{font:700 20px var(--font-display)}
@@ -184,7 +198,7 @@
     <p class="eyebrow">Per la maestra · compiti delle vacanze</p>
     <h2>Il calendario delle feste</h2>
     <dl class="facts" style="margin-top:12px">
-      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Gli esercizi di italiano si fanno sul libro «Mi alleno in grammatica». Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
+      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Gli esercizi di italiano si fanno sul libro «Mi alleno in grammatica». Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa c'è un gioco nell'app, da fare da soli (25/12 decora l'albero, 26/12 memory di Natale, 1/1 la bomba delle parole, 6/1 indovina lo zoom) e, se lo inserisci qui sotto, un video.</dd></div>
       <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Come l'avatar dell'Accademia, anche lui cresce giorno dopo giorno: all'inizio è un'ombra, poi diventa grigio, poi prende i colori, poi arrivano le scintille e un'aura dorata sempre più forte, e cresce un po' di statura. In più ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
       <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Italiano: libro «Mi alleno in grammatica» il 23/12 (p. 1), 28/12 (p. 2), 29/12 (p. 3), 2/1 (p. 16), 3/1 (p. 4), 4/1 (p. 5); albo illustrato con attività sul quaderno il 28/12 (insieme alla p. 2); Rodari: lettura il 27/12, scrittura del finale il 30/12. Tecnologia (materiali) il 4/1. Nelle pagine del libro la versione semplificata ha solo 2 esercizi e «Meno esercizi» i primi 2 dell'elenco.</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
@@ -253,8 +267,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1214k"></script>
-<script src="cuccioli.js?v=1214k"></script>
+<script src="registro.js?v=1214l"></script>
+<script src="cuccioli.js?v=1214l"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -304,7 +318,7 @@ const DAYS=[
  {d:"12-31",m:"Musica e Matematica",ic:"🥁",t:"Il conto alla rovescia di San Silvestro",
   full:{p:"Stasera finisce l'anno: si conta alla rovescia!",it:["Scrivi sul quaderno i numeri da 1.000 a 0, contando all'indietro di 100 in 100.","Inventa una filastrocca di 4 righe per il nuovo anno e scrivila.","Leggila battendo le mani a tempo: un battito per ogni sillaba."]},
   simple:{p:"Stasera finisce l'anno: si conta alla rovescia!",it:["Scrivi sul quaderno i numeri da 100 a 0, contando all'indietro di 10 in 10.","Leggili battendo le mani a ogni numero."]}},
- {d:"01-01",festa:"Capodanno",ic:"🎆",t:"Buon anno! I fuochi d'artificio",game:"countdown",p:"Fai partire i fuochi d'artificio: scegli sempre il numero giusto del conto alla rovescia!"},
+ {d:"01-01",festa:"Capodanno",ic:"💣",t:"Buon anno! La bomba delle parole",game:"bomba",p:"Guarda la sillaba e dove deve stare. Scrivi una parola con quella sillaba prima che la miccia finisca, e la bomba si spegne!"},
  {d:"01-02",m:"Matematica e Italiano",ic:"✖️",t:"Le palline dell'albero",
   ita:{t:"Mi alleno in grammatica, pagina 16",p:"Apri il libro «Mi alleno in grammatica» a pagina 16: «Nomi: generici, specifici, comuni e propri». Fai gli esercizi direttamente sul libro.",
    it:["Esercizio 1: per ogni nome generico (cibo, fiori, felini, strumenti musicali, mobili) scrivi tre nomi specifici.","Esercizio 2: segna con una X se i nomi sono generici (G) o specifici (S).","Esercizio 3: collega con una freccia ogni nome comune al suo nome proprio.","Esercizio 4: segna con una X se i nomi sono comuni (C) o propri (P)."],
@@ -326,7 +340,7 @@ const DAYS=[
  {d:"01-05",m:"Matematica",ic:"🧹",t:"Le caramelle della Befana",
   full:{p:"Domani arriva la Befana! Risolvi sul quaderno: scrivi i dati, l'operazione e la risposta.",it:["La Befana ha 2.000 caramelle. Ne mette 1.275 nelle calze. Quante caramelle le restano?","In una calza ci sono 35 caramelle e 18 cioccolatini. Quanti dolci ci sono?","La Befana vola 3.450 metri il primo giorno e 2.980 metri il secondo. Quanti metri in tutto?"]},
   simple:{p:"Domani arriva la Befana! Risolvi sul quaderno: scrivi l'operazione e la risposta.",it:["La Befana ha 50 caramelle. Ne mette 20 in una calza. Quante caramelle le restano?","In una calza ci sono 12 caramelle e 5 cioccolatini. Quanti dolci ci sono?"]}},
- {d:"01-06",festa:"Epifania",ic:"🧦",t:"La calza della Befana",game:"calza",p:"Rispondi agli indovinelli: ogni risposta giusta mette un dolcetto nella calza!"}
+ {d:"01-06",festa:"Epifania",ic:"🔍",t:"Indovina lo zoom della Befana",game:"zoom",p:"Dentro la lente c'è una figura delle feste vista da vicinissimo. Che cosa sarà? Prima indovini, più stelle prendi!"}
 ];
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],GG=["dom","lun","mar","mer","gio","ven","sab"];
 /* anno scolastico: da settembre in poi il calendario è quello di questo dicembre */
@@ -529,6 +543,69 @@ const GAMES={
       else{lock=true;draw();later(()=>{up=[];lock=false;draw()},1100)}}else draw()}))}
   draw();
  },
+ zoom(host,done){
+  const ALL=[["🎄","l'albero di Natale"],["🎅","Babbo Natale"],["⛄","il pupazzo di neve"],["🦌","la renna"],["🎁","il regalo"],["🔔","la campana"],["🕯️","la candela"],["🍪","il biscotto"],["🧦","la calza"],["⭐","la stella"],["🛷","la slitta"],["🧤","i guanti"],["❄️","il fiocco di neve"],["🧣","la sciarpa"],["🧹","la scopa della Befana"],["🍬","la caramella"],["🐫","il cammello"],["👑","la corona"]];
+  const ORG=["58% 42%","50% 72%","44% 30%","30% 22%","50% 22%","52% 86%","50% 12%","38% 40%","36% 20%","50% 12%","22% 52%","42% 30%","66% 30%","40% 40%","30% 30%","40% 40%","50% 30%","50% 30%"];
+  const N=FEW()?5:8,Z=[6,3.4,1.9,1],PT=[3,2,1],ord=L.shuffle(ALL.map((x,i)=>i)).slice(0,N);let r=0,lv=0,tot=0,stars=[],fb="";
+  function draw(){
+    if(r>=N){host.innerHTML=`<div class="cd"><div class="boomx">⭐ ${tot}</div>${okB(`Hai preso ${tot} stelle su ${N*3}!`,[stars.map(x=>ALL[x[0]][0]+" "+"⭐".repeat(x[1])).join("  ")])}</div>`;done();return}
+    const it=ord[r],opts=L.shuffle([it].concat(L.shuffle(ALL.map((x,i)=>i).filter(i=>i!==it)).slice(0,SIMPLE()?2:3))),sol=lv>=3;
+    host.innerHTML=`<div class="cd"><p class="hint" style="margin:0">Figura ${r+1} di ${N} · Stelle: ${tot}</p>
+      <div class="lens"><div class="zp" style="transform-origin:${ORG[it]};transform:scale(${Z[lv]})">${ALL[it][0]}</div></div>
+      <div class="zlv">${["Zoom 1 · 3⭐","Zoom 2 · 2⭐","Zoom 3 · 1⭐"].map((t,k)=>`<span class="${k===lv?"on":""}">${t}</span>`).join("")}</div>
+      ${sol?`<p class="rq">Era ${esc(ALL[it][1])}! ${ALL[it][0]}</p><button class="btn" type="button" id="znx">${r===N-1?"Vedi le stelle 🏁":"Avanti ➡️"}</button>`:
+      `<p class="rq" data-read>Che cosa sarà?</p><div class="cdo">${opts.map(o=>`<button type="button" data-z="${o}">${esc(ALL[o][1])}</button>`).join("")}</div>
+      <button class="btn ghost" type="button" id="zout">${lv<2?"🔍 Allontana lo zoom":"👀 Fammi vedere"}</button>`}${fb}</div>`;
+    fb="";
+    const nx=$("#znx",host);if(nx)nx.addEventListener("click",()=>{r++;lv=0;draw()});
+    const zo=$("#zout",host);if(zo)zo.addEventListener("click",()=>{if(lv<2)lv++;else{lv=3;stars.push([it,0])}draw()});
+    $$("[data-z]",host).forEach(b=>b.addEventListener("click",()=>{if(+b.dataset.z===it){const p=PT[lv];tot+=p;stars.push([it,p]);L.ding();fb=`<div class="gfb ok"><b>Giusto! +${p} ⭐</b></div>`;lv=3}else{L.buzz();if(lv<2){lv++;fb=`<div class="gfb ko"><b>Non è ${esc(ALL[+b.dataset.z][1])}.</b><span>Guarda meglio: lo zoom si allontana.</span></div>`}else{lv=3;stars.push([it,0]);fb=`<div class="gfb ko"><b>Peccato!</b></div>`}}draw()}));
+  }
+  draw();
+ },
+ bomba(host,done){
+  const FAC="CA CO CU GA GO PA PE PI PO MA ME MI MO NA NE NO LA LE LI LO TA TE TI TO RA RE RI RO SA SE SO VA VE DA DO FA FI BA BO".split(" "),DIF="CHI CHE GHI GHE GLI GNA GNO SCI SCE SCA QUA QUE CIA CIO GIA GIO".split(" ");
+  const POS=[[0,"all'inizio"],[1,"in mezzo"],[2,"alla fine"],[-1,"dove vuoi"]];
+  const N=FEW()?3:5,pool=L.shuffle(SIMPLE()?FAC:FAC.concat(DIF)),faces=SIMPLE()?[POS[3]]:FEW()?[POS[0],POS[2],POS[3]]:[POS[0],POS[1],POS[2],POS[3]];
+  let r=0,saved=0,words=[],used=new Set(),boom=false,tLeft=0,tMax=0,syl="",pos=null,msg="";
+  function newRound(){syl=pool[r%pool.length];pos=pick(faces);tMax=tLeft=SIMPLE()?45:FEW()?35:25;boom=false;msg="";draw();run()}
+  function run(){later(()=>{if(boom||r>=N||!host.isConnected)return;tLeft-=.5;if(tLeft<=0){boom=true;words.push({w:"💥",ok:false});L.buzz();draw();return}upd();run()},500)}
+  function upd(){const f=$("#fuse",host);if(f)f.setAttribute("stroke-dashoffset",String(120*(1-tLeft/tMax)));const sp=$("#spk",host);if(sp){const t=1-tLeft/tMax;sp.setAttribute("transform",`translate(${-70*t} ${45*t})`)}}
+  function check(w){w=w.trim().toUpperCase().replace(/[^A-ZÀÈÉÌÒÙ']/g,"");const sy=syl;
+    if(w.length<sy.length+1)return "Scrivi una parola intera.";
+    if(used.has(w))return "Questa parola l'hai già scritta!";
+    const i=w.indexOf(sy);if(i<0)return `Nella parola non c'è ${sy}.`;
+    if(pos[0]===0&&!w.startsWith(sy))return `${sy} deve stare all'inizio.`;
+    if(pos[0]===2&&!w.endsWith(sy))return `${sy} deve stare alla fine.`;
+    if(pos[0]===1){let ok=false;for(let k=1;k<w.length-sy.length;k++)if(w.substr(k,sy.length)===sy)ok=true;if(!ok)return `${sy} deve stare in mezzo.`}
+    return "";}
+  function bombSVG(){return `<svg class="bomb${boom?"":" lit"}" viewBox="0 0 220 220" aria-hidden="true"><ellipse cx="100" cy="208" rx="70" ry="9" fill="#000" opacity=".15"/>
+    <path id="fuse" d="M128 62 C 140 30, 170 50, 178 28 S 190 12, 198 14" fill="none" stroke="#c9a46a" stroke-width="7" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="${120*(1-tLeft/tMax)}" pathLength="120"/>
+    <rect x="96" y="54" width="40" height="30" rx="6" transform="rotate(30 116 69)" fill="#3b374d" stroke="#07060c" stroke-width="3"/>
+    <circle cx="100" cy="132" r="74" fill="#26223a" stroke="#07060c" stroke-width="4"/><ellipse cx="74" cy="100" rx="20" ry="12" transform="rotate(-35 74 100)" fill="#fff" opacity=".3"/>
+    <circle cx="80" cy="128" r="9" fill="#fff"/><circle cx="120" cy="128" r="9" fill="#fff"/><circle cx="82" cy="131" r="${boom?6:4.5}" fill="#1d1a2b"/><circle cx="122" cy="131" r="${boom?6:4.5}" fill="#1d1a2b"/>
+    <path d="M84 160 q16 ${boom?-10:12} 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    ${boom?"":`<g id="spk"><g class="sp"><path d="M198 4l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffd23f"/><circle cx="198" cy="17" r="4.5" fill="#e63b2e"/></g></g>`}</svg>`}
+  function draw(){
+    if(r>=N){host.innerHTML=`<div class="cd"><div class="boomx">🎆</div>${okB(`Hai spento ${saved} bombe su ${N}!`,[saved===N?"Nemmeno un BOOM: sei un campione delle parole!":"Buon anno!"])}<div class="wlist">${words.map(x=>`<span class="${x.ok?"":"ko"}">${esc(x.w)}</span>`).join("")}</div></div>`;done();return}
+    const slots=pos[0]<0?"":`<div class="slots">${[0,1,2].map(k=>`<i class="${k===pos[0]?"on":""}">${k===pos[0]?esc(syl):""}</i>`).join("")}</div>`;
+    host.innerHTML=`<div class="cd"><p class="hint" style="margin:0">Bomba ${r+1} di ${N} · Spente: ${saved}</p>
+      ${boom?`<div class="boomx">BOOM! 💥</div>`:""}${bombSVG()}
+      <p class="rq" data-read>Una parola con ${esc(syl)} ${pos[1]}</p><div class="syl">${esc(syl)}</div>${slots}
+      ${boom?`<p class="rq">La miccia è finita! Pensa a una parola per la prossima volta.</p><button class="btn" type="button" id="bnx">${r===N-1?"Fine 🏁":"Nuova bomba ➡️"}</button>`:
+      `<form class="wrow" id="bf" autocomplete="off"><input id="bw" aria-label="Scrivi la parola" placeholder="SCRIVI QUI" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">✓ Spegni la bomba</button></form>`}
+      ${msg}<div class="wlist">${words.map(x=>`<span class="${x.ok?"":"ko"}">${esc(x.w)}</span>`).join("")}</div></div>`;
+    msg="";
+    const nx=$("#bnx",host);if(nx)nx.addEventListener("click",()=>{r++;if(r>=N)draw();else newRound()});
+    const f=$("#bf",host);if(f){const inp=$("#bw",host);try{inp.focus({preventScroll:true})}catch(e){}
+      f.addEventListener("submit",e=>{e.preventDefault();if(boom)return;const w=inp.value,er=check(w);
+        if(er){L.buzz();const box=f.nextElementSibling;msg=`<div class="gfb ko"><b>${esc(er)}</b><span>Prova ancora, veloce!</span></div>`;const old=$(".gfb",host);if(old)old.remove();f.insertAdjacentHTML("afterend",msg);msg="";inp.select();return}
+        const W=w.trim().toUpperCase();used.add(W);words.push({w:W,ok:true});saved++;boom=true;L.ding();r++;
+        host.innerHTML=`<div class="cd"><div class="boomx">💨</div>${okB(`Bomba spenta con «${esc(W)}»!`,[])}<button class="btn" type="button" id="bnx2">${r>=N?"Fine 🏁":"Nuova bomba ➡️"}</button></div>`;
+        $("#bnx2",host).addEventListener("click",()=>{if(r>=N)draw();else newRound()})})}
+  }
+  newRound();
+ },
  countdown(host,done){
   const start=SIMPLE()?100:1000,step=SIMPLE()?10:100;let cur=start;
   function draw(msg){
@@ -618,6 +695,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1214k"></script>
-<script src="valuta.js?v=1214k"></script>
+<script src="land.js?v=1214l"></script>
+<script src="valuta.js?v=1214l"></script>
 </body></html>
