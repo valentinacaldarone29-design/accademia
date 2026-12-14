@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1214j">
-<link rel="stylesheet" href="land.css?v=1214j">
+<link rel="stylesheet" href="cuccioli.css?v=1214k">
+<link rel="stylesheet" href="land.css?v=1214k">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -253,8 +253,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1214j"></script>
-<script src="cuccioli.js?v=1214j"></script>
+<script src="registro.js?v=1214k"></script>
+<script src="cuccioli.js?v=1214k"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -279,7 +279,7 @@ const DAYS=[
   full:{p:"È la Vigilia! Prepara sul foglio un biglietto di auguri.",it:["Disegna una grande stella con una linea spezzata chiusa e colora di giallo la regione interna.","Intorno disegna una cornice con linee curve aperte, come onde, e con linee miste.","Scrivi dentro «Buon Natale» e il tuo nome. Sotto scrivi i nomi delle linee che hai usato."]},
   simple:{p:"È la Vigilia! Prepara un biglietto di auguri sul foglio.",it:["Disegna una stella con una linea spezzata chiusa. Colora l'interno di giallo.","Scrivi «Buon Natale» e il tuo nome."]}},
  {d:"12-25",festa:"Natale",ic:"🎄",t:"Buon Natale! Decora l'albero",game:"albero",p:"Oggi è festa! Decora l'albero: tocca una decorazione e poi la sua ombra sull'albero. Quando hai finito, si accendono le luci!"},
- {d:"12-26",festa:"Santo Stefano",ic:"🎁",t:"Il memory di Santo Stefano",game:"memory",p:"Gira due carte alla volta e trova le coppie: un'operazione e il suo risultato."},
+ {d:"12-26",festa:"Santo Stefano",ic:"🎁",t:"Il memory di Santo Stefano",game:"memory",p:"Apri i pacchetti due alla volta e trova le coppie di figure di Natale uguali."},
  {d:"12-27",m:"Matematica",ic:"🔢",t:"I numeri della fabbrica dei giocattoli",
   full:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Scomponi in k, h, da, u: 3.482 · 5.907 · 2.060","Scrivi in cifre: seimilacentoventi · ottomilaquindici","Metti in ordine dal più piccolo al più grande: 4.250 · 4.025 · 4.520 · 2.450"]},
   simple:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Disegna la tabella h, da, u e scrivi questi numeri, una cifra per casella: 482 · 607","Scrivi in cifre: trecento · venti · cinque"]}},
@@ -518,12 +518,14 @@ const GAMES={
   draw();
  },
  memory(host,done){
-  const n=FEW()?4:6,ops=opsSet(n),PICS=L.shuffle(["🎄","⛄","🦌","🎅","🔔","🍪","🧦","🌟","🕯️","🛷"]).slice(0,n);
-  let cards=L.shuffle(ops.flatMap((o,i)=>[{t:o.q,k:i},{t:fmt(o.r),k:i}])),up=[],moves=0,found=0,lock=false,got=[];
-  function draw(){host.innerHTML=`<p class="hint" style="text-align:center;margin:0 0 8px">Trova le coppie operazione-risultato: ogni coppia ti regala una figurina di Natale!</p><div class="mem">${cards.map((c,i)=>`<button type="button" class="mc${c.ok?" ok":up.includes(i)?" up":""}" data-c="${i}"${c.ok?" disabled":""} aria-label="${c.ok||up.includes(i)?esc(c.t):"Pacchetto chiuso"}">${c.ok?`<span><span class="pic" aria-hidden="true">${PICS[c.k]}</span><span class="sm">${esc(c.t)}</span></span>`:up.includes(i)?esc(c.t):""}</button>`).join("")}</div>
-    <div class="coll" aria-label="Figurine raccolte: ${found} su ${n}">${PICS.map((p,j)=>`<i class="${got.includes(j)?"got":""}">${got.includes(j)?p:""}</i>`).join("")}</div><p class="hint" style="text-align:center">Mosse: ${moves} · Coppie trovate: ${found} su ${n}</p>`;
+  const ALL=[["🎄","l'albero"],["⛄","il pupazzo di neve"],["🦌","la renna"],["🎅","Babbo Natale"],["🔔","la campanella"],["🍪","il biscotto"],["🧦","la calza"],["🌟","la stella"],["🛷","la slitta"],["🎁","il regalo"],["🕯️","la candela"],["🧤","i guanti"]];
+  const n=FEW()?4:6,PICS=L.shuffle(ALL).slice(0,n);
+  let cards=L.shuffle(PICS.flatMap((p,i)=>[{k:i},{k:i}])),up=[],moves=0,found=0,lock=false,got=[];
+  const face=c=>`<span><span class="pic" aria-hidden="true">${PICS[c.k][0]}</span><span class="sm">${esc(PICS[c.k][1])}</span></span>`;
+  function draw(){host.innerHTML=`<p class="hint" style="text-align:center;margin:0 0 8px" data-read>Apri i pacchetti e trova le coppie di figure di Natale uguali!</p><div class="mem">${cards.map((c,i)=>`<button type="button" class="mc${c.ok?" ok":up.includes(i)?" up":""}" data-c="${i}"${c.ok?" disabled":""} aria-label="${c.ok||up.includes(i)?esc(PICS[c.k][1]):"Pacchetto chiuso"}">${c.ok||up.includes(i)?face(c):""}</button>`).join("")}</div>
+    <div class="coll" aria-label="Coppie trovate: ${found} su ${n}">${PICS.map((p,j)=>`<i class="${got.includes(j)?"got":""}">${got.includes(j)?p[0]:""}</i>`).join("")}</div><p class="hint" style="text-align:center">Mosse: ${moves} · Coppie trovate: ${found} su ${n}</p>`;
     $$(".mc",host).forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.c;if(lock||up.includes(i)||cards[i].ok)return;up.push(i);
-      if(up.length===2){moves++;const [a,c]=up;if(cards[a].k===cards[c].k){cards[a].ok=cards[c].ok=true;got.push(cards[a].k);found++;up=[];L.ding();draw();if(found===n){host.insertAdjacentHTML("beforeend",okB(`Tutte le figurine di Natale in ${moves} mosse!`,[]));done()}}
+      if(up.length===2){moves++;const [a,c]=up;if(cards[a].k===cards[c].k){cards[a].ok=cards[c].ok=true;got.push(cards[a].k);found++;up=[];L.ding();draw();if(found===n){host.insertAdjacentHTML("beforeend",okB(`Tutte le coppie di Natale in ${moves} mosse!`,[]));done()}}
       else{lock=true;draw();later(()=>{up=[];lock=false;draw()},1100)}}else draw()}))}
   draw();
  },
@@ -616,6 +618,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1214j"></script>
-<script src="valuta.js?v=1214j"></script>
+<script src="land.js?v=1214k"></script>
+<script src="valuta.js?v=1214k"></script>
 </body></html>
