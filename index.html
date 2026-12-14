@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1214b">
+<link rel="stylesheet" href="cuccioli.css?v=1214c">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -462,9 +462,9 @@ details.fold>.fbody{padding:14px 18px 18px}
   <p class="note" id="saveState"></p>
 </div>
 <script src="config.js"></script>
-<script src="registro.js?v=1214b"></script>
-<script src="cuccioli.js?v=1214b"></script>
-<script src="stagioni.js?v=1214b"></script>
+<script src="registro.js?v=1214c"></script>
+<script src="cuccioli.js?v=1214c"></script>
+<script src="stagioni.js?v=1214c"></script>
 <script>
 (function(){
 "use strict";
@@ -570,7 +570,7 @@ function setupPanel(){
 }
 /* ---------- pagine per materia ---------- */
 function kidGames(){return C.allGames().filter(function(g){return !C.isOff(g.k)})}
-function kidCard(g,sd){var t=C.tById(g.by||"t1");return gameCard(g,'<span>Vesti da '+esc(sd.cos)+'</span>'+(t&&C.teachers().length>1?'<span class="gby">'+C.tAvatar(t)+'con la '+esc(C.tName(t))+'</span>':''),g.ext?'Apri ▶':'Gioca ▶')}
+function kidCard(g,sd){var t=C.tById(g.by||"t1");return gameCard(g,'<span>Vesti da '+esc(sd.cos)+'</span>'+(g.shared&&C.teachers().length>1?'<span class="gby">'+C.teachers().map(function(x){return C.tAvatar(x)}).join('')+'con le maestre</span>':t&&C.teachers().length>1?'<span class="gby">'+C.tAvatar(t)+'con la '+esc(C.tName(t))+'</span>':''),g.ext?'Apri ▶':'Gioca ▶')}
 function teachCard(g,sd){var off=C.isOff(g.k);
   return gameCard(g,'<span class="offrow"><button class="btn sm offbtn'+(off?' off':'')+'" type="button" data-act="appoff" data-id="'+esc(g.k)+'" aria-pressed="'+(!off)+'">'+(off?'🔒 Disattivata':'✅ Attiva')+'</button><small>'+(off?'I bambini non la vedono':'I bambini la vedono')+'</small></span>'+(g.ext?'<button class="btn sm danger" type="button" data-act="lnkdel" data-id="'+esc(g.k)+'">Togli</button>':''),g.ext?'Apri il link ▶':'Apri come maestra ▶').replace('class="game"','class="game'+(off?' isoff':'')+'"')}
 function subjTiles(list,pre,p){
@@ -582,7 +582,7 @@ function subjTiles(list,pre,p){
 function viewSubjPage(k,teach){
   var sd=C.subjOf(k);if(!sd){location.hash=teach?"#maestra":"";return}
   var w=C.who(),p=!teach&&w&&C.pupils[w],me=C.me()||C.teachers()[0];
-  var list=teach?C.allGames().filter(function(g){return (g.by||"t1")===me.id}):kidGames();
+  var list=teach?C.allGames().filter(function(g){return C.owns(g,me.id)}):kidGames();
   var all=list,mine=list.filter(function(g){return (g.s||"imp")===k});
   var others=C.SUBJ.filter(function(s){return all.some(function(g){return (g.s||"imp")===s.k})});
   var h=(teach?tbar():'<div class="hello"><b>Ciao '+esc(p.n)+'!</b><button class="btn sm" data-act="logout">Non sono io / Esci</button></div>');
@@ -645,7 +645,7 @@ function viewClass(){
   if(!C.canWrite)h+='<div class="warn">Stai guardando la classe in sola lettura. Solo chi può modificare la pagina assegna i punti.</div>';
   var me=C.me()||C.teachers()[0];
   h+='<section class="hero"><div class="hhead">'+(me&&me.img?C.tFigure(me,"maga"):C.tAvatar(me,"tbig"))+'<div><h2>Ciao '+esc(C.tName(me))+'!</h2><p>La classe in crescita: ogni alunno entra con il suo codice in tutte le app delle maestre. Le stelle dei giochi diventano punti nella materia dell\'app.</p></div></div>'+goalHTML(ids)+'</section>';
-  var mine=C.allGames().filter(function(g){return (g.by||"t1")===me.id});
+  var mine=C.allGames().filter(function(g){return C.owns(g,me.id)});
   var appsH='<div class="panel" style="margin-top:22px"><p class="sec">Le mie app</p><p style="color:var(--muted);margin:0 0 10px">Il tuo PIN vale in tutte le tue app: si aprono già in modalità maestra, con la lezione e le parti riservate. Le app delle altre maestre non le vedi qui e la loro lezione resta riservata a loro.</p>'+
     (mine.length?subjTiles(mine,"am-",null):'<p>Non hai ancora app nell\'Accademia. Aggiungine una con un link qui sotto, oppure manda i file delle tue app a chi gestisce l\'Accademia per collegarle con i punti.</p>')+
     linkForm(me)+'</div>';
@@ -1066,7 +1066,7 @@ function viewMaestre(){
   var me=C.me(),list=C.teachers(),h=tbar();
   h+='<section class="hero"><h2>Le maestre dell\'Accademia</h2><p>Possono entrare solo le maestre di questo elenco, ognuna con il suo PIN personale. Solo la maestra Valentina può aggiungere o togliere maestre. Ognuna vede le sue app, i suoi fogli dei risultati e le sue osservazioni sugli atteggiamenti. I bambini, i codici e gli avatar sono gli stessi per tutte.</p></section>';
   h+='<div class="tlist">'+list.map(function(t){
-    var gs=C.allGames().filter(function(g){return (g.by||"t1")===t.id}),isMe=me&&me.id===t.id;
+    var gs=C.allGames().filter(function(g){return C.owns(g,t.id)}),isMe=me&&me.id===t.id;
     return '<div class="panel tcard'+(isMe?' me':'')+'"><div class="tch">'+C.tAvatar(t,"big")+'<div><h3>'+esc(C.tName(t))+(isMe?' <small class="code">sei tu</small>':'')+'</h3><p style="color:var(--muted)">'+((t.subj||[]).map(function(k){var s=C.subjOf(k);return s?s.n:""}).filter(Boolean).join(", ")||"Nessuna materia scelta")+'</p><p>'+gs.length+(gs.length===1?' app':' app')+' · '+(t.pin?'PIN scelto':'<b>deve ancora scegliere il PIN</b>')+'</p></div></div>'+
       (t.id!=="t1"&&C.canWrite&&!isMe&&me&&me.id==="t1"?'<div class="row" style="margin-top:10px"><button class="btn sm danger" data-act="tadel" data-id="'+t.id+'">'+(ST.taDel===t.id?'Sicura? Tocca di nuovo per togliere':'Togli questa maestra')+'</button></div>':'')+'</div>'}).join("")+'</div>';
   if(me&&C.canWrite){
@@ -1199,7 +1199,7 @@ var A={
   rsapp:function(t){RS.app=t.dataset.v;RS.key="n";RS.dir=1;render()},
   rsper:function(t){RS.per=t.dataset.v;render()},
   rswho:function(t){RS.who=t.dataset.v;render()},
-  appoff:function(t){var k=t.dataset.id,me=C.me();if(!me||C.appOwner(k)!==me.id)return;var v=!C.isOff(k);C.setOff(k,v);C.toast(v?'App disattivata: i bambini non la vedono più.':'App attivata: i bambini la ritrovano nella loro pagina.')},
+  appoff:function(t){var k=t.dataset.id,me=C.me();if(!me||!C.owns(C.allGames().filter(function(x){return x.k===k})[0],me.id))return;var v=!C.isOff(k);C.setOff(k,v);C.toast(v?'App disattivata: i bambini non la vedono più.':'App attivata: i bambini la ritrovano nella loro pagina.')},
   gsub:function(t){ST.gsub=ST.gsub||{};ST.gsub[t.dataset.k]=t.dataset.v;render()},
   pinfor:function(t){ST.pinFor=t.dataset.id||null;ST.pinErr="";render()},
   lnkadd:function(){var me=C.me();if(!me)return;var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""};

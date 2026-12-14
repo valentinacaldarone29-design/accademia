@@ -48,12 +48,12 @@ C.GAMES=[
   {k:"problemi",by:"t1",t:"Gli Investigatori dei Problemi",s:"mat",href:"problemi.html",d:"Leggi il caso, trova dati e domanda, scegli l'operazione e risolvi. Con la domanda nascosta e i problemi da inventare."},
   {k:"specchio",by:"t1",t:"Lo Specchio Magico",s:"imp",href:"specchio.html",d:"A fine lezione, ogni giorno: ho capito? Come mi sono comportato? Mi è piaciuta? Una stella al giorno."},
   {k:"linee",by:"t1",t:"Le linee",s:"mat",href:"linee.html",d:"La prova sulle linee sul tablet: tipi di linee, regioni, retta, semiretta e segmento, parallele e perpendicolari, disegni sui puntini. Correzione automatica."},
-  {k:"calendario",by:"t1",t:"Il calendario delle feste",s:"mat",href:"calendario.html",d:"Dal 23 dicembre al 6 gennaio: ogni giorno una casella con un esercizio da fare sul quaderno o un gioco delle feste, e l'avatar natalizio che cresce."},
+  {k:"calendario",by:"t1",shared:1,t:"Il calendario delle feste",s:"mat",href:"calendario.html",d:"Dal 23 dicembre al 6 gennaio: ogni giorno una casella con un esercizio da fare sul quaderno o un gioco delle feste, e l'avatar natalizio che cresce."},
   {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."}
 ];
-C.BUILD="1214b";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1214c";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
@@ -810,6 +810,8 @@ C.allGames=function(){
 /* app disattivate dalla maestra: spariscono dalla pagina dei bambini e non si aprono senza PIN */
 C.isOff=function(k){return !!(C.settings.off||{})[k]};
 C.setOff=function(k,v){var o=C.clone(C.settings.off||{});if(v)o[k]=1;else delete o[k];return C.saveSettings({off:o})};
+/* app condivise tra le maestre: ognuna la vede come sua */
+C.owns=function(g,id){return !!g&&(!!g.shared||(g.by||"t1")===id)};
 C.appOwner=function(k){var g=C.allGames().filter(function(x){return x.k===k})[0];return g?(g.by||"t1"):null};
 C.canTeach=function(){return C.mode==="local"||C.isOwner||C.canWrite};
 C.teacherId=function(){
@@ -823,7 +825,7 @@ C.me=function(){return C.tById(C.teacherId())};
 /* in un'app, la modalità maestra vale solo per la maestra che l'ha portata nell'Accademia */
 C.teacher=function(){
   var id=C.teacherId();if(!id)return false;
-  if(C.GAMES.some(function(g){return g.k===C.PAGE}))return C.appOwner(C.PAGE)===id;
+  var cg=C.GAMES.filter(function(g){return g.k===C.PAGE})[0];if(cg)return C.owns(cg,id);
   return true;
 };
 C.otherTeacherHere=function(){var id=C.teacherId();return !!id&&!C.teacher()};

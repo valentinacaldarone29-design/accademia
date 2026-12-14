@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1214b">
-<link rel="stylesheet" href="land.css?v=1214b">
+<link rel="stylesheet" href="cuccioli.css?v=1214c">
+<link rel="stylesheet" href="land.css?v=1214c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -105,6 +105,12 @@
 .clc .xs{border-radius:16px}.clc .xs .frame{border-width:6px;border-radius:16px}
 .clc b{font:700 18px var(--font-display)}.clc small{color:var(--muted);font-weight:600}
 .clc .xbar{width:100%;height:10px}
+.rodari{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;border:3px solid #c8423b;background:#fff7ec;color:var(--ink);text-decoration:none}
+.rodari .re{font-size:38px;line-height:1}
+.rodari span:nth-child(2){flex:1;display:grid;gap:2px}
+.rodari b{font:700 19px var(--font-display);color:#c8423b}
+.rodari small{font-size:15px}
+.rodari .rgo{background:#c8423b;color:#fff;border-radius:99px;padding:8px 14px;font-weight:700;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="gioco.css?v=1">
 </head><body>
@@ -151,6 +157,8 @@
       <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Come l'avatar dell'Accademia, anche lui cresce giorno dopo giorno: all'inizio è un'ombra, poi diventa grigio, poi prende i colori, poi arrivano le scintille e un'aura dorata sempre più forte, e cresce un po' di statura. In più ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
       <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Tecnologia (materiali).</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
+      <div><dt>Condiviso</dt><dd>Il calendario è delle due maestre: tutte e due vedono questa pagina, la galleria della classe, la prova e i risultati.</dd></div>
+      <div><dt>Lettura</dt><dd>Sotto le caselle c'è sempre il collegamento a «Tante storie per giocare» (i racconti di Gianni Rodari a tre finali), da fare insieme al calendario.</dd></div>
       <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Quaderni e fogli li controlli al rientro.</dd></div>
     </dl>
   </div>
@@ -189,6 +197,7 @@
         <div id="cal-msg"></div>
         <h2 style="margin:14px 0 8px">Le caselle</h2>
         <div class="doors" id="doors"></div>
+        <a class="rodari" href="https://claude.ai/artifact/SVLL5WCGhjJcdbxWNPEhp1" target="_blank" rel="noopener"><span class="re" aria-hidden="true">📚</span><span><b data-read>Leggiamo: Tante storie per giocare</b><small data-read>I racconti di Gianni Rodari con tre finali: leggi o ascolta, scegli il finale e inventane uno nuovo.</small></span><span class="rgo">Apri ▶</span></a>
       </div>
     </div>
   </div>
@@ -214,8 +223,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1214b"></script>
-<script src="cuccioli.js?v=1214b"></script>
+<script src="registro.js?v=1214c"></script>
+<script src="cuccioli.js?v=1214c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -516,6 +525,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1214b"></script>
-<script src="valuta.js?v=1214b"></script>
+<script src="land.js?v=1214c"></script>
+<script src="valuta.js?v=1214c"></script>
 </body></html>
