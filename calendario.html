@@ -161,12 +161,12 @@
     <p class="eyebrow">Per la maestra · compiti delle vacanze</p>
     <h2>Il calendario delle feste</h2>
     <dl class="facts" style="margin-top:12px">
-      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
+      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Gli esercizi di italiano si fanno sul libro «Mi alleno in grammatica». Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa (25 e 26 dicembre, 1 e 6 gennaio) c'è un gioco nell'app e, se lo inserisci qui sotto, un video.</dd></div>
       <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Come l'avatar dell'Accademia, anche lui cresce giorno dopo giorno: all'inizio è un'ombra, poi diventa grigio, poi prende i colori, poi arrivano le scintille e un'aura dorata sempre più forte, e cresce un po' di statura. In più ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
-      <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Tecnologia (materiali).</dd></div>
+      <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Italiano: libro «Mi alleno in grammatica» il 23/12 (p. 1), 28/12 (p. 2), 29/12 (p. 3), 2/1 (p. 16), 3/1 (p. 4), 4/1 (p. 5); albo illustrato con attività sul quaderno il 28/12 (insieme alla p. 2); Rodari: lettura il 27/12, scrittura del finale il 30/12. Tecnologia (materiali) il 4/1. Nelle pagine del libro la versione semplificata ha solo 2 esercizi e «Meno esercizi» i primi 2 dell'elenco.</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
       <div><dt>Condiviso</dt><dd>Il calendario è delle due maestre: tutte e due vedono questa pagina, la galleria della classe, la prova e i risultati.</dd></div>
-      <div><dt>Lettura</dt><dd>Sotto le caselle c'è sempre il collegamento a «Tante storie per giocare» (Gianni Rodari, storie a tre finali). In 4 caselle c'è anche «La storia del giorno» (📚): 24/12 «Allarme nel presepio», 27/12 «Quando piovvero cappelli a Milano», 30/12 «Il cane che non sapeva abbaiare», 3/1 «Quei poveri fantasmi». Il bambino legge o ascolta, sceglie il finale preferito e ne inventa uno sul quaderno (+1 punto). Versione semplificata: ascolta e disegna; meno esercizi: solo disegno.</dd></div>
+      <div><dt>Lettura</dt><dd>Sotto le caselle c'è sempre il collegamento a «Tante storie per giocare» (Gianni Rodari, storie a tre finali). Il lavoro su Rodari (📚) è diviso in due giorni: il 27/12 il bambino sceglie un racconto nell'app, lo legge o lo ascolta e sceglie il finale preferito (+1 punto); il 30/12 inventa sul quaderno un finale nuovo per lo stesso racconto (+1 punto). Versione semplificata: ascolta e disegna il finale; meno esercizi: finale in 2 frasi con disegno.</dd></div>
       <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Quaderni e fogli li controlli al rientro.</dd></div>
     </dl>
   </div>
@@ -244,10 +244,13 @@ const SIMPLE=()=>need("simple"),FEW=()=>need("few")||need("simple");
 
 /* ---------- le storie di Rodari legate ai giorni ---------- */
 const RODARI="https://claude.ai/artifact/SVLL5WCGhjJcdbxWNPEhp1";
-const STORIE={"12-24":{t:"Allarme nel presepio",ic:"🌟"},"12-27":{t:"Quando piovvero cappelli a Milano",ic:"🎩"},"12-30":{t:"Il cane che non sapeva abbaiare",ic:"🐶"},"01-03":{t:"Quei poveri fantasmi",ic:"👻"}};
+const STORIE={"12-27":{mode:"leggi"},"12-30":{mode:"scrivi"}};
 /* ---------- le 15 caselle ---------- */
 const DAYS=[
- {d:"12-23",m:"Matematica",ic:"🎅",t:"I regali di Babbo Natale",
+ {d:"12-23",m:"Matematica e Italiano",ic:"🎅",t:"I regali di Babbo Natale",
+  ita:{t:"Mi alleno in grammatica, pagina 1",p:"Apri il libro «Mi alleno in grammatica» a pagina 1: «Suoni duri e dolci C, G, SC». Fai gli esercizi direttamente sul libro.",
+   it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: scrivi i nomi con sce o sci, come nell'esempio.","Esercizio 2: completa le parole con sca, sco, scu.","Esercizio 4: scrivi le parole che derivano da «scienza»."],
+   simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: scrivi i nomi con sce o sci, come nell'esempio."]},
   full:{p:"Nel laboratorio di Babbo Natale gli elfi preparano i regali. Risolvi i problemi sul quaderno: scrivi i dati, l'operazione e la risposta.",it:["Lunedì gli elfi impacchettano 1.245 regali e martedì 1.368. Quanti regali in tutto?","Babbo Natale deve consegnare 4.500 regali. Ne ha già consegnati 2.750. Quanti ne mancano?","Sulla slitta ci sono 860 pacchi rossi e 575 pacchi verdi. Quanti pacchi ci sono? Quanti pacchi rossi ci sono più di quelli verdi?"]},
   simple:{p:"Risolvi i problemi sul quaderno: scrivi l'operazione e la risposta.",it:["Gli elfi hanno 125 regali. Ne fanno altri 30. Quanti regali hanno adesso?","Sulla slitta ci sono 48 pacchi. Babbo Natale ne consegna 20. Quanti pacchi restano?"]}},
  {d:"12-24",m:"Arte e Geometria",q:"foglio",ic:"⭐",t:"Il biglietto di auguri",
@@ -258,10 +261,19 @@ const DAYS=[
  {d:"12-27",m:"Matematica",ic:"🔢",t:"I numeri della fabbrica dei giocattoli",
   full:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Scomponi in k, h, da, u: 3.482 · 5.907 · 2.060","Scrivi in cifre: seimilacentoventi · ottomilaquindici","Metti in ordine dal più piccolo al più grande: 4.250 · 4.025 · 4.520 · 2.450"]},
   simple:{p:"La fabbrica dei giocattoli conta tutto! Scrivi sul quaderno.",it:["Disegna la tabella h, da, u e scrivi questi numeri, una cifra per casella: 482 · 607","Scrivi in cifre: trecento · venti · cinque"]}},
- {d:"12-28",m:"Geografia",q:"foglio",ic:"🗺️",t:"La mappa della stanza delle feste",
+ {d:"12-28",m:"Geografia e Italiano",q:"foglio",ic:"🗺️",t:"La mappa della stanza delle feste",
+  ita:[{t:"Mi alleno in grammatica, pagina 2",p:"Apri il libro «Mi alleno in grammatica» a pagina 2: «GN, NI, GLI, LI». Fai gli esercizi direttamente sul libro.",
+   it:["Esercizio 1: completa le parole con gn o ni.","Esercizio 3: completa le parole con gli o li.","Esercizio 2: colora le parole scritte in modo sbagliato e poi riscrivile giuste.","Esercizio 4: scrivi un pensierino con ciascuna parola: globo, glicine, inglese."],
+   simple:["Esercizio 1: completa le parole con gn o ni.","Esercizio 3: completa le parole con gli o li."]},
+   {ic:"📖",t:"Il mio albo illustrato",p:"Leggi con calma l'albo illustrato che ti ha dato la maestra. Puoi leggerlo insieme a un adulto. Poi lavora sul quaderno di italiano.",q:"📖 Sul quaderno di italiano scrivi la data e il titolo dell'albo. Riporta l'albo a scuola al rientro.",
+   it:["Disegna la copertina e scrivi il titolo e l'autore.","Scrivi in 3 frasi che cosa succede: all'inizio, poi, alla fine.","Scrivi chi sono i personaggi e dove si svolge la storia.","Disegna la parte che ti è piaciuta di più e scrivi perché."],
+   simple:["Disegna la copertina e scrivi il titolo.","Disegna la parte che ti è piaciuta di più e scrivi una frase."]}],
   full:{p:"Disegna sul foglio la pianta della stanza dove c'è l'albero di Natale, vista dall'alto.",it:["Disegna i mobili con forme semplici e l'albero con un cerchio verde.","Fai una legenda: un colore per ogni oggetto.","Disegna con le frecce il percorso dalla porta all'albero e descrivilo: «vado avanti 3 passi, giro a destra…»."]},
   simple:{p:"Disegna sul foglio la stanza con l'albero, vista dall'alto.",it:["Disegna la porta e l'albero (un cerchio verde).","Disegna una freccia dalla porta all'albero."]}},
- {d:"12-29",m:"Scienze",q:"foglio",ic:"🧊",t:"Il cubetto che sparisce",
+ {d:"12-29",m:"Scienze e Italiano",q:"foglio",ic:"🧊",t:"Il cubetto che sparisce",
+  ita:{t:"Mi alleno in grammatica, pagina 3",p:"Apri il libro «Mi alleno in grammatica» a pagina 3: «QU, CU, CUO, CQU». Fai gli esercizi direttamente sul libro.",
+   it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: leggi le frasi e metti le parole al posto giusto.","Esercizio 4: completa le parole."],
+   simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno."]},
   full:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino e osservalo ogni 15 minuti.",it:["Disegna sul foglio il cubetto all'inizio, dopo 15 minuti e dopo 30 minuti.","Scrivi in che stato è l'acqua all'inizio (solido) e alla fine (liquido).","Spiega con parole tue perché il ghiaccio si scioglie."]},
   simple:{p:"Con un adulto metti un cubetto di ghiaccio su un piattino.",it:["Disegna il cubetto all'inizio e alla fine.","Scrivi: all'inizio è solido, alla fine è liquido."]}},
  {d:"12-30",m:"Matematica",ic:"⛄",t:"Le operazioni del pupazzo di neve",
@@ -271,13 +283,22 @@ const DAYS=[
   full:{p:"Stasera finisce l'anno: si conta alla rovescia!",it:["Scrivi sul quaderno i numeri da 1.000 a 0, contando all'indietro di 100 in 100.","Inventa una filastrocca di 4 righe per il nuovo anno e scrivila.","Leggila battendo le mani a tempo: un battito per ogni sillaba."]},
   simple:{p:"Stasera finisce l'anno: si conta alla rovescia!",it:["Scrivi sul quaderno i numeri da 100 a 0, contando all'indietro di 10 in 10.","Leggili battendo le mani a ogni numero."]}},
  {d:"01-01",festa:"Capodanno",ic:"🎆",t:"Buon anno! I fuochi d'artificio",game:"countdown",p:"Fai partire i fuochi d'artificio: scegli sempre il numero giusto del conto alla rovescia!"},
- {d:"01-02",m:"Matematica",ic:"✖️",t:"Le palline dell'albero",
+ {d:"01-02",m:"Matematica e Italiano",ic:"✖️",t:"Le palline dell'albero",
+  ita:{t:"Mi alleno in grammatica, pagina 16",p:"Apri il libro «Mi alleno in grammatica» a pagina 16: «Nomi: generici, specifici, comuni e propri». Fai gli esercizi direttamente sul libro.",
+   it:["Esercizio 1: per ogni nome generico (cibo, fiori, felini, strumenti musicali, mobili) scrivi tre nomi specifici.","Esercizio 2: segna con una X se i nomi sono generici (G) o specifici (S).","Esercizio 3: collega con una freccia ogni nome comune al suo nome proprio.","Esercizio 4: segna con una X se i nomi sono comuni (C) o propri (P)."],
+   simple:["Esercizio 2: segna con una X se i nomi sono generici (G) o specifici (S).","Esercizio 4: segna con una X se i nomi sono comuni (C) o propri (P)."]},
   full:{p:"Su ogni ramo dell'albero ci sono 6 palline.",it:["Scrivi sul quaderno la tabellina del 6 fino a 6 × 10.","Disegna 4 rami con 6 palline ciascuno. Quante palline? Scrivi la moltiplicazione.","Se le palline sono 42, quanti rami ci sono?"]},
   simple:{p:"Su ogni ramo dell'albero ci sono 2 palline.",it:["Disegna sul quaderno 5 rami con 2 palline ciascuno.","Scrivi: 2 + 2 + 2 + 2 + 2 = ___ e 5 × 2 = ___"]}},
- {d:"01-03",m:"Geometria",ic:"📏",t:"Il pupazzo di linee",
+ {d:"01-03",m:"Geometria e Italiano",ic:"📏",t:"Il pupazzo di linee",
+  ita:{t:"Mi alleno in grammatica, pagina 4",p:"Apri il libro «Mi alleno in grammatica» a pagina 4: «Suoni difficili MB, MP». Fai gli esercizi direttamente sul libro.",
+   it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: riordina le sillabe e forma le parole.","Esercizio 4: completa la frase con parole con mb o mp."],
+   simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno."]},
   full:{p:"Disegna sul quaderno, usando il righello dove serve.",it:["Un pupazzo di neve fatto solo di linee curve chiuse.","Un albero di Natale fatto con una linea spezzata chiusa, con il suo tronco.","Accanto disegna una retta, una semiretta e un segmento (le rette con il tratteggio alle estremità) e scrivi i nomi."]},
   simple:{p:"Disegna sul quaderno.",it:["Un pupazzo di neve con tre cerchi: sono linee curve chiuse.","Un albero con una linea spezzata chiusa."]}},
- {d:"01-04",m:"Tecnologia",q:"foglio",ic:"🧶",t:"Di che cosa sono fatti?",
+ {d:"01-04",m:"Tecnologia e Italiano",q:"foglio",ic:"🧶",t:"Di che cosa sono fatti?",
+  ita:{t:"Mi alleno in grammatica, pagina 5",p:"Apri il libro «Mi alleno in grammatica» a pagina 5: «Doppie e sillabe». Fai gli esercizi direttamente sul libro.",
+   it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: cerchia le parole con le doppie.","Esercizio 3: riordina le sillabe e forma le parole.","Esercizio 4: dividi in sillabe le parole."],
+   simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 4: dividi in sillabe le parole della prima colonna."]},
   full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe…",it:["Fai una tabella sul foglio con tre colonne: oggetto, materiale, è fragile? (sì o no).","Scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."]},
   simple:{p:"Cerca in casa 3 oggetti delle feste.",it:["Disegnali sul foglio.","Accanto a ognuno scrivi il materiale: vetro, carta, plastica, stoffa o legno."]}},
  {d:"01-05",m:"Matematica",ic:"🧹",t:"Le caramelle della Befana",
@@ -380,10 +401,12 @@ function openDay(k){
   if(!x.festa){
     const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?v.it.slice(0,2):v.it;
     h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol></div>
-      <div class="quad">${x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno di matematica scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
+      <div class="quad">${x.q==="libro"?`📘 Fai gli esercizi sul libro «Mi alleno in grammatica» e portalo a scuola al rientro.`:x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno di matematica scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
   }else{
     h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
   }
+  [].concat(x.ita||[]).forEach(I=>{const ii=SIMPLE()?I.simple:FEW()?I.it.slice(0,2):I.it;
+    h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>${I.ic||"📘"} Italiano: ${esc(I.t)}</h3><p class="cons">${esc(I.p)}</p><ol>${ii.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol></div><div class="quad">${esc(I.q||"📘 Porta il libro «Mi alleno in grammatica» a scuola al rientro.")}</div>`})
   if(STORIE[k])h+=`<div class="lett" id="lett"></div>`;
   h+=`<div id="donebox" style="margin-top:16px"></div><div class="row"><button class="btn ghost" type="button" id="back">← Torna al calendario</button></div>`;
   host.innerHTML=h;
@@ -393,25 +416,27 @@ function openDay(k){
   host.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function lettBox(k){
-  const st=STORIE[k],box=$("#lett");if(!st||!box)return;const T=isT(),c=T?TD:C0(),r=c.lett[k]||{};
-  const steps=SIMPLE()?["Apri l'app e ascolta la storia (tocca 🔊).","Scegli il finale che ti piace di più.","Disegna sul quaderno il tuo finale."]:FEW()?["Apri l'app e leggi o ascolta la storia.","Scegli il finale che ti piace di più.","Disegna sul quaderno un finale nuovo, tutto tuo."]:["Apri l'app e leggi o ascolta la storia.","Leggi i tre finali e scegli quello che ti piace di più.","Sul quaderno inventa un quarto finale: scrivi 3 frasi e fai un disegno."];
-  box.innerHTML=`<h3 data-read>📚 La storia del giorno: ${st.ic} «${esc(st.t)}»</h3><p class="hint" style="margin:0">Da «Tante storie per giocare» di Gianni Rodari</p>
+  const st=STORIE[k],box=$("#lett");if(!st||!box)return;const T=isT(),c=T?TD:C0(),r=c.lett[k]||{},W=st.mode==="scrivi";
+  const steps=W?(SIMPLE()?["Ripensa al racconto di Rodari che hai letto il 27 dicembre.","Disegna sul quaderno un finale nuovo, tutto tuo.","Sotto il disegno scrivi il titolo del racconto."]:FEW()?["Ripensa al racconto di Rodari che hai letto il 27 dicembre.","Sul quaderno scrivi il titolo e inventa un finale nuovo in 2 frasi.","Fai un disegno del tuo finale."]:["Ripensa al racconto di Rodari che hai letto il 27 dicembre (se serve, riaprilo nell'app).","Sul quaderno scrivi il titolo e inventa un quarto finale, tutto tuo: almeno 3 frasi.","Rileggi quello che hai scritto e fai un disegno del tuo finale."])
+   :(SIMPLE()?["Apri l'app e scegli un racconto.","Ascolta la storia (tocca 🔊).","Scegli il finale che ti piace di più."]:["Apri l'app e scegli un racconto.","Leggi o ascolta la storia.","Leggi i tre finali e scegli quello che ti piace di più.","Sul quaderno scrivi il titolo del racconto: il 30 dicembre inventerai il tuo finale!"]);
+  box.innerHTML=`<h3 data-read>📚 ${W?"Il mio finale per la storia di Rodari":"Leggiamo una storia di Rodari"}</h3><p class="hint" style="margin:0">Da «Tante storie per giocare» di Gianni Rodari · ${W?"oggi scrivi":"oggi leggi, il 30 dicembre scrivi il finale"}</p>
    <ol>${steps.map(z=>`<li data-read>${esc(z)}</li>`).join("")}</ol>
-   <p style="margin:6px 0"><a class="btn" href="${RODARI}" target="_blank" rel="noopener">📖 Apri la storia ▶</a></p>
-   <p style="margin:10px 0 2px;font-weight:700" data-read>Quale finale hai scelto?</p>
-   <div class="fins">${[1,2,3].map(n=>`<button type="button" data-fin="${n}" aria-pressed="${r.f===n}">${n}°</button>`).join("")}</div>
-   ${r.ok?`<p class="lok">✓ Storia letta e finale inventato! +1 punto</p>`:`<button class="btn ghost" type="button" id="lettok">✓ Ho letto e ho inventato il mio finale</button>`}`;
+   <p style="margin:6px 0"><a class="btn" href="${RODARI}" target="_blank" rel="noopener">📖 Apri le storie ▶</a></p>
+   ${W?"":`<p style="margin:10px 0 2px;font-weight:700" data-read>Quale finale hai scelto?</p>
+   <div class="fins">${[1,2,3].map(n=>`<button type="button" data-fin="${n}" aria-pressed="${r.f===n}">${n}°</button>`).join("")}</div>`}
+   ${r.ok?`<p class="lok">✓ ${W?"Finale inventato!":"Storia letta!"} +1 punto</p>`:`<button class="btn ghost" type="button" id="lettok">✓ ${W?"Ho scritto il mio finale":"Ho letto la storia"}</button>`}`;
   const sv=()=>{c.lett[k]=r;if(!T)L.save();lettBox(k)};
   $$("[data-fin]",box).forEach(b=>b.addEventListener("click",()=>{r.f=+b.dataset.fin;sv()}));
-  const ok=$("#lettok",box);if(ok)ok.addEventListener("click",()=>{if(!r.f){L.toast("Prima scegli il finale che ti piace di più.");return}r.ok=Date.now();if(!T){L.add(1)}L.ding();L.toast("Bravo lettore! +1 punto");sv()});
+  const ok=$("#lettok",box);if(ok)ok.addEventListener("click",()=>{if(!W&&!r.f){L.toast("Prima scegli il finale che ti piace di più.");return}r.ok=Date.now();if(!T){L.add(1)}L.ding();L.toast((W?"Bravo scrittore!":"Bravo lettore!")+" +1 punto");sv()});
 }
+
 function doneBox(k){
   const x=DAYS.find(z=>z.d===k),c=isT()?TD:C0(),dn=!!c.done[k],box=$("#donebox");if(!box)return;
   const F=[["bene","😀 Facile"],["dubbio","🤔 Un po' difficile"],["aiuto","🆘 Difficile"]];
   if(dn){box.innerHTML=okB(x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
     $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(isT()){TD.face[k]=b.dataset.face;doneBox(k);return}C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
   if(x.festa){box.innerHTML="";return}
-  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul ${x.q==="foglio"?"foglio":"quaderno"}</button>`;
+  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul ${x.q==="libro"?"libro":x.q==="foglio"?"foglio":"quaderno"}${x.ita?" e sul libro":""}</button>`;
   $("#fatto").addEventListener("click",()=>finishDay(k,false));
 }
 function finishDay(k,game){
