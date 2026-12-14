@@ -25,6 +25,11 @@ C.SUBJ=[
   {k:"civ",n:"Educazione civica",a:"Distintivo del cittadino",c:"#1F8A8A",el:"della Comunità",cos:"Custode delle regole",item:"il distintivo del buon cittadino"},
   {k:"imp",n:"Atteggiamenti",a:"",c:"#C9A21B",el:"dell'Amicizia",cos:"Amico del cuore",item:"il cuore luminoso"}
 ];
+/* cartelle: raggruppano le app nel portale senza essere materie (le stelle restano nella materia dell'app, campo s) */
+C.FOLDERS=[{k:"vac",n:"Il calendario delle feste",c:"#C0392B",folder:true,shared:1}];
+C.GROUPS=C.SUBJ.concat(C.FOLDERS);
+C.groupOf=function(k){for(var i=0;i<C.GROUPS.length;i++)if(C.GROUPS[i].k===k)return C.GROUPS[i];return null};
+C.gKey=function(g){return g.f||g.s||"imp"};
 C.POW=[null,
   {n:"Scintilla",d:"Piccole scintille magiche ti girano intorno.",perk:"Indizio magico: durante una sfida puoi chiedere un aiuto."},
   {n:"Aura",d:"Una luce colorata ti avvolge tutto.",perk:"Seconda possibilità: puoi ritentare una risposta sbagliata."},
@@ -48,7 +53,7 @@ C.GAMES=[
   {k:"problemi",by:"t1",t:"Gli Investigatori dei Problemi",s:"mat",href:"problemi.html",d:"Leggi il caso, trova dati e domanda, scegli l'operazione e risolvi. Con la domanda nascosta e i problemi da inventare."},
   {k:"specchio",by:"t1",t:"Lo Specchio Magico",s:"imp",href:"specchio.html",d:"A fine lezione, ogni giorno: ho capito? Come mi sono comportato? Mi è piaciuta? Una stella al giorno."},
   {k:"linee",by:"t1",t:"Le linee",s:"mat",href:"linee.html",d:"La prova sulle linee sul tablet: tipi di linee, regioni, retta, semiretta e segmento, parallele e perpendicolari, disegni sui puntini. Correzione automatica."},
-  {k:"calendario",by:"t1",shared:1,t:"Il calendario delle feste",s:"mat",href:"calendario.html",d:"Dal 23 dicembre al 6 gennaio: ogni giorno una casella con un esercizio da fare sul quaderno o un gioco delle feste, e l'avatar natalizio che cresce."},
+  {k:"calendario",by:"t1",shared:1,t:"Il calendario delle feste",s:"mat",f:"vac",href:"calendario.html",d:"Dal 23 dicembre al 6 gennaio: ogni giorno una casella con un esercizio da fare sul quaderno o un gioco delle feste, e l'avatar natalizio che cresce."},
   {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."},
@@ -56,7 +61,7 @@ C.GAMES=[
   {k:"ita-crucipuzzle",byName:"Chiara",ext:true,t:"Crucipuzzle",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/crucipuzzlesalva/",d:"Inventa tu un crucipuzzle."},
   {k:"ita-schiaccianoci",byName:"Chiara",ext:true,t:"Il laboratorio dello Schiaccianoci",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/schiaccianoci/",d:"Lettura e grammatica."},
 ];
-C.BUILD="1214d";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1214f";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
@@ -156,6 +161,7 @@ var IC={
   imp:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z" fill="#fff"/>',
   ita:'<path d="M19 3C11 5 7 11 6 19l2 1c1-3 3-5 6-6-2 0-3-.5-4-1 3 0 5-1 6-3-1 0-2 0-3-.5C16 8 18 6 19 3z" fill="#fff"/>',
   civ:'<circle cx="8" cy="8" r="3" fill="#fff"/><circle cx="16" cy="8" r="3" fill="#fff"/><path d="M2.5 19c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM10.5 19c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6z" fill="#fff"/>',
+  vac:'<rect x="4" y="10" width="16" height="10" rx="1.5" fill="#fff"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#fff"/><path d="M12 7C10 3 6 3 7 6c.5 1.4 3 1 5 1zM12 7c2-4 6-4 5-1-.5 1.4-3 1-5 1z" fill="#fff"/>',
   sto:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
 };
 C.icon=function(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||IC.imp)+'</svg>'};

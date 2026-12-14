@@ -265,7 +265,7 @@ button,.btn,.tab,.pill,.opt,.chip,.gcard,.cmd,.tile,.pslot,.pdrag{-webkit-user-s
 .rtab tr.none td{color:var(--muted);font-style:italic}
 .rtab tfoot td{background:var(--sea-soft);border-bottom:0}
 </style>
-<link rel="stylesheet" href="cuccioli.css?v=1214d">
+<link rel="stylesheet" href="cuccioli.css?v=1214f">
 <style id="magia">
 /* ===== Tema "scuola di magia": cielo notturno, pergamena, oro ===== */
 :root:not(#_){
@@ -462,9 +462,9 @@ details.fold>.fbody{padding:14px 18px 18px}
   <p class="note" id="saveState"></p>
 </div>
 <script src="config.js"></script>
-<script src="registro.js?v=1214d"></script>
-<script src="cuccioli.js?v=1214d"></script>
-<script src="stagioni.js?v=1214d"></script>
+<script src="registro.js?v=1214f"></script>
+<script src="cuccioli.js?v=1214f"></script>
+<script src="stagioni.js?v=1214f"></script>
 <script>
 (function(){
 "use strict";
@@ -570,24 +570,24 @@ function setupPanel(){
 }
 /* ---------- pagine per materia ---------- */
 function kidGames(){return C.allGames().filter(function(g){return !C.isOff(g.k)})}
-function kidCard(g,sd){var t=C.tById(g.by||"t1");return gameCard(g,'<span>Vesti da '+esc(sd.cos)+'</span>'+(g.shared&&C.teachers().length>1?'<span class="gby">'+C.teachers().map(function(x){return C.tAvatar(x)}).join('')+'con le maestre</span>':t&&C.teachers().length>1?'<span class="gby">'+C.tAvatar(t)+'con la '+esc(C.tName(t))+'</span>':''),g.ext?'Apri ▶':'Gioca ▶')}
+function kidCard(g,sd){var t=C.tById(g.by||"t1");return gameCard(g,'<span>Vesti da '+esc((C.subjOf(g.s)||sd).cos||'')+'</span>'+(g.shared&&C.teachers().length>1?'<span class="gby">'+C.teachers().map(function(x){return C.tAvatar(x)}).join('')+'con le maestre</span>':t&&C.teachers().length>1?'<span class="gby">'+C.tAvatar(t)+'con la '+esc(C.tName(t))+'</span>':''),g.ext?'Apri ▶':'Gioca ▶')}
 function teachCard(g,sd){var off=C.isOff(g.k);
   return gameCard(g,'<span class="offrow"><button class="btn sm offbtn'+(off?' off':'')+'" type="button" data-act="appoff" data-id="'+esc(g.k)+'" aria-pressed="'+(!off)+'">'+(off?'🔒 Disattivata':'✅ Attiva')+'</button><small>'+(off?'I bambini non la vedono':'I bambini la vedono')+'</small></span>'+(g.ext?'<button class="btn sm danger" type="button" data-act="lnkdel" data-id="'+esc(g.k)+'">Togli</button>':''),g.ext?'Apri il link ▶':'Apri come maestra ▶').replace('class="game"','class="game'+(off?' isoff':'')+'"')}
 function subjTiles(list,pre,p){
-  var groups=C.SUBJ.map(function(s){return {s:s,g:list.filter(function(g){return (g.s||"imp")===s.k})}}).filter(function(x){return x.g.length});
+  var groups=C.GROUPS.map(function(s){return {s:s,g:list.filter(function(g){return C.gKey(g)===s.k})}}).filter(function(x){return x.g.length});
   if(!groups.length)return '<p class="note">Per ora non ci sono app.</p>';
-  return '<div class="stiles">'+groups.map(function(x){var st=p?((p.sj||{})[x.s.k]||0):null;
-    return '<a class="stile" href="#'+pre+x.s.k+'" style="--c:'+x.s.c+'"><span class="sti">'+(p?C.avatar(p,{subj:x.s.k,medals:false,powers:false}):'<span class="ic">'+C.icon(x.s.k)+'</span>')+'</span><b>'+esc(x.s.n)+'</b><small>'+x.g.length+(x.g.length===1?' app':' app')+(st!==null?' · '+st+' ★':'')+'</small></a>'}).join("")+'</div>';
+  return '<div class="stiles">'+groups.map(function(x){var st=p&&!x.s.folder?((p.sj||{})[x.s.k]||0):null;
+    return '<a class="stile" href="#'+pre+x.s.k+'" style="--c:'+x.s.c+'"><span class="sti">'+(p&&!x.s.folder?C.avatar(p,{subj:x.s.k,medals:false,powers:false}):'<span class="ic">'+C.icon(x.s.k)+'</span>')+'</span><b>'+esc(x.s.n)+'</b><small>'+x.g.length+(x.g.length===1?' app':' app')+(st!==null?' · '+st+' ★':'')+'</small></a>'}).join("")+'</div>';
 }
 function viewSubjPage(k,teach){
-  var sd=C.subjOf(k);if(!sd){location.hash=teach?"#maestra":"";return}
+  var sd=C.groupOf(k);if(!sd){location.hash=teach?"#maestra":"";return}
   var w=C.who(),p=!teach&&w&&C.pupils[w],me=C.me()||C.teachers()[0];
   var list=teach?C.allGames().filter(function(g){return C.owns(g,me.id)}):kidGames();
-  var all=list,mine=list.filter(function(g){return (g.s||"imp")===k});
-  var others=C.SUBJ.filter(function(s){return all.some(function(g){return (g.s||"imp")===s.k})});
+  var all=list,mine=list.filter(function(g){return C.gKey(g)===k});
+  var others=C.GROUPS.filter(function(s){return all.some(function(g){return C.gKey(g)===s.k})});
   var h=(teach?tbar():'<div class="hello"><b>Ciao '+esc(p.n)+'!</b><button class="btn sm" data-act="logout">Non sono io / Esci</button></div>');
   h+='<div class="subjnav" role="navigation" aria-label="Materie"><a class="btn sm" href="#'+(teach?'maestra':'')+'">← '+(teach?'La classe':'La mia pagina')+'</a>'+others.map(function(s){return '<a class="sj" href="#'+(teach?'am-':'m-')+s.k+'" style="--c:'+s.c+'" aria-current="'+(s.k===k)+'"><i></i>'+esc(s.n)+'</a>'}).join("")+'</div>';
-  h+='<section class="spage" style="--c:'+sd.c+'"><div class="sphead"><div class="spav">'+(p?C.avatar(p,{subj:k,medals:false,powers:false}):(me&&me.img?C.tFigure(me,k):C.icon(k)))+'</div><div><p class="sec" style="margin:0">'+(teach?'Le mie app di':'I giochi di')+'</p><h2>'+esc(sd.n)+'</h2><p>'+(p?'Qui ti vesti da '+esc(sd.cos)+'. Hai '+(((p.sj||{})[k])||0)+' stelle in '+esc(sd.n)+'.':mine.length+(mine.length===1?' app':' app')+' in questa materia.')+'</p></div></div>'+
+  h+='<section class="spage" style="--c:'+sd.c+'"><div class="sphead"><div class="spav">'+(sd.folder?'<span class="ic">'+C.icon(k)+'</span>':p?C.avatar(p,{subj:k,medals:false,powers:false}):(me&&me.img?C.tFigure(me,k):C.icon(k)))+'</div><div><p class="sec" style="margin:0">'+(sd.folder?(teach?'Le mie app della cartella':'I giochi della cartella'):teach?'Le mie app di':'I giochi di')+'</p><h2>'+esc(sd.n)+'</h2><p>'+(sd.folder?mine.length+' app in questa cartella.'+(sd.shared?' È condivisa tra le due maestre.':''):p?'Qui ti vesti da '+esc(sd.cos)+'. Hai '+(((p.sj||{})[k])||0)+' stelle in '+esc(sd.n)+'.':mine.length+(mine.length===1?' app':' app')+' in questa materia.')+'</p></div></div>'+
     (mine.length?'<div class="games">'+mine.map(function(g){return teach?teachCard(g,sd):kidCard(g,sd)}).join("")+'</div>':'<p class="note">In questa materia non ci sono app.</p>')+'</section>';
   app.innerHTML=h;
 }
@@ -612,13 +612,13 @@ function viewClassSubj(k){
 }
 /* app raggruppate per materia, nell'ordine delle materie; con più materie compaiono i filtri */
 function bySubj(list,card,key){
-  var groups=C.SUBJ.map(function(s){return {s:s,g:list.filter(function(g){return (g.s||"imp")===s.k})}}).filter(function(x){return x.g.length});
+  var groups=C.GROUPS.map(function(s){return {s:s,g:list.filter(function(g){return C.gKey(g)===s.k})}}).filter(function(x){return x.g.length});
   var f=(ST.gsub||{})[key]||"all";if(f!=="all"&&!groups.some(function(x){return x.s.k===f}))f="all";
   var h=groups.length>1?'<div class="subj sfil" role="group" aria-label="Materia"><button class="sj" style="--c:var(--violet)" data-act="gsub" data-k="'+key+'" data-v="all" aria-pressed="'+(f==="all")+'">Tutte</button>'+groups.map(function(x){return '<button class="sj" style="--c:'+x.s.c+'" data-act="gsub" data-k="'+key+'" data-v="'+x.s.k+'" aria-pressed="'+(f===x.s.k)+'"><i></i>'+esc(x.s.n)+' <small>'+x.g.length+'</small></button>'}).join("")+'</div>':'';
   return h+groups.filter(function(x){return f==="all"||x.s.k===f}).map(function(x){
     return '<div class="sgroup" style="--c:'+x.s.c+'"><p class="sgh"><span class="sgi">'+C.icon(x.s.k)+'</span><span>'+esc(x.s.n)+'</span><small>'+x.g.length+(x.g.length===1?' app':' app')+'</small></p><div class="games">'+x.g.map(function(g){return card(g,x.s)}).join("")+'</div></div>'}).join("");
 }
-function gameCard(g,extra,cta){var sd=C.subjOf(g.s)||C.subjOf("imp");
+function gameCard(g,extra,cta){var sd=(g.f&&C.groupOf(g.f))||C.subjOf(g.s)||C.subjOf("imp");
   return '<a class="game" href="'+esc(g.href)+'"'+(g.ext?' target="_blank" rel="noopener"':'')+' style="--c:'+sd.c+';background:#fff;background:color-mix(in srgb,'+sd.c+' 30%,#fff)"><b>'+esc(g.t)+(g.ext?' <small class="lnk">link</small>':'')+'</b><span>'+esc(g.d)+'</span>'+extra+'<em>'+cta+'</em></a>'}
 function tbar(){var me=C.me();return '<div class="tbar"><b class="tme">'+C.tAvatar(me)+'<span>'+(me?'Maestra '+esc(me.n):'Area maestra')+'</span></b><div class="row"><a class="btn sm" href="#maestre">Maestre</a><a class="btn sm" href="#maestra">La classe</a><a class="btn sm" href="#alunni">Alunni</a><a class="btn sm" href="#codici">Codici</a><a class="btn sm" href="#risultati">Risultati</a><a class="btn sm" href="#backup">Backup</a><button class="btn sm" data-act="tout">Esci dall\'area maestra</button></div></div>'}
 function viewPupils(){
