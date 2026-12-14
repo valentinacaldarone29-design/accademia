@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1214m">
-<link rel="stylesheet" href="land.css?v=1214m">
+<link rel="stylesheet" href="cuccioli.css?v=1214n">
+<link rel="stylesheet" href="land.css?v=1214n">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -270,8 +270,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1214m"></script>
-<script src="cuccioli.js?v=1214m"></script>
+<script src="registro.js?v=1214n"></script>
+<script src="cuccioli.js?v=1214n"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -504,6 +504,7 @@ function opsSet(n){
 }
 const GAMES={
  albero(host,done){
+  const SL=new Image();SL.src=window.SLITTA||((CQ.base||"")+"img/slitta.webp?v=1");
   const GOAL=FEW()?10:15,SPD=SIMPLE()?.75:FEW()?.85:1,GOOD=["🎁","🎁","⭐","🍪","🍬","🧸","🎁"];
   host.innerHTML=`<div class="cd"><div class="sled"><canvas id="sc" aria-label="Gioco: prendi i regali con la slitta"></canvas><div class="shud"><span id="sgot">🎁 0 / ${GOAL}</span></div></div>
     <div class="cdo"><button type="button" id="sl" aria-label="Sinistra">◀</button><button type="button" id="sr" aria-label="Destra">▶</button></div><div id="sfb"></div></div>`;
@@ -526,13 +527,13 @@ const GAMES={
     emo("🌙",W*.88,H*.13,W*.07);
     cx.fillStyle="#fff";flakes.forEach(f=>{f.y+=f.v*dt;if(f.y>1)f.y=0;cx.globalAlpha=.7;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill()});cx.globalAlpha=1;
     cx.fillStyle="#eef5ff";cx.beginPath();cx.ellipse(W*.5,H*1.02,W*.7,H*.12,0,0,7);cx.fill();
-    const sy=H*.84,sw=W*.17;
+    const iw=W*.26,ih=iw*.855,bot=H*.98,sy=bot-ih*.72,sw=iw*.8;
     items=items.filter(it=>{it.y+=it.v*dt;const x=it.x*W,y=it.y*H,sz=W*.075;
       if(it.bad){cx.fillStyle="#222";cx.strokeStyle="#ff9b6b";cx.lineWidth=3;cx.beginPath();cx.arc(x,y,sz*.36,0,7);cx.fill();cx.stroke();cx.fillStyle="#555";cx.beginPath();cx.arc(x-sz*.12,y-sz*.1,sz*.1,0,7);cx.fill()}else emo(it.e,x,y,sz);
       if(y>sy-sz*.5&&y<sy+sz*.4&&Math.abs(x-sx*W)<sw*.55){if(it.bad){coal++;got=Math.max(0,got-1);msgT="Carbone! −1";msg=900;L.buzz()}else{got++;msgT=pick(["Preso!","Bravo!","Evviva!","Ancora!"]);msg=700;L.ding()}return false}
       return y<H+sz});
-    emo("🛷",sx*W,sy+W*.02,W*.13);emo("🎅",sx*W-W*.015,sy-W*.035,W*.085);
-    if(msg>0){msg-=dt;cx.fillStyle="#ffd24a";cx.font=`700 ${Math.round(W*.05)}px sans-serif`;cx.textAlign="center";cx.fillText(msgT,sx*W,sy-W*.12)}
+    if(SL.complete&&SL.naturalWidth)cx.drawImage(SL,sx*W-iw/2,bot-ih,iw,ih);else{emo("🛷",sx*W,sy+W*.06,W*.13);emo("🎅",sx*W,sy,W*.085)}
+    if(msg>0){msg-=dt;cx.fillStyle="#ffd24a";cx.font=`700 ${Math.round(W*.05)}px sans-serif`;cx.textAlign="center";cx.fillText(msgT,sx*W,bot-ih-W*.03)}
     $("#sgot",host).textContent=`🎁 ${got} / ${GOAL}`;
     if(got>=GOAL){over=true;cx.fillStyle="rgba(22,38,79,.55)";cx.fillRect(0,0,W,H);emo("🎄",W/2,H*.45,W*.22);
       $("#sfb",host).innerHTML=okB("Hai salvato tutti i regali! Buon Natale!",[coal?`Hai preso anche ${coal} pezzi di carbone, ma Babbo Natale ti perdona!`:"Nemmeno un pezzo di carbone!"]);
@@ -705,6 +706,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1214m"></script>
-<script src="valuta.js?v=1214m"></script>
+<script src="land.js?v=1214n"></script>
+<script src="valuta.js?v=1214n"></script>
 </body></html>

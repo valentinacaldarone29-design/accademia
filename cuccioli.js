@@ -61,7 +61,7 @@ C.GAMES=[
   {k:"ita-crucipuzzle",byName:"Chiara",ext:true,t:"Crucipuzzle",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/crucipuzzlesalva/",d:"Inventa tu un crucipuzzle."},
   {k:"ita-schiaccianoci",byName:"Chiara",ext:true,t:"Il laboratorio dello Schiaccianoci",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/schiaccianoci/",d:"Lettura e grammatica."},
 ];
-C.BUILD="1214m";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
+C.BUILD="1214n";C.GAMES.forEach(function(g){if(!g.ext&&/\.html$/.test(g.href))g.href+="?v="+C.BUILD});
 /* aggiornamento automatico: se sul server c'è una versione più nuova, ricarica la pagina saltando la copia in memoria */
 (function(){try{
   if(!window.fetch||location.protocol==="file:")return;
