@@ -1,0 +1,330 @@
+<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta http-equiv="Cache-Control" content="no-cache"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5B3F99"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L'orientamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="cuccioli.css?v=1214a">
+<link rel="stylesheet" href="land.css?v=1214a">
+<link rel="stylesheet" href="lab.css">
+<style>
+:root{--lp:#5B3F99;--lp-soft:#EFEAF8}
+.tabs a .ti{margin-right:4px}
+.exh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.exh .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lp);color:#fff;font:700 20px var(--font-display);flex:none}
+.exh h2{margin:0;flex:1;min-width:200px}
+.exh .pts{font:700 15px var(--font-display);color:var(--muted)}
+.cons{font-size:19px;margin:4px 0 10px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.card{display:grid;gap:8px;justify-items:center;align-content:start;padding:10px;border-radius:18px;border:2px solid var(--line);background:var(--surface)}
+.card.exm{border-color:#2E9E5B;background:var(--good-soft)}
+.card.exm small{font-weight:700;color:#2E7D4F}
+.card svg.d{width:100%;max-width:170px;height:auto;background:#F6F8FD;border-radius:12px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.opts button{min-height:44px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;font:700 16px var(--font-display);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--lp);background:var(--lp);color:#fff}
+.opts button:disabled{cursor:default}
+.opts button.ok{border-color:#2E9E5B;background:var(--good-soft);color:var(--ink)}
+.opts button.ko{border-color:#E5484D;background:#FFECEC;color:var(--ink)}
+.card.res-ok{border-color:#2E9E5B}.card.res-ko{border-color:#E5484D}
+.sol{font-weight:700;color:#B3261E;font-size:15px}
+.regw{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.regw{grid-template-columns:minmax(260px,360px) minmax(0,1fr);align-items:start}}
+.regw svg{width:100%;height:auto;background:#F6F8FD;border-radius:16px}
+.regrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.regrow b{font:700 20px var(--font-display);min-width:96px}
+.vf{display:grid;gap:8px}
+.vf .row2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}
+.vf .row2 span{flex:1;min-width:220px;font-size:18px}
+.grid{width:100%;max-width:560px;height:auto;display:block;background:#fff;border:2px solid var(--line);border-radius:14px;touch-action:manipulation}
+.grid .gd{cursor:pointer}
+.gtask{margin:10px 0 18px}
+.gtask h3{margin:0 0 6px}
+.num{width:110px;min-height:48px;border-radius:12px;border:2px solid var(--lp);font:700 22px var(--font-display);text-align:center}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--surface2);border:2px solid var(--line)}
+.dots i.on{background:var(--lp);border-color:var(--lp)}.dots i.done{background:#c9b8ec}
+.score{font:700 30px var(--font-display);color:var(--lp)}
+.pertab{width:100%;border-collapse:collapse;margin-top:8px}.pertab td{padding:6px 8px;border-bottom:1px solid var(--line)}.pertab td:last-child{text-align:right;font-weight:700}
+.vlist{display:flex;flex-wrap:wrap;gap:8px}
+.banner{border:3px solid var(--lp);background:var(--lp-soft)}
+.rose{width:100%;max-width:340px;height:auto;background:#F6F8FD;border-radius:16px}
+.vf .row2 .opts{justify-content:flex-start}
+.txta{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--lp);padding:10px 12px;font:400 19px var(--font-body,inherit)}
+.vf .row2.res-ok{border-color:#2E9E5B}.vf .row2.res-ko{border-color:#E5484D}
+.ans-txt{white-space:pre-wrap;padding:10px 12px;border-radius:12px;background:var(--surface2)}
+</style>
+<link rel="stylesheet" href="gioco.css?v=1">
+</head><body>
+
+<header>
+  <svg class="deco" viewBox="0 0 200 170" aria-hidden="true">
+    <circle cx="100" cy="88" r="62" fill="none" stroke="#4B97AB" stroke-width="6" opacity=".8"/>
+    <path d="M100 18 L112 88 L100 158 L88 88 Z" fill="#F2862E" opacity=".85"/>
+    <path d="M30 88 L100 76 L170 88 L100 100 Z" fill="#5B3F99" opacity=".7"/>
+  </svg>
+  <div class="wrap">
+    <div class="top"><div>
+      <p class="eyebrow">Geografia · Classe terza</p>
+      <h1>L'orientamento</h1>
+      <p class="lead">Un esercizio alla volta: leggi la consegna, scegli la risposta e vai avanti. Alla fine tocca «Consegna».</p>
+    </div></div>
+    <div class="board">
+      <div class="stars"><b id="stars">0</b><small>stelle</small></div>
+      <ul class="badges" id="badges" aria-label="Badge"></ul>
+    </div>
+    <div id="cq-chip"></div>
+    <div class="who" id="who" hidden><span>Esploratore: <b id="who-name"></b></span><button class="link" id="switch" type="button">Cambia alunno</button><a class="link" href="index.html">Accademia dei Talenti</a></div>
+  </div>
+</header>
+
+<nav aria-label="Argomenti" hidden>
+  <div class="wrap"><div class="tabs">
+    <a href="#lezione" data-teacher hidden>Per la maestra</a>
+    <a href="#prova"><span class="ti" aria-hidden="true">🧭</span>L'orientamento</a>
+    <a href="#valuta"><span class="ti" aria-hidden="true">🪞</span>Come è andata?</a>
+  </div></div>
+</nav>
+
+<main class="wrap" hidden>
+<section class="view" id="sec-lezione" hidden data-lp="off">
+  <div class="panel">
+    <p class="eyebrow">Per la maestra</p>
+    <h2>L'orientamento</h2>
+    <dl class="facts" style="margin-top:12px">
+      <div><dt>Che cosa c'è</dt><dd>La prova sulle pagine 104-108 (L'orientamento, i punti cardinali, orientarsi di giorno e di notte), da fare sul tablet un esercizio alla volta: completare le frasi, vero o falso, gli altri nomi dei punti cardinali, la Rosa dei venti da completare, orientarsi con il Sole, trovare i punti mancanti, la Stella Polare e un problema da ragionare. La correzione è automatica.</dd></div>
+      <div><dt>Versioni</dt><dd>Ogni bambino vede la versione scelta nella sua scheda (Bisogni): completa (41 punti, come la Scheda A), «Meno esercizi» (29 punti), «Versione semplificata» (21 punti, come la Scheda B, in stampato maiuscolo e solo con scelte tra due risposte). Con «Ascolto» c'è il 🔊 su consegne e domande.</dd></div>
+      <div><dt>Ultima domanda</dt><dd>«I tuoi punti di riferimento» è una risposta scritta: non conta nel punteggio e la leggi tu, qui sotto o nel foglio dei risultati.</dd></div>
+      <div><dt>Risultati</dt><dd>Nei Risultati dell'Accademia, foglio «L'orientamento». Qui sotto puoi aprire la prova di ogni bambino e vedere le sue risposte.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Le prove dei bambini</p>
+    <h3>Guarda le risposte di un alunno</h3>
+    <div class="vlist" id="vlist"><span class="hint">Carico…</span></div>
+  </div>
+</section>
+
+<section class="view" id="sec-prova" hidden data-lp="off">
+  <div class="panel" id="host"></div>
+</section>
+
+<section class="view" id="sec-valuta" hidden>
+  <div class="panel">
+    <p class="eyebrow">Scheda di autovalutazione</p>
+    <h2>Come è andata con l'orientamento?</h2>
+    <p class="lead">Scegli il gradino giusto per te. Non ci sono risposte sbagliate.</p>
+    <form id="vform" autocomplete="off"><div id="vitems"></div>
+      <fieldset class="item"><legend>Che cosa mi è piaciuto di più?</legend><div class="likes" id="vlikes"></div></fieldset></form>
+    <div class="row"><button class="btn" id="v-done" type="button" disabled>Ho finito</button></div>
+    <div class="summary" id="v-sum" hidden></div>
+  </div>
+</section>
+<p class="foot">Le stelle fanno crescere il tuo avatar dell'Accademia dei Talenti in Geografia.</p>
+</main>
+
+<script src="config.js"></script>
+<script src="registro.js?v=1214a"></script>
+<script src="cuccioli.js?v=1214a"></script>
+<script src="lab.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli;
+const P="#5B3F99",K="#1d1d1f",AX="#8a94ad";
+/* ---------- disegni ---------- */
+/* Rosa dei venti con le caselle lettera: map = {lettera: direzione} */
+const DIRS={N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315};
+function rosa(map,big){
+  const cx=170,cy=170,pt=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)],f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
+  const arm=(a,R,ri)=>`<polygon points="${cx},${cy} ${f(pt(a,R))} ${f(pt(a-45,ri))}" fill="#4B97AB" fill-opacity=".45" stroke="${AX}" stroke-width="1.5"/><polygon points="${cx},${cy} ${f(pt(a,R))} ${f(pt(a+45,ri))}" fill="#fff" stroke="${AX}" stroke-width="1.5"/>`;
+  let s=`<circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="${AX}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="75" fill="none" stroke="${AX}" stroke-width="1"/>`;
+  [45,135,225,315].forEach(a=>s+=arm(a,72,14));[0,90,180,270].forEach(a=>s+=arm(a,112,22));
+  s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${P}"/>`;
+  const bw=big?64:50,bh=big?40:34;
+  Object.keys(map).forEach(k=>{const a=DIRS[map[k]],dg=a%90!==0,p=pt(a,dg?150:142);
+    s+=`<rect x="${(p[0]-bw/2).toFixed(1)}" y="${(p[1]-bh/2).toFixed(1)}" width="${bw}" height="${bh}" rx="9" fill="#fff" stroke="${P}" stroke-width="2.5"/><text x="${p[0].toFixed(1)}" y="${(p[1]+8).toFixed(1)}" text-anchor="middle" font-size="${big?24:21}" font-weight="700" fill="${P}">${k}</text>`});
+  return `<svg class="rose" viewBox="0 0 340 340" role="img" aria-label="Rosa dei venti con le caselle da completare">${s}</svg>`;
+}
+/* bambino visto da dietro con le braccia aperte, il Sole che sorge a destra */
+function bimbo(up){
+  const T=t=>up?t.toUpperCase():t;
+  return `<svg class="rose" viewBox="0 0 340 250" role="img" aria-label="${esc(T("Un bambino con le braccia aperte e il Sole che sorge alla sua destra"))}">
+  <ellipse cx="170" cy="222" rx="150" ry="18" fill="#DCEFD9"/>
+  <g stroke="#F2B705" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(300+24*Math.cos(r)).toFixed(1)}" y1="${(80+24*Math.sin(r)).toFixed(1)}" x2="${(300+33*Math.cos(r)).toFixed(1)}" y2="${(80+33*Math.sin(r)).toFixed(1)}"/>`}).join("")}</g>
+  <circle cx="300" cy="80" r="18" fill="#FFD43B" stroke="#F2B705" stroke-width="2"/>
+  <rect x="150" y="150" width="14" height="66" rx="6" fill="#8E6FC9"/><rect x="176" y="150" width="14" height="66" rx="6" fill="#8E6FC9"/>
+  <rect x="146" y="88" width="48" height="70" rx="14" fill="#F2862E"/>
+  <line x1="70" y1="100" x2="270" y2="100" stroke="#F2862E" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="170" cy="66" r="22" fill="#F4C542"/>
+  <text x="70" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="${K}">${T("sinistro")}</text>
+  <text x="262" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="${K}">${T("destro")}</text>
+  </svg>`;
+}
+
+/* ---------- la prova, nelle tre versioni ---------- */
+const CAR=["Nord","Sud","Est","Ovest"],VF=["vero","falso"],SIG=["N","NE","E","SE","S","SO","O","NO"];
+const NOMI=["Settentrione o Mezzanotte","Meridione o Mezzogiorno","Oriente o Levante","Occidente o Ponente"];
+function prof(){const v=V();if(v.sub&&v.prof!=null)return v.prof;if(VIEW)return VIEW._prof||"";return CQ.need&&CQ.need("simple")?"simple":CQ.need&&CQ.need("few")?"few":""}
+const FIX=new Set();
+[CAR,VF,SIG,NOMI,["NORD","SUD","EST","OVEST"],["VERO","FALSO"]].forEach(x=>FIX.add(x.join("|")));
+const ROSA8={A:"O",B:"N",C:"SE",D:"NE",E:"S",F:"NO",G:"E",H:"SO"};
+/* le risposte a scelta libera in ordine misto ma sempre uguale (le liste fisse restano in ordine) */
+const hs=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h};
+function build(p){const ex=build0(p);ex.forEach(e=>{if(e.k==="rows")e.items.forEach(it=>{if(!FIX.has(it[2].join("|")))it[2]=it[2].slice().sort((x,y)=>hs(it[0]+x)-hs(it[0]+y))})});return ex}
+function build0(p){
+  if(p==="simple"){const C4=["NORD","SUD","EST","OVEST"],V2=["VERO","FALSO"];return [
+    {t:"COMPLETA LE FRASI.",c:"TOCCA LA PAROLA GIUSTA.",k:"rows",items:[
+      ["a1","SAPERE DOVE SONO E CHE STRADA FARE SIGNIFICA …",["ORIENTARSI","DISEGNARE"],"ORIENTARSI"],
+      ["a2","A SCUOLA USO I … : VICINO A…, DIETRO A…",["PUNTI DI RIFERIMENTO","COLORI"],"PUNTI DI RIFERIMENTO"],
+      ["a3","IN UN POSTO CHE NON CONOSCO POSSO GUARDARE UNA …",["MAPPA","MERENDA"],"MAPPA"],
+      ["a4","UNA VOLTA LE PERSONE SI ORIENTAVANO CON …",["IL SOLE E LE STELLE","LE NUVOLE"],"IL SOLE E LE STELLE"]]},
+    {t:"SCEGLI LA RISPOSTA GIUSTA.",k:"rows",items:[
+      ["b1","IL SOLE SORGE (NASCE) A …",["EST","OVEST"],"EST"],
+      ["b2","IL SOLE TRAMONTA A …",["NORD","OVEST"],"OVEST"],
+      ["b3","A MEZZOGIORNO IL SOLE È ALTO NEL CIELO A …",["SUD","EST"],"SUD"],
+      ["b4","L'AGO DELLA BUSSOLA INDICA SEMPRE IL …",["NORD","SUD"],"NORD"],
+      ["b5","DI NOTTE PER TROVARE IL NORD GUARDO LA …",["LUNA","STELLA POLARE"],"STELLA POLARE"]]},
+    {t:"LA ROSA DEI VENTI.",c:"CHE PUNTO CARDINALE VA IN OGNI CASELLA?",k:"rows",pic:rosa({A:"N",B:"E",C:"S",D:"O"},1),items:[
+      ["c1","CASELLA A (IN ALTO)",C4,"NORD"],["c2","CASELLA B (A DESTRA)",C4,"EST"],["c3","CASELLA C (IN BASSO)",C4,"SUD"],["c4","CASELLA D (A SINISTRA)",C4,"OVEST"]]},
+    {t:"MI ORIENTO CON IL SOLE.",c:"STO CON LE BRACCIA APERTE. IL SOLE SORGE ALLA MIA DESTRA.",k:"rows",pic:bimbo(1),items:[
+      ["d1","IL BRACCIO DESTRO INDICA L' …",C4,"EST"],["d2","IL BRACCIO SINISTRO INDICA L' …",C4,"OVEST"],["d3","DAVANTI A ME C'È IL …",C4,"NORD"],["d4","DIETRO DI ME C'È IL …",C4,"SUD"]]},
+    {t:"VERO O FALSO?",k:"rows",items:[
+      ["e1","PER ORIENTARMI IN UN POSTO NUOVO POSSO CHIEDERE A QUALCUNO.",V2,"VERO"],
+      ["e2","IL NAVIGATORE SATELLITARE AIUTA A TROVARE LA STRADA.",V2,"VERO"],
+      ["e3","LA STELLA POLARE INDICA IL SUD.",V2,"FALSO"],
+      ["e4","UNA COSTELLAZIONE È UN INSIEME DI STELLE.",V2,"VERO"]]},
+    {t:"I MIEI PUNTI DI RIFERIMENTO.",k:"txt",id:"rif",q:"SCRIVI DUE PUNTI DI RIFERIMENTO CHE VEDI DA CASA TUA A SCUOLA."}]}
+  const few=p==="few",cut=(a,n)=>few?a.slice(0,n):a;
+  return [
+    {t:"Completa le frasi.",c:"Tocca la parola giusta.",k:"rows",items:cut([
+      ["a1","Per sapere dove ti trovi e quale percorso fare devi …",["orientarti","correre","fermarti"],"orientarti"],
+      ["a2","In uno spazio che conosci usi i … : vicino a…, dietro a…, a sinistra di…",["punti di riferimento","punti cardinali","navigatori"],"punti di riferimento"],
+      ["a3","In un luogo che non conosci puoi consultare una …",["mappa","ricetta","pagella"],"mappa"],
+      ["a4","Nel passato le persone si orientavano solo con …",["il Sole e le stelle","la bussola","le nuvole"],"il Sole e le stelle"],
+      ["a5","Orientarsi vuol dire capire la … da prendere.",["direzione","velocità","misura"],"direzione"],
+      ["a6","In un luogo che non conosci puoi usare anche un … satellitare.",["navigatore","orologio","termometro"],"navigatore"]],4)},
+    {t:"Vero o falso?",k:"rows",items:cut([
+      ["b1","Il Sole sorge sempre dalla stessa parte.",VF,"vero"],
+      ["b2","Il Sole tramonta a Est.",VF,"falso"],
+      ["b3","La bussola ha un ago magnetico che indica sempre il Sud.",VF,"falso"],
+      ["b4","La Stella Polare indica sempre il Nord.",VF,"vero"],
+      ["b5","A mezzogiorno il Sole raggiunge la sua altezza massima.",VF,"vero"],
+      ["b6","Il Nord è il punto in cui il Sole non si vede.",VF,"vero"],
+      ["b7","L'Orsa Minore è più luminosa dell'Orsa Maggiore.",VF,"falso"],
+      ["b8","La parola inglese «news» è fatta con le iniziali dei punti cardinali in inglese.",VF,"vero"]],5)},
+    {t:"Gli altri nomi dei punti cardinali.",c:"Scegli gli altri due nomi di ogni punto cardinale.",k:"rows",items:[
+      ["c1","Nord",NOMI,NOMI[0]],["c2","Sud",NOMI,NOMI[1]],["c3","Est",NOMI,NOMI[2]],["c4","Ovest",NOMI,NOMI[3]]]},
+    few?{t:"Completa la Rosa dei venti.",c:"Che punto cardinale va in ogni casella?",k:"rows",pic:rosa({A:"O",B:"N",E:"S",G:"E"},1),items:[
+      ["r_B","Casella B",SIG,"N"],["r_G","Casella G",SIG,"E"],["r_E","Casella E",SIG,"S"],["r_A","Casella A",SIG,"O"]]}
+      :{t:"Completa la Rosa dei venti.",c:"Scrivi la sigla giusta in ogni casella: punti cardinali e punti intermedi.",k:"rows",pic:rosa(ROSA8),items:Object.keys(ROSA8).map(k=>["r_"+k,"Casella "+k,SIG,ROSA8[k]])},
+    {t:"Orientarsi di giorno.",c:"Gli antichi stavano con le braccia aperte: il braccio destro indicava il punto in cui sorge il Sole.",k:"rows",pic:bimbo(0),items:[
+      ["d1","Il braccio destro indica …",CAR,"Est"],["d2","Il braccio sinistro indica …",CAR,"Ovest"],["d3","Davanti c'è …",CAR,"Nord"],["d4","Alle spalle c'è …",CAR,"Sud"]]},
+    {t:"Trova i punti cardinali mancanti.",k:"rows",items:cut([
+      ["f1","Se davanti a te c'è il Nord, a destra hai …",CAR,"Est"],
+      ["f2","Se davanti a te c'è il Sud, alle spalle hai …",CAR,"Nord"],
+      ["f3","Se a destra hai il Nord, davanti a te c'è …",CAR,"Ovest"],
+      ["f4","Se davanti a te c'è il Sud, a destra hai …",CAR,"Ovest"],
+      ["f5","Se alle spalle hai l'Ovest, a sinistra hai …",CAR,"Nord"]],3)},
+    {t:"Orientarsi di notte.",k:"rows",items:cut([
+      ["g1","Quale stella indica sempre il Nord?",["la Stella Polare","la Stella Cometa","la Luna"],"la Stella Polare"],
+      ["g2","Che cos'è una costellazione?",["un insieme di stelle","un pianeta","una stella molto grande"],"un insieme di stelle"],
+      ["g3","Unisci le ultime due stelle dell'Orsa Maggiore: quante volte conti la loro distanza per arrivare alla Stella Polare?",["5 volte","2 volte","10 volte"],"5 volte"],
+      ["g4","La Stella Polare fa parte …",["del Piccolo Carro (Orsa Minore)","del Grande Carro (Orsa Maggiore)"],"del Piccolo Carro (Orsa Minore)"]],3)},
+    {t:"Ragiona.",c:"Luca è al parco al tramonto e guarda il Sole che scende dietro gli alberi.",k:"rows",items:[
+      ["h1","Verso quale punto cardinale guarda Luca?",CAR,"Ovest"],["h2","Che cosa ha alle spalle?",CAR,"Est"]]},
+    {t:"I tuoi punti di riferimento.",k:"txt",id:"rif",q:few?"Scrivi due punti di riferimento che usi per andare da casa tua a scuola.":"Scrivi tre punti di riferimento che usi per andare da casa tua a scuola."}];
+}
+const ptsOf=e=>e.k==="txt"?0:e.items.length;
+
+/* ---------- stato ---------- */
+let VIEW=null,VIEWN="",EXS=[],PROF="",PAGE=0;
+function V(){if(VIEW)return VIEW;const S=L.state();S.extra.ori=S.extra.ori||{ans:{},sub:false};return S.extra.ori}
+function put(id,v){if(VIEW)return;const x=V();if(x.sub)return;x.ans[id]=v;L.save()}
+/* ---------- correzione ---------- */
+function grade(){
+  const a=V().ans,per=[],R={};let score=0,tot=0;
+  EXS.forEach((e,i)=>{let s=0;
+    if(e.k==="rows")e.items.forEach(([id,,,ans])=>{const ok=a[id]===ans;R[id]={ok,sol:ans};if(ok)s++});
+    per[i]=s;score+=s;tot+=ptsOf(e)});
+  const r=score/(tot||1),level=r>=.91?"Avanzato":r>=.76?"Intermedio":r>=.6?"Base":"In via di prima acquisizione";
+  return {R,per,score,tot,level};
+}
+/* ---------- disegno di un esercizio ---------- */
+function exHTML(e,i,g){
+  const a=V().ans,lock=!!(V().sub||VIEW),up=PROF==="simple";
+  const btns=(id,opts)=>`<div class="opts" role="group">${opts.map(o=>{let c="";if(g){if(o===g.R[id].sol)c="ok";else if(a[id]===o)c="ko"}return `<button type="button" data-a="${id}" data-v="${esc(o)}" aria-pressed="${a[id]===o}"${lock?" disabled":""} class="${c}">${esc(o)}</button>`}).join("")}</div>`;
+  const pt=ptsOf(e),pl=up?(e.k==="txt"?"NON CONTA NEL PUNTEGGIO":pt+(pt===1?" PUNTO":" PUNTI")):(e.k==="txt"?"non conta nel punteggio":pt+(pt===1?" punto":" punti"));
+  let h=`<div class="exh"><span class="n">${i+1}</span><h2>${esc(e.t)}</h2><span class="pts">${pl}${g&&e.k!=="txt"?(up?" · FATTI ":" · fatti ")+g.per[i]:""}</span></div>`;
+  if(e.c)h+=`<p class="cons">${esc(e.c)}</p>`;
+  if(e.k==="rows"){const rows=`<div class="vf">${e.items.map(([id,txt,opts])=>`<div class="row2${g?(g.R[id].ok?" res-ok":" res-ko"):""}"><span data-read>${esc(txt)}</span>${btns(id,opts)}</div>`).join("")}</div>`;
+    h+=e.pic?`<div class="regw"><div>${e.pic}</div>${rows}</div>`:rows}
+  if(e.k==="txt")h+=`<h3 data-read>${esc(e.q)}</h3>`+(lock?`<div class="ans-txt">${esc(a[e.id]||"—")}</div>`:`<textarea class="txta" data-t="${e.id}" maxlength="400" aria-label="${esc(e.q)}">${esc(a[e.id]||"")}</textarea>`);
+  return h;
+}
+/* ---------- pagina ---------- */
+function render(){
+  PROF=prof();EXS=build(PROF);const v=V(),host=$("#host");
+  if(v.sub||VIEW&&VIEW.sub){renderDone();return}
+  PAGE=Math.max(0,Math.min(PAGE,EXS.length-1));const e=EXS[PAGE],last=PAGE===EXS.length-1;
+  host.innerHTML=(VIEW?banner("in corso: non ancora consegnata"):"")+exHTML(e,PAGE,null)+
+    `<div class="nav"><button class="btn ghost" type="button" id="prev"${PAGE?"":" disabled"}>← Indietro</button><div class="dots" aria-label="Esercizio ${PAGE+1} di ${EXS.length}">${EXS.map((x,i)=>`<i class="${i===PAGE?"on":done(x)?"done":""}"></i>`).join("")}</div>${last?(VIEW?"":`<button class="btn" type="button" id="send">Consegna ✓</button>`):`<button class="btn" type="button" id="next">Avanti →</button>`}</div><div id="sendfb"></div>`;
+  wire();
+}
+function done(e){const a=V().ans;if(e.k==="rows")return e.items.every(x=>a[x[0]]!=null&&a[x[0]]!=="");if(e.k==="txt")return String(a[e.id]||"").trim().length>0;return false}
+function wire(){
+  const host=$("#host");
+  $$("[data-a]",host).forEach(b=>b.addEventListener("click",()=>{put(b.dataset.a,b.dataset.v);$$(`[data-a="${b.dataset.a}"]`,host).forEach(x=>x.setAttribute("aria-pressed",x===b));CQ.tone&&CQ.tone([[660,.05]])}));
+  $$("[data-t]",host).forEach(t=>t.addEventListener("input",()=>put(t.dataset.t,t.value.slice(0,400))));
+  const pv=$("#prev");if(pv)pv.onclick=()=>{PAGE--;render();host.scrollIntoView({block:"start"})};
+  const nx=$("#next");if(nx)nx.onclick=()=>{PAGE++;render();host.scrollIntoView({block:"start"})};
+  const sd=$("#send");if(sd)sd.onclick=()=>{const miss=EXS.map((e,i)=>done(e)?null:i+1).filter(Boolean);
+    $("#sendfb").innerHTML=`<div class="fb info" style="margin-top:12px"><b>${miss.length?"Mancano delle risposte negli esercizi "+miss.join(", ")+".":"Hai risposto a tutto."} Vuoi consegnare?</b><div class="row" style="margin-top:8px"><button class="btn" type="button" id="yes">Sì, consegno</button><button class="btn ghost" type="button" id="no">Ricontrollo</button></div></div>`;
+    $("#no").onclick=()=>{$("#sendfb").innerHTML=""};$("#yes").onclick=submit};
+}
+function submit(){
+  const v=V(),g=grade();v.sub=true;v.prof=PROF;v.score=g.score;v.max=g.tot;v.per=g.per;v.maxp=EXS.map(ptsOf);v.level=g.level;v.at=Date.now();L.save();
+  const stars=Math.min(10,Math.round(g.score/(g.tot||1)*10));renderDone();if(stars)L.add(stars);else L.checkBadges();if(g.score/g.tot>=.76)L.fanfare();
+}
+function banner(st){return `<div class="panel banner" style="margin:0 0 14px"><p class="eyebrow">Sola lettura · ${esc(st)}</p><h2 style="margin:0">La prova di ${esc(VIEWN)}</h2><div class="row"><button class="btn ghost" type="button" id="vback">← Torna all'elenco</button></div></div>`}
+function renderDone(){
+  PROF=prof();EXS=build(PROF);const g=grade(),host=$("#host");
+  host.innerHTML=(VIEW?banner("consegnata il "+new Date(V().at||Date.now()).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})):"")+
+    `<p class="eyebrow">${VIEW?"Risultato":"Consegnata!"}</p><div class="score">${g.score} su ${g.tot}</div><p style="margin:4px 0 10px;font-weight:700">Livello: ${esc(g.level)}</p>
+    <table class="pertab">${EXS.map((e,i)=>`<tr><td>${i+1}. ${esc(e.t)}</td><td>${e.k==="txt"?"—":g.per[i]+" / "+ptsOf(e)}</td></tr>`).join("")}</table>
+    <p class="hint" style="margin-top:12px">Qui sotto trovi tutte le risposte: verde = giusta, rosso = sbagliata, con la risposta giusta evidenziata.</p>`+
+    EXS.map((e,i)=>`<div class="panel" style="margin-top:14px">${exHTML(e,i,g)}</div>`).join("")+
+    (VIEW?"":`<div class="row" style="margin-top:14px"><a class="btn" href="#valuta">Come è andata? 🪞</a></div>`);
+  const vb=$("#vback");if(vb)vb.onclick=()=>{VIEW=null;location.hash="#lezione"};
+}
+/* ---------- maestra: le prove dei bambini ---------- */
+async function loadAll(){const out={};
+  if(CQ.mode==="db"&&CQ.db){try{const sn=await CQ.db.collection("orientarsi").get();sn.docs.forEach(d=>{out[d.id]=d.data()})}catch(e){return null}}
+  else Object.keys(CQ.pupils||{}).forEach(id=>{try{const v=JSON.parse(localStorage.getItem("orientarsi-v1:"+id)||"null");if(v)out[id]=v}catch(e){}});return out}
+async function vlist(){const host=$("#vlist"),all=await loadAll();if(!all){host.innerHTML='<span class="hint">Non riesco a leggere le prove. Controlla la connessione.</span>';return}
+  const ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
+  host.innerHTML=ids.map(id=>{const p=CQ.pupils[id],v=all[id]&&all[id].extra&&all[id].extra.ori,st=!v?"non iniziata":v.sub?`${v.score} / ${v.max}`:`in corso`;
+    return `<button class="btn${v?"":" ghost"}" type="button" data-vid="${esc(id)}"${v?"":" disabled"}><b>${esc(p.n)}</b>&nbsp;· ${esc(st)}</button>`}).join("")||'<span class="hint">Non ci sono alunni.</span>';
+  $$("[data-vid]",host).forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.vid,p=CQ.pupils[id]||{};VIEW=JSON.parse(JSON.stringify(all[id].extra.ori));VIEW._prof=p.simple?"simple":p.few?"few":"";VIEWN=p.n||"";PAGE=0;location.hash==="#prova"?render():location.hash="#prova"}));
+}
+
+L.init({
+  key:"orientarsi-v1",col:"orientarsi",subj:"geo",src:"orientarsi",title:"L'orientamento",
+  tabs:["lezione","prova","valuta"],home:"prova",sets:{},
+  badges:[
+    {id:"cons",n:"Esploratore in prova",d:"Consegna la prova sull'orientamento",ok:S=>!!(((S.extra||{}).ori||{}).sub)},
+    {id:"esp",n:"Esperto dell'orientamento",d:"Almeno tre quarti dei punti",ok:S=>{const v=(S.extra||{}).ori||{};return !!(v.sub&&v.score>=.76*(v.max||41))}},
+    {id:"pieno",n:"Bussola perfetta",d:"Tutte le risposte giuste",ok:S=>{const v=(S.extra||{}).ori||{};return !!(v.sub&&v.score===v.max)}},
+    {id:"riflessivo",n:"Esploratore riflessivo",d:"Compila la scheda di autovalutazione",ok:S=>S.valuta.done}
+  ],
+  vq:["🧭 So che cosa vuol dire orientarsi e uso i punti di riferimento.","🔤 Conosco i punti cardinali e i loro altri nomi.","🌹 So completare la Rosa dei venti.","☀️ So orientarmi con il Sole.","⭐ So trovare il Nord con la Stella Polare."],
+  likes:["Completare le frasi","Vero o falso","La Rosa dei venti","Orientarsi con il Sole","Le stelle"],
+  imprevisti:[["Silenzio","Si lavora in silenzio per tre minuti."]],
+  onEnter:()=>{PAGE=0;VIEW=null},
+  onRoute:h=>{if(h!=="prova"&&h!=="lezione")VIEW=null;if(h==="prova")render();if(h==="lezione"){VIEW=null;vlist()}}
+});
+})();
+</script>
+<script src="land.js?v=1214a"></script>
+<script src="valuta.js?v=1214a"></script>
+</body></html>
