@@ -227,6 +227,13 @@
     <p class="hint">«Guarda l'evoluzione» mostra le sorprese una dopo l'altra, fino alla casella a cui è arrivato il bambino (o fino alla fine se non ha ancora iniziato). In modalità maestra tutte le caselle del calendario sono aperte, così puoi provare esercizi e giochi: non si salva niente.</p>
   </div>
   <div class="panel">
+    <p class="eyebrow">Albi illustrati · 28 dicembre</p>
+    <h3>Il codice degli albi di ogni bambino</h3>
+    <p>Scegli il gruppo di ogni bambino. Il 28 dicembre, nella casella dell'albo, il bambino trova scritto il suo codice segreto per aprire lo scaffale «Scegli il tuo albo». Chi non ha un gruppo legge «Chiedi il codice alla maestra».</p>
+    <div class="vlinks" id="alboc"></div>
+    <div class="row"><button class="btn" type="button" id="alsave">Salva i codici</button><span class="hint" id="almsg" aria-live="polite"></span></div>
+  </div>
+  <div class="panel">
     <p class="eyebrow">Video dei giorni di festa</p>
     <h3>Aggiungi un video (facoltativo)</h3>
     <p>Incolla l'indirizzo di un video YouTube adatto ai bambini. Il bambino lo vedrà nella casella di quel giorno. Lascia vuoto se non vuoi un video.</p>
@@ -435,6 +442,11 @@ function renderCal(){
 function vidHTML(k){const u=((CQ.settings||{}).calVideo||{})[k];if(!u)return "";const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
   if(!m)return `<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ Guarda il video della festa</a></p>`;
   return `<h3 style="margin-top:16px">Il video della festa</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video della festa" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="hint"><a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener">Se il video non parte, aprilo qui</a></p>`}
+function alboKey(){
+  if(isT())return `<p class="quad">🔑 Qui ogni bambino vede il codice segreto del suo gruppo di albi (si sceglie in «Per la maestra»).</p>`;
+  const id=CQ.who&&CQ.who(),ac=id&&((CQ.settings||{}).alboCode||{})[id];
+  return ac?`<p class="quad" style="font-size:22px" data-read>🔑 Il tuo codice segreto è: <b style="letter-spacing:.08em">${esc(ac)}</b></p>`:`<p class="quad" data-read>🔑 Chiedi il codice segreto alla maestra.</p>`;
+}
 function openDay(k){
   stopGame();CUR=k;const x=DAYS.find(z=>z.d===k),dt=dateOf(k),c=isT()?TD:C0(),dn=!!c.done[k],host=$("#day");host.hidden=false;
   let h=`<div class="dayh"><span class="chipx${x.festa?" f":""}">${x.festa?"🎉 "+esc(x.festa):esc(x.m)}</span><span class="hint">${GG[dt.getDay()]} ${dt.getDate()} ${MESI[dt.getMonth()]}</span></div><h2 style="margin:8px 0">${x.ic} ${esc(x.t)}</h2>`;
@@ -447,7 +459,7 @@ function openDay(k){
     h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
   }
   [].concat(x.ita||[]).forEach(I=>{const ii=SIMPLE()?I.simple:FEW()?(I.few||I.it.slice(0,2)):I.it;
-    h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>${I.ic||"📘"} Italiano: ${esc(I.t)}</h3><p class="cons">${esc(I.p)}</p><ol>${ii.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${I.href?`<p style="margin:8px 0"><a class="btn" href="${esc(I.href)}" target="_blank" rel="noopener">${esc(I.btn||"Apri ▶")}</a></p>`:""}</div><div class="quad">${esc(I.q||"📘 Porta il libro «Mi alleno in grammatica» a scuola al rientro.")}</div>`})
+    h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>${I.ic||"📘"} Italiano: ${esc(I.t)}</h3><p class="cons">${esc(I.p)}</p><ol>${ii.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${I.href?alboKey():""}${I.href?`<p style="margin:8px 0"><a class="btn" href="${esc(I.href)}" target="_blank" rel="noopener">${esc(I.btn||"Apri ▶")}</a></p>`:""}</div><div class="quad">${esc(I.q||"📘 Porta il libro «Mi alleno in grammatica» a scuola al rientro.")}</div>`})
   if(STORIE[k])h+=`<div class="lett" id="lett"></div>`;
   h+=`<div id="donebox" style="margin-top:16px"></div><div class="row"><button class="btn ghost" type="button" id="back">← Torna al calendario</button></div>`;
   host.innerHTML=h;
@@ -680,6 +692,9 @@ function prevUI(){
 }
 function stopPlay(){if(PLAY){clearInterval(PLAY);PLAY=null}const b=$("#prev-play");if(b)b.textContent="▶ Guarda l'evoluzione"}
 function teacherUI(){
+  {const AC=(CQ.settings||{}).alboCode||{},G=["STELLA","LUNA","SOLE","COMETA"],ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
+   $("#alboc").innerHTML=ids.length?ids.map(id=>`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="ac-${esc(id)}" style="min-width:150px">${esc(CQ.pupils[id].n)}</label><select id="ac-${esc(id)}" data-acid="${esc(id)}" style="min-height:44px;border-radius:12px;border:2px solid var(--line);padding:6px 10px;font:600 16px var(--font-body)"><option value="">— nessun gruppo —</option>${G.map(g=>`<option${AC[id]===g?" selected":""}>${g}</option>`).join("")}</select></div>`).join(""):'<p class="hint">Ancora nessun alunno.</p>';
+   $("#alsave").onclick=()=>{const o={};$$("[data-acid]").forEach(x=>{if(x.value)o[x.dataset.acid]=x.value});CQ.saveSettings({alboCode:o});$("#almsg").textContent="Salvato: "+Object.keys(o).length+" bambini con il codice."}}
   prevUI();classUI();$("#cl-reload").onclick=()=>classUI().then(prevUI);
   const V=(CQ.settings||{}).calVideo||{};
   $("#vlinks").innerHTML=DAYS.filter(x=>x.festa).map(x=>{const dt=dateOf(x.d);return `<div><label for="v-${x.d}">${x.ic} ${dt.getDate()} ${MESI[dt.getMonth()]} · ${esc(x.festa)}</label><input id="v-${x.d}" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="${esc(V[x.d]||"")}"></div>`}).join("");
