@@ -402,6 +402,7 @@ function openDay(k){
     const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?v.it.slice(0,2):v.it;
     h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol></div>
       <div class="quad">${x.q==="libro"?`📘 Fai gli esercizi sul libro «Mi alleno in grammatica» e portalo a scuola al rientro.`:x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno di matematica scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
+
   }else{
     h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
   }
@@ -429,7 +430,6 @@ function lettBox(k){
   $$("[data-fin]",box).forEach(b=>b.addEventListener("click",()=>{r.f=+b.dataset.fin;sv()}));
   const ok=$("#lettok",box);if(ok)ok.addEventListener("click",()=>{if(!W&&!r.f){L.toast("Prima scegli il finale che ti piace di più.");return}r.ok=Date.now();if(!T){L.add(1)}L.ding();L.toast((W?"Bravo scrittore!":"Bravo lettore!")+" +1 punto");sv()});
 }
-
 function doneBox(k){
   const x=DAYS.find(z=>z.d===k),c=isT()?TD:C0(),dn=!!c.done[k],box=$("#donebox");if(!box)return;
   const F=[["bene","😀 Facile"],["dubbio","🤔 Un po' difficile"],["aiuto","🆘 Difficile"]];
