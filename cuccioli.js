@@ -30,7 +30,8 @@ C.FOLDERS=[{k:"vac",n:"Il calendario delle feste",c:"#C0392B",folder:true,shared
   /* sezioni comuni alle due maestre: si vedono nell'area maestra anche vuote; i bambini le vedono quando c'è almeno un'app */
   {k:"aut",n:"Autovalutazioni",c:"#2E9E5B",folder:true,shared:1,always:1},
   {k:"int",n:"Intervista",c:"#2F6FDE",folder:true,shared:1,always:1},
-  {k:"bil",n:"Bilancio",c:"#C9822E",folder:true,shared:1,always:1}];
+  {k:"bil",n:"Bilancio",c:"#C9822E",folder:true,shared:1,always:1},
+  {k:"lib",n:"Libri letti",c:"#8B2F5A",folder:true,shared:1,always:1}];
 C.GROUPS=C.SUBJ.concat(C.FOLDERS);
 C.groupOf=function(k){for(var i=0;i<C.GROUPS.length;i++)if(C.GROUPS[i].k===k)return C.GROUPS[i];return null};
 C.gKey=function(g){return g.f||g.s||"imp"};
@@ -171,6 +172,7 @@ var IC={
   aut:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="10" r="1.4" fill="#fff"/><circle cx="15" cy="10" r="1.4" fill="#fff"/><path d="M8 14.5c2.2 2.4 5.8 2.4 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
   int:'<path d="M4 5h16v10H10l-4 4v-4H4z" fill="#fff"/><circle cx="9" cy="10" r="1.2" fill="#2F6FDE"/><circle cx="12" cy="10" r="1.2" fill="#2F6FDE"/><circle cx="15" cy="10" r="1.2" fill="#2F6FDE"/>',
   bil:'<path d="M12 4v16M6 20h12M5 8h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z" fill="#fff"/>',
+  lib:'<path d="M4 5c3-1 6-1 8 1v13c-2-2-5-2-8-1zM20 5c-3-1-6-1-8 1v13c2-2 5-2 8-1z" fill="#fff"/>',
   vac:'<rect x="4" y="10" width="16" height="10" rx="1.5" fill="#fff"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#fff"/><path d="M12 7C10 3 6 3 7 6c.5 1.4 3 1 5 1zM12 7c2-4 6-4 5-1-.5 1.4-3 1-5 1z" fill="#fff"/>',
   sto:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
 };
