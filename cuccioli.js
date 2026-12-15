@@ -26,7 +26,11 @@ C.SUBJ=[
   {k:"imp",n:"Atteggiamenti",a:"",c:"#C9A21B",el:"dell'Amicizia",cos:"Amico del cuore",item:"il cuore luminoso"}
 ];
 /* cartelle: raggruppano le app nel portale senza essere materie (le stelle restano nella materia dell'app, campo s) */
-C.FOLDERS=[{k:"vac",n:"Il calendario delle feste",c:"#C0392B",folder:true,shared:1}];
+C.FOLDERS=[{k:"vac",n:"Il calendario delle feste",c:"#C0392B",folder:true,shared:1},
+  /* sezioni comuni alle due maestre: si vedono nell'area maestra anche vuote; i bambini le vedono quando c'è almeno un'app */
+  {k:"aut",n:"Autovalutazioni",c:"#2E9E5B",folder:true,shared:1,always:1},
+  {k:"int",n:"Intervista",c:"#2F6FDE",folder:true,shared:1,always:1},
+  {k:"bil",n:"Bilancio",c:"#C9822E",folder:true,shared:1,always:1}];
 C.GROUPS=C.SUBJ.concat(C.FOLDERS);
 C.groupOf=function(k){for(var i=0;i<C.GROUPS.length;i++)if(C.GROUPS[i].k===k)return C.GROUPS[i];return null};
 C.gKey=function(g){return g.f||g.s||"imp"};
@@ -164,6 +168,9 @@ var IC={
   imp:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z" fill="#fff"/>',
   ita:'<path d="M19 3C11 5 7 11 6 19l2 1c1-3 3-5 6-6-2 0-3-.5-4-1 3 0 5-1 6-3-1 0-2 0-3-.5C16 8 18 6 19 3z" fill="#fff"/>',
   civ:'<circle cx="8" cy="8" r="3" fill="#fff"/><circle cx="16" cy="8" r="3" fill="#fff"/><path d="M2.5 19c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM10.5 19c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6z" fill="#fff"/>',
+  aut:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="10" r="1.4" fill="#fff"/><circle cx="15" cy="10" r="1.4" fill="#fff"/><path d="M8 14.5c2.2 2.4 5.8 2.4 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  int:'<path d="M4 5h16v10H10l-4 4v-4H4z" fill="#fff"/><circle cx="9" cy="10" r="1.2" fill="#2F6FDE"/><circle cx="12" cy="10" r="1.2" fill="#2F6FDE"/><circle cx="15" cy="10" r="1.2" fill="#2F6FDE"/>',
+  bil:'<path d="M12 4v16M6 20h12M5 8h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z" fill="#fff"/>',
   vac:'<rect x="4" y="10" width="16" height="10" rx="1.5" fill="#fff"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#fff"/><path d="M12 7C10 3 6 3 7 6c.5 1.4 3 1 5 1zM12 7c2-4 6-4 5-1-.5 1.4-3 1-5 1z" fill="#fff"/>',
   sto:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
 };
@@ -819,7 +826,7 @@ C.allGames=function(){
   var tt=(C.teachers&&C.teachers())||[],built={};
   var games=C.GAMES.map(function(g){if(!g.byName)return g;built[g.href]=1;var t=tt.filter(function(x){return (x.n||"").toLowerCase()===g.byName.toLowerCase()})[0];return Object.assign({},g,{by:t?t.id:"t1"})});
   /* i collegamenti aggiunti dalle maestre; se un'app è già nell'elenco fisso non la ripeto */
-  var links=(C.settings.links||[]).filter(function(l){return !built[l.href]}).map(function(l){return {k:l.id,by:l.by,t:l.t,s:l.s,href:l.href,d:l.d||"",ext:true}});
+  var links=(C.settings.links||[]).filter(function(l){return !built[l.href]}).map(function(l){return {k:l.id,by:l.by,t:l.t,s:l.s,f:l.f,shared:l.f?1:0,href:l.href,d:l.d||"",ext:true}});
   return games.concat(links);
 };
 /* app disattivate dalla maestra: spariscono dalla pagina dei bambini e non si aprono senza PIN */

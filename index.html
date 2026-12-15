@@ -574,7 +574,7 @@ function kidCard(g,sd){var t=C.tById(g.by||"t1");return gameCard(g,'<span>Vesti 
 function teachCard(g,sd){var off=C.isOff(g.k);
   return gameCard(g,'<span class="offrow"><button class="btn sm offbtn'+(off?' off':'')+'" type="button" data-act="appoff" data-id="'+esc(g.k)+'" aria-pressed="'+(!off)+'">'+(off?'🔒 Disattivata':'✅ Attiva')+'</button><small>'+(off?'I bambini non la vedono':'I bambini la vedono')+'</small></span>'+(g.ext?'<button class="btn sm danger" type="button" data-act="lnkdel" data-id="'+esc(g.k)+'">Togli</button>':''),g.ext?'Apri il link ▶':'Apri come maestra ▶').replace('class="game"','class="game'+(off?' isoff':'')+'"')}
 function subjTiles(list,pre,p){
-  var groups=C.GROUPS.map(function(s){return {s:s,g:list.filter(function(g){return C.gKey(g)===s.k})}}).filter(function(x){return x.g.length});
+  var groups=C.GROUPS.map(function(s){return {s:s,g:list.filter(function(g){return C.gKey(g)===s.k})}}).filter(function(x){return x.g.length||(!p&&x.s.always)});
   if(!groups.length)return '<p class="note">Per ora non ci sono app.</p>';
   return '<div class="stiles">'+groups.map(function(x){var st=p&&!x.s.folder?((p.sj||{})[x.s.k]||0):null;
     return '<a class="stile" href="#'+pre+x.s.k+'" style="--c:'+x.s.c+'"><span class="sti">'+(p&&!x.s.folder?C.avatar(p,{subj:x.s.k,medals:false,powers:false}):'<span class="ic">'+C.icon(x.s.k)+'</span>')+'</span><b>'+esc(x.s.n)+'</b><small>'+x.g.length+(x.g.length===1?' app':' app')+(st!==null?' · '+st+' ★':'')+'</small></a>'}).join("")+'</div>';
@@ -1059,7 +1059,7 @@ function linkForm(me){
   return '<div class="lnkf"><p class="sec" style="margin-top:14px">Nuova app con un link</p><p style="color:var(--muted);margin:0 0 8px">Va bene un Genially, un Wordwall, un\'app fatta con Claude o qualsiasi pagina web. I bambini la aprono dalla loro pagina; i punti glieli dai tu con «Assegna punti».</p>'+
     '<label class="l" for="lk_t">Nome dell\'app</label><input type="text" id="lk_t" maxlength="60" placeholder="Per esempio: Il bosco delle parole">'+
     '<label class="l" for="lk_u">Link</label><input type="text" id="lk_u" placeholder="https://…" inputmode="url">'+
-    '<label class="l" for="lk_s">Materia</label><select id="lk_s">'+subs.map(function(k){var s=C.subjOf(k);return s?'<option value="'+k+'">'+esc(s.n)+'</option>':''}).join("")+'</select>'+
+    '<label class="l" for="lk_s">Materia o sezione</label><select id="lk_s">'+subs.map(function(k){var s=C.subjOf(k);return s?'<option value="'+k+'">'+esc(s.n)+'</option>':''}).join("")+C.FOLDERS.filter(function(f){return f.always}).map(function(f){return '<option value="'+f.k+'">Sezione comune: '+esc(f.n)+'</option>'}).join("")+'</select>'+
     '<label class="l" for="lk_d">Breve descrizione per i bambini</label><input type="text" id="lk_d" maxlength="140" placeholder="Che cosa si fa in questa app?">'+
     '<p class="err" role="alert">'+esc(ST.lnkErr||"")+'</p><div class="row"><button class="btn pri" data-act="lnkadd">Aggiungi</button><button class="btn" data-act="lnkopen">Annulla</button></div></div>';
 }
@@ -1206,7 +1206,7 @@ var A={
   lnkadd:function(){var me=C.me();if(!me)return;var g=function(i){var e=document.getElementById(i);return e?e.value.trim():""};
     var t=g("lk_t"),u=g("lk_u"),s=g("lk_s"),d=g("lk_d");
     if(!t||!/^https?:\/\//i.test(u)){ST.lnkErr="Scrivi il nome dell'app e un link che inizia con https://";render();return}
-    var l=(C.settings.links||[]).concat([{id:"l"+Date.now().toString(36),by:me.id,t:t.slice(0,60),href:u,s:s||(me.subj||[])[0]||"imp",d:d.slice(0,140)}]);
+    var l=(C.settings.links||[]).concat([{id:"l"+Date.now().toString(36),by:me.id,t:t.slice(0,60),href:u,s:C.subjOf(s)?s:"imp",f:C.subjOf(s)?undefined:s,d:d.slice(0,140)}]);
     ST.lnkErr="";ST.lnkOpen=false;C.saveSettings({links:l});C.toast("App aggiunta: i bambini la trovano nella loro pagina.")},
   lnkdel:function(t){var me=C.me(),id=t.dataset.id;C.saveSettings({links:(C.settings.links||[]).filter(function(l){return !(l.id===id&&me&&l.by===me.id)})})},
   lnkopen:function(){ST.lnkOpen=!ST.lnkOpen;ST.lnkErr="";render()},
