@@ -491,12 +491,15 @@ C.tById=function(id){var l=C.teachers();for(var i=0;i<l.length;i++)if(l[i].id===
 C.saveTeachers=function(list){var o={teachers:list};if(C.settings.pin)o.pin="";return C.saveSettings(o)};
 C.tName=function(t){return t?"maestra "+t.n:""};
 /* avatar della maestra: magico e animato (alone che ruota, scintille in orbita, leggero volo). cls "full" = figura intera */
+/* foto (solo il viso) delle maestre che non hanno la figura intera */
+C.TAV={chiara:"img/maestra-chiara.webp?v=1"};
 C.tAvatar=function(t,cls){
   if(!t)return '';
   cls=cls||'';
   var sp='<i class="cq-sp s1">✦</i><i class="cq-sp s2">✧</i><i class="cq-sp s3">✦</i><i class="cq-sp s4">·</i>';
   if(cls.indexOf("full")>=0&&t.img)return '<span class="cq-tw full"><span class="cq-glow"></span><span class="cq-trail"></span><img class="cq-tfull" src="'+(C.base||"")+t.img+'" alt="'+C.esc(C.tName(t))+'">'+sp+'<i class="cq-sp s5">✦</i><i class="cq-sp s6">✧</i></span>';
-  var inner=t.img?'<span class="cq-tav"><img src="'+(C.base||"")+t.img+'" alt=""></span>':'<span class="cq-tav init">'+C.esc(String(t.n||"?").charAt(0).toUpperCase())+'</span>';
+  var ti=t.img||t.av||C.TAV[String(t.n||"").toLowerCase()];
+  var inner=ti?'<span class="cq-tav"><img src="'+(C.base||"")+ti+'" alt=""></span>':'<span class="cq-tav init">'+C.esc(String(t.n||"?").charAt(0).toUpperCase())+'</span>';
   return '<span class="cq-tw '+cls+'"><span class="cq-ring"></span>'+inner+sp+'</span>';
 };
 
