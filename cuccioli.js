@@ -56,6 +56,8 @@ C.GAMES=[
   {k:"calendario",by:"t1",shared:1,t:"Il calendario delle feste",s:"mat",f:"vac",href:"calendario.html",d:"Dal 23 dicembre al 6 gennaio: ogni giorno una casella con un esercizio da fare sul quaderno o un gioco delle feste, e l'avatar natalizio che cresce."},
   {k:"natale",by:"t1",t:"Il Secret Santa della 3F",s:"art",href:"natale.html",d:"Tocca il pacco e scopri a chi farai il regalo fatto con le tue mani. È un segreto!"},
   {k:"nuvola",by:"t1",t:"La Nuvola delle Idee",s:"tec",href:"nuvola.html",d:"Brainstorming per tutte le materie: ognuno lancia le sue parole dal tablet e la nuvola cresce alla LIM. Poi si vota, si raggruppa e si scrive."},
+  {k:"nomilivelli",by:"tmwnrdrwf",t:"I nomi a livelli",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/nomilivelligiochi-/",ext:true,d:"Grammatica: i nomi in 10 livelli che si sbloccano uno dopo l'altro, con schemi, giochi e una sfida alla fine di ogni livello."},
+  {k:"magicamedicina",by:"tmwnrdrwf",t:"La magica medicina",s:"ita",href:"https://chiaraaccordini3f-cmd.github.io/magicamedicina/",ext:true,d:"Leggi e ascolta i capitoli del libro di Roald Dahl: la storia di George e della sua nonna terribile."},
   {k:"bigbang",by:"tmwnrdrwf",t:"Missione: dal Big Bang alle galassie",s:"sto",href:"https://claude.ai/artifact/9rhqwEcGFgZN975kEzDsbs",ext:true,d:"I giochi delle vacanze di storia: dal Big Bang alla nascita delle stelle, del Sistema solare e delle galassie."},
   {k:"stati",by:"t1",t:"La Danza delle Particelle",s:"sci",href:"stati.html",d:"Solido, liquido, gassoso: scalda, raffredda e scopri le trasformazioni."},
   /* app d'italiano della maestra Chiara (siti esterni): visibili in tutte e due le versioni dell'Accademia */
