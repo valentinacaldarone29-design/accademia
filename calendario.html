@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1215a">
-<link rel="stylesheet" href="land.css?v=1215a">
+<link rel="stylesheet" href="cuccioli.css?v=1215b">
+<link rel="stylesheet" href="land.css?v=1215b">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -133,6 +133,9 @@
 .tg .pc.sel{stroke:#1D3640;stroke-width:.1}
 .tg .pc.ok{cursor:default;stroke:#fff;stroke-width:.04}
 .tg .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tgm{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-width:640px;margin:0 auto}
+.tgc{display:grid;justify-items:center;gap:4px;padding:10px;border-radius:18px;border:3px solid #c9d6e2;background:#fff;cursor:pointer;font:700 17px var(--font-display);color:var(--ink)}
+.tgc svg{width:100%;max-width:120px;height:auto}.tgc.ok{border-color:#2E9E5B;background:#E3F2E8}.tgc span{color:#2E9E5B;font-size:14px}
 .rq{font:700 24px/1.3 var(--font-display);margin:0}
 .gfb{padding:12px 14px;border-radius:16px;display:grid;gap:4px;text-align:left;width:100%}
 .gfb b{font:700 20px var(--font-display)}
@@ -206,7 +209,7 @@
     <p class="eyebrow">Per la maestra · compiti delle vacanze</p>
     <h2>Il calendario delle feste</h2>
     <dl class="facts" style="margin-top:12px">
-      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Gli esercizi di italiano si fanno sul libro «Mi alleno in grammatica». Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa c'è un gioco nell'app, da fare da soli (25/12 la slitta dei regali, 26/12 memory di Natale, 1/1 la bomba delle parole, 6/1 indovina lo zoom); il 3/1 c'è anche il gioco extra del tangram di Natale (+2 punti la prima volta) e, se lo inserisci qui sotto, un video.</dd></div>
+      <div><dt>Come funziona</dt><dd>15 caselle, dal 23 dicembre al 6 gennaio. Ogni casella si apre solo dal suo giorno in poi (i giorni saltati si possono recuperare). Nei giorni normali c'è un esercizio: quelli di matematica (anche geometria e il conto alla rovescia del 31) si fanno sul quaderno, gli altri (biglietto di auguri, geografia, scienze, tecnologia) su un foglio da portare a scuola al rientro. Gli esercizi di italiano si fanno sul libro «Mi alleno in grammatica». Il bambino tocca «Ho finito» e sceglie una faccina. Nei giorni di festa c'è un gioco nell'app, da fare da soli (25/12 la slitta dei regali, 26/12 memory di Natale, 1/1 la bomba delle parole, 6/1 indovina lo zoom); il 3/1 c'è anche il gioco extra del tangram (albero di Natale, gatto, coniglio, pesce; i pezzi sono già girati nel verso giusto, +2 punti la prima volta) e, se lo inserisci qui sotto, un video.</dd></div>
       <div><dt>L'avatar natalizio</dt><dd>Nel calendario ogni bambino ha il suo avatar di Natale, con cappello e maglione natalizio (nel resto dell'Accademia resta l'avatar di sempre). Come l'avatar dell'Accademia, anche lui cresce giorno dopo giorno: all'inizio è un'ombra, poi diventa grigio, poi prende i colori, poi arrivano le scintille e un'aura dorata sempre più forte, e cresce un po' di statura. In più ogni casella completata aggiunge qualcosa all'avatar del bambino: neve, stelline magiche, albero, regali, lucine, pupazzo di neve… fino a «Campione delle feste» con 15 caselle. Ogni casella vale anche una stella.</dd></div>
       <div><dt>Materie</dt><dd>Matematica (problemi, migliaia, operazioni in colonna, tabellina del 6), Geometria e Arte (linee), Geografia (pianta e percorso), Scienze (stati dell'acqua), Musica (conto alla rovescia in rima), Italiano: libro «Mi alleno in grammatica» il 23/12 (p. 1), 28/12 (p. 2), 29/12 (p. 3), 2/1 (p. 16), 3/1 (p. 4), 4/1 (p. 5); albo illustrato il 28/12 (insieme alla p. 2): il bambino apre l'app «Scegli il tuo albo» con il codice del suo gruppo (STELLA, LUNA, SOLE, COMETA), sceglie e legge un albo, poi fa la scheda sul foglio piegato a metà; Rodari: lettura il 27/12, scrittura del finale il 30/12. Tecnologia (materiali) il 4/1. Nelle pagine del libro la versione semplificata ha solo 2 esercizi e «Meno esercizi» i primi 2 dell'elenco.</dd></div>
       <div><dt>Versioni</dt><dd>Ogni esercizio e ogni gioco segue i bisogni scelti nella scheda dell'alunno: con «Meno esercizi» ci sono meno punti da fare, con la «Versione semplificata» numeri più piccoli e consegne più corte, con «Ascolto» il pulsante 🔊. Lo stampatello maiuscolo si attiva da solo.</dd></div>
@@ -282,8 +285,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1215a"></script>
-<script src="cuccioli.js?v=1215a"></script>
+<script src="registro.js?v=1215b"></script>
+<script src="cuccioli.js?v=1215b"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -465,7 +468,7 @@ function openDay(k){
   }
   [].concat(x.ita||[]).forEach(I=>{const ii=SIMPLE()?I.simple:FEW()?(I.few||I.it.slice(0,2)):I.it;
     h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>${I.ic||"📘"} Italiano: ${esc(I.t)}</h3><p class="cons">${esc(I.p)}</p><ol>${ii.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${I.href?alboKey():""}${I.href?`<p style="margin:8px 0"><a class="btn" href="${esc(I.href)}" target="_blank" rel="noopener">${esc(I.btn||"Apri ▶")}</a></p>`:""}</div><div class="quad">${esc(I.q||"📘 Porta il libro «Mi alleno in grammatica» a scuola al rientro.")}</div>`})
-  if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🧩 Gioco extra: il tangram di Natale</h3><p class="cons" data-read>Trascina i 7 pezzi dentro la figura. Tocca un pezzo e usa «Ruota» per girarlo.</p><div id="xg"></div></div>`;
+  if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🧩 Gioco extra: il tangram di Natale</h3><p class="cons" data-read>Scegli una figura e trascina i 7 pezzi colorati dentro la sua ombra.</p><div id="xg"></div></div>`;
   if(STORIE[k])h+=`<div class="lett" id="lett"></div>`;
   h+=`<div id="donebox" style="margin-top:16px"></div><div class="row"><button class="btn ghost" type="button" id="back">← Torna al calendario</button></div>`;
   host.innerHTML=h;
@@ -638,48 +641,49 @@ const GAMES={
   newRound();
  },
  tangram(host,done){
-  const r2=Math.SQRT2,R=2*r2;
-  const CAN={L:[[0,0],[4,0],[2,2]],M:[[4,2],[4,4],[2,4]],S:[[3,1],[4,0],[4,2]],Q:[[2,2],[3,1],[4,2],[3,3]],P:[[0,4],[1,3],[3,3],[2,4]]};
-  const cen=a=>[a.reduce((s,p)=>s+p[0],0)/a.length,a.reduce((s,p)=>s+p[1],0)/a.length];
-  Object.keys(CAN).forEach(k=>{const c=cen(CAN[k]);CAN[k]=CAN[k].map(p=>[p[0]-c[0],p[1]-c[1]])});
-  const FIGS=[{n:"Il quadrato magico",ic:"🟩",s:[["L",[[0,0],[4,0],[2,2]]],["L",[[0,0],[2,2],[0,4]]],["M",[[4,2],[4,4],[2,4]]],["S",[[3,1],[4,0],[4,2]]],["S",[[2,2],[3,3],[1,3]]],["Q",[[2,2],[3,1],[4,2],[3,3]]],["P",[[0,4],[1,3],[3,3],[2,4]]]]},
-   {n:"L'albero di Natale",ic:"🎄",s:[["L",[[0,8],[R,8],[R,8-R]]],["L",[[R,8],[2*R,8],[R,8-R]]],["M",[[R-2,8-R],[R,8-R],[R,6-R]]],["S",[[R,8-R],[R+2,8-R],[R+1,7-R]]],["S",[[R,8-R],[R+1,7-R],[R,6-R]]],["Q",[[R,4-R],[R+1,5-R],[R,6-R],[R-1,5-R]]],["P",[[R-.5,8],[R+.5,9],[R+.5,11],[R-.5,10]]]]}];
-  const COL={L:["#d2325f","#2F6FDE"],M:["#2E9E5B"],S:["#f2b632","#7A3FB0"],Q:["#F2862E"],P:["#18A0B0"]};
-  const figs=FEW()?[FIGS[1]]:FIGS,hint0=SIMPLE()||FEW();let fi=0,help=false,pcs=[],slots=[],sel=null,drag=null,warned=false;
-  const W=16,H=12.4;
-  function setup(){const F=figs[fi],all=F.s.flatMap(x=>x[1]),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),ox=4-(mnx+mxx)/2,oy=6.2-(mny+mxy)/2;
-    slots=F.s.map(([t,v])=>{const a=v.map(p=>[p[0]+ox,p[1]+oy]);return{t,v:a,c:cen(a),used:false}});
-    const T=[[10.2,2.1],[13.6,2.1],[10.2,5.4],[13.6,5.6],[10.2,8.4],[13.4,8.6],[11.8,11]],cnt={};
-    pcs=["L","L","M","S","S","Q","P"].map((t,i)=>{cnt[t]=(cnt[t]||0)+1;return{t,col:COL[t][cnt[t]-1],ang:90*Math.floor(Math.random()*4),flip:false,x:T[i][0],y:T[i][1],ok:false}});
-    sel=null;help=false;draw()}
-  function verts(p){const a=p.ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return CAN[p.t].map(([x,y])=>{if(p.flip)x=-x;return[x*c-y*s+p.x,x*s+y*c+p.y]})}
+  const r=Math.SQRT2,R=2*r,a=R;
+  const FIGS=[
+   {k:"albero",n:"L'albero di Natale",s:[["L",[[0,8],[R,8],[R,8-R]]],["L",[[R,8],[2*R,8],[R,8-R]]],["M",[[R-2,8-R],[R,8-R],[R,6-R]]],["S",[[R,8-R],[R+2,8-R],[R+1,7-R]]],["S",[[R,8-R],[R+1,7-R],[R,6-R]]],["Q",[[R,4-R],[R+1,5-R],[R,6-R],[R-1,5-R]]],["P",[[R-.5,8],[R+.5,9],[R+.5,11],[R-.5,10]]]]},
+   {k:"gatto",n:"Il gatto",s:[["L",[[0,8],[4,8],[2,6]]],["L",[[4,8],[4,4],[2,6]]],["Q",[[4,2],[5,3],[4,4],[3,3]]],["S",[[3,3],[4,2],[3,1]]],["S",[[4,2],[5,3],[5,1]]],["M",[[4,8],[4,6],[6,8]]],["P",[[0,8],[-2,8],[-3,9],[-1,9]]]]},
+   {k:"coniglio",n:"Il coniglio",s:[["L",[[0,8],[a,8],[a,8-a]]],["L",[[0,8],[0,8-a],[a,8-a]]],["Q",[[a,8-a-r],[a+r,8-a-r],[a+r,8-a],[a,8-a]]],["P",[[a,8-a-r],[a,6-a-r],[a+1,5-a-r],[a+1,7-a-r]]],["S",[[a+r,8-a-r],[a+r,6-a-r],[a+r+1,7-a-r]]],["M",[[a,8],[a+2,8],[a,6]]],["S",[[0,5.6],[0,7.6],[-1,6.6]]]]},
+   {k:"pesce",n:"Il pesce",s:[["L",[[2,4],[4,6],[0,6]]],["L",[[0,6],[4,6],[2,8]]],["M",[[4,6],[4+r,6-r],[4+r,6+r]]],["S",[[2,4],[3,5],[4,4]]],["P",[[3,7],[4,6],[4,8],[3,9]]],["Q",[[0,6],[1,7],[0,8],[-1,7]]],["S",[[0,6],[-1,5],[-1,7]]]]}];
+  const COL={L:["#E8473C","#2F6FDE"],M:["#2E9E5B"],S:["#F5B731","#8E4FC2"],Q:["#F2862E"],P:["#18A0B0"]};
+  const cen=v=>[v.reduce((s,p)=>s+p[0],0)/v.length,v.reduce((s,p)=>s+p[1],0)/v.length];
+  const W=16.4,H=12.4,T=isT(),cs=T?TD:C0();cs.game=cs.game||{};
+  const doneF=()=>(cs.game.tgf=cs.game.tgf||[]);
+  const hint0=SIMPLE()||FEW();let F=null,pcs=[],slots=[],sel=null,drag=null,help=false,gave=false;
   const pts=v=>v.map(p=>p[0].toFixed(3)+","+p[1].toFixed(3)).join(" ");
-  function draw(){const F=figs[fi],win=pcs.every(p=>p.ok);
-    host.innerHTML=`<div class="tg"><p class="hint" style="text-align:center;margin:0 0 6px">${F.ic} Figura ${fi+1} di ${figs.length}: <b>${esc(F.n)}</b> · Pezzi a posto: ${pcs.filter(p=>p.ok).length} su 7</p>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tangram: ${esc(F.n)}"><rect x="8.4" y=".2" width="7.4" height="12" rx=".4" fill="#fff" opacity=".7"/>
-      ${slots.map(sl=>`<polygon points="${pts(sl.v)}" fill="#33475b" ${hint0||help?'stroke="#fff" stroke-width=".06" stroke-dasharray=".2 .12"':'stroke="#33475b" stroke-width=".03"'}/>`).join("")}
-      ${pcs.map((p,i)=>p.ok?`<polygon class="pc ok" points="${pts(verts(p))}" fill="${p.col}"/>`:"").join("")}
-      ${pcs.map((p,i)=>p.ok?"":`<polygon class="pc${sel===i?" sel":""}" data-p="${i}" points="${pts(verts(p))}" fill="${p.col}"/>`).join("")}</svg>
-      ${win?"":`<div class="tools"><button class="btn" type="button" id="trot">⟳ Ruota</button>${sel!=null&&pcs[sel].t==="P"?`<button class="btn ghost" type="button" id="tflip">↔ Capovolgi</button>`:""}${hint0?"":`<button class="btn ghost" type="button" id="thelp">💡 ${help?"Nascondi aiuto":"Aiuto"}</button>`}</div>`}<div id="tfb"></div></div>`;
-    const svg=$("svg[role=img]",host),P=e=>{const m=svg.getScreenCTM();if(!m)return[0,0];const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const z=q.matrixTransform(m.inverse());return[z.x,z.y]};
-    $$(".pc[data-p]",host).forEach(el=>el.addEventListener("pointerdown",e=>{e.preventDefault();const i=+el.dataset.p,[x,y]=P(e);sel=i;drag={i,dx:pcs[i].x-x,dy:pcs[i].y-y,el,moved:false};try{svg.setPointerCapture(e.pointerId)}catch(_){}svg.appendChild(el);$$(".pc.sel",host).forEach(z=>z.classList.remove("sel"));el.classList.add("sel");updTools()}));
-    svg.addEventListener("pointermove",e=>{if(!drag)return;const[x,y]=P(e),p=pcs[drag.i];p.x=Math.max(.5,Math.min(W-.5,x+drag.dx));p.y=Math.max(.5,Math.min(H-.5,y+drag.dy));drag.moved=true;drag.el.setAttribute("points",pts(verts(p)))});
-    const up=()=>{if(!drag)return;const i=drag.i;drag=null;tryPlace(i)};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
-    const r=$("#trot",host);if(r)r.addEventListener("click",()=>{if(sel==null){L.toast("Prima tocca un pezzo!");return}const p=pcs[sel];p.ang=(p.ang+45)%360;tryPlace(sel,true)});
-    const f=$("#tflip",host);if(f)f.addEventListener("click",()=>{const p=pcs[sel];p.flip=!p.flip;tryPlace(sel,true)});
-    const hb=$("#thelp",host);if(hb)hb.addEventListener("click",()=>{help=!help;draw()});
-    if(win)finish();
-  }
-  function updTools(){const t=$(".tools",host);if(!t)return;const need=sel!=null&&pcs[sel].t==="P",has=!!$("#tflip",host);if(need!==has)draw()}
-  function tryPlace(i,soft){const p=pcs[i],v=verts(p);let near=null,bd=1e9;
-    slots.forEach(sl=>{if(sl.used||sl.t!==p.t)return;const d=Math.hypot(sl.c[0]-p.x,sl.c[1]-p.y);if(d<bd){bd=d;near=sl}});
-    if(near&&bd<.9){const sh=v.map(q=>[q[0]-p.x+near.c[0],q[1]-p.y+near.c[1]]),ok=near.v.every(a=>sh.some(b=>Math.hypot(a[0]-b[0],a[1]-b[1])<.18));
-      if(ok){p.x=near.c[0];p.y=near.c[1];p.ok=true;near.used=true;sel=null;L.ding();draw();return}
-      if(!soft&&!warned){warned=true;L.toast(p.t==="P"?"Quasi! Ruotalo o capovolgilo.":"Quasi! Tocca «Ruota» per girarlo.")}}
+  function norm(f,bx,by,bw,bh){const all=f.s.flatMap(x=>x[1]),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys),k=Math.min(bw/(Mx-mx),bh/(My-my),1),ox=bx+bw/2-k*(mx+Mx)/2,oy=by+bh/2-k*(my+My)/2;return f.s.map(([t,v])=>[t,v.map(p=>[p[0]*k+ox,p[1]*k+oy])])}
+  function menu(){F=null;const dn=doneF();
+    host.innerHTML=`<div class="tg"><p class="rq" style="text-align:center" data-read>Scegli una figura da costruire con i 7 pezzi!</p><div class="tgm">${FIGS.map((f,i)=>`<button type="button" class="tgc${dn.includes(f.k)?" ok":""}" data-f="${i}"><svg viewBox="0 0 10 10" aria-hidden="true">${norm(f,.6,.6,8.8,8.8).map(([t,v])=>`<polygon points="${pts(v)}" fill="#33475b"/>`).join("")}</svg><b>${esc(f.n)}</b>${dn.includes(f.k)?"<span>✓ Fatto</span>":""}</button>`).join("")}</div></div>`;
+    $$("[data-f]",host).forEach(b=>b.addEventListener("click",()=>start(FIGS[+b.dataset.f])))}
+  function start(f){F=f;help=false;sel=null;
+    slots=norm(f,.4,.4,7.6,11.6).map(([t,v])=>({t,v,c:cen(v),used:false}));
+    const TP=L.shuffle([[10.3,2.2],[14,2.2],[10.3,5.6],[14,5.8],[10.3,9],[13.8,8.8],[12.2,11]]),cnt={};
+    pcs=slots.map((sl,i)=>{cnt[sl.t]=(cnt[sl.t]||0)+1;const lv=sl.v.map(p=>[p[0]-sl.c[0],p[1]-sl.c[1]]);return{t:sl.t,lv,col:COL[sl.t][cnt[sl.t]-1],x:TP[i][0],y:TP[i][1],ok:false}});
     draw()}
-  function finish(){const last=fi===figs.length-1;$("#tfb",host).innerHTML=okB(last?"Bravissimo! Hai completato il tangram di Natale!":`${figs[fi].n}: fatto!`,[])+(last?"":`<p style="text-align:center"><button class="btn" type="button" id="tnx">Prossima figura ➡️</button></p>`);
-    L.fanfare&&last&&L.fanfare();if(last){done();return}$("#tnx",host).addEventListener("click",()=>{fi++;setup()})}
-  host.__tg={get pcs(){return pcs},get slots(){return slots},tryPlace};setup();
+  const verts=p=>p.lv.map(q=>[q[0]+p.x,q[1]+p.y]);
+  function draw(){const win=pcs.every(p=>p.ok),n=pcs.filter(p=>p.ok).length;
+    host.innerHTML=`<div class="tg"><p class="hint" style="text-align:center;margin:0 0 6px"><b>${esc(F.n)}</b> · Pezzi a posto: ${n} su 7</p>
+      <svg class="tgb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tangram: ${esc(F.n)}"><rect x="8.7" y=".2" width="7.5" height="12" rx=".4" fill="#fff"/>
+      ${slots.map(sl=>`<polygon points="${pts(sl.v)}" fill="#33475b" stroke="${hint0||help?"#fff":"#33475b"}" stroke-width="${hint0||help?.06:.03}" stroke-linejoin="round"/>`).join("")}
+      ${pcs.map((p,i)=>`<polygon class="pc${p.ok?" ok":""}${sel===i?" sel":""}"${p.ok?"":` data-p="${i}"`} points="${pts(verts(p))}" fill="${p.col}"/>`).join("")}</svg>
+      <div class="tools"><button class="btn ghost" type="button" id="tmenu">↩ Altre figure</button>${win||hint0?"":`<button class="btn ghost" type="button" id="thelp">💡 ${help?"Nascondi aiuto":"Aiuto"}</button>`}</div><div id="tfb"></div></div>`;
+    const svg=$("svg.tgb",host),P=e=>{const m=svg.getScreenCTM();if(!m)return[0,0];const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const z=q.matrixTransform(m.inverse());return[z.x,z.y]};
+    $$(".pc[data-p]",host).forEach(el=>el.addEventListener("pointerdown",e=>{e.preventDefault();const i=+el.dataset.p,[x,y]=P(e);sel=i;drag={i,dx:pcs[i].x-x,dy:pcs[i].y-y,el};try{svg.setPointerCapture(e.pointerId)}catch(_){}svg.appendChild(el);el.classList.add("sel")}));
+    svg.addEventListener("pointermove",e=>{if(!drag)return;const[x,y]=P(e),p=pcs[drag.i];p.x=Math.max(.3,Math.min(W-.3,x+drag.dx));p.y=Math.max(.3,Math.min(H-.3,y+drag.dy));drag.el.setAttribute("points",pts(verts(p)))});
+    const up=()=>{if(!drag)return;const i=drag.i;drag=null;place(i)};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+    $("#tmenu",host).addEventListener("click",menu);const hb=$("#thelp",host);if(hb)hb.addEventListener("click",()=>{help=!help;draw()});
+    if(win)finish()}
+  function place(i){const p=pcs[i];let best=null,bd=1e9;
+    slots.forEach(sl=>{if(sl.used||sl.t!==p.t)return;if(!sl.v.every(q=>p.lv.some(l=>Math.hypot(l[0]+sl.c[0]-q[0],l[1]+sl.c[1]-q[1])<.05)))return;const d=Math.hypot(sl.c[0]-p.x,sl.c[1]-p.y);if(d<bd){bd=d;best=sl}});
+    if(best&&bd<1.1){p.x=best.c[0];p.y=best.c[1];p.ok=true;best.used=true;sel=null;L.ding()}
+    draw()}
+  function finish(){const dn=doneF();if(!dn.includes(F.k)){dn.push(F.k);if(!T)L.save()}
+    const left=FIGS.filter(f=>!dn.includes(f.k));
+    $("#tfb",host).innerHTML=okB(`Bravissimo! Hai costruito ${F.n.toLowerCase()}!`,[left.length?`Ti mancano ancora ${left.length} figure: vuoi provarne un'altra?`:"Hai costruito tutte le figure del tangram!"]);
+    if(!gave){gave=true;done()}}
+  host.__tg={get pcs(){return pcs},get slots(){return slots},place,start:i=>start(FIGS[i])};menu();
  },
  countdown(host,done){
   const start=SIMPLE()?100:1000,step=SIMPLE()?10:100;let cur=start;
@@ -773,6 +777,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1215a"></script>
-<script src="valuta.js?v=1215a"></script>
+<script src="land.js?v=1215b"></script>
+<script src="valuta.js?v=1215b"></script>
 </body></html>
