@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1220c">
-<link rel="stylesheet" href="land.css?v=1220c">
+<link rel="stylesheet" href="cuccioli.css?v=1220d">
+<link rel="stylesheet" href="land.css?v=1220d">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -105,6 +105,7 @@
 .cd{display:grid;gap:14px;justify-items:center;text-align:center}
 .cd .big{font:700 clamp(40px,9vw,72px)/1 var(--font-display);color:var(--xr)}
 .cdo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.extab table{border-collapse:collapse;width:100%;max-width:520px;background:#fff;font:600 18px var(--font-display)}.extab th,.extab td{border:2px solid var(--ink);padding:8px 10px;text-align:left}.extab th{background:var(--xo-soft)}.extab td.vuoto{height:30px}.extab tbody tr:first-child td{color:var(--xr)}
 .cdo button{min-width:110px;min-height:56px;border-radius:16px;border:3px solid var(--xg);background:#fff;font:700 24px var(--font-display);cursor:pointer;color:var(--ink)}
 .sky{position:relative;width:100%;max-width:560px;height:160px;border-radius:18px;background:#0e1a33;overflow:hidden}
 .sky span{position:absolute;font-size:44px;animation:xboom 1.4s ease-out infinite}
@@ -290,8 +291,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1220c"></script>
-<script src="cuccioli.js?v=1220c"></script>
+<script src="registro.js?v=1220d"></script>
+<script src="cuccioli.js?v=1220d"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -362,9 +363,9 @@ const DAYS=[
   ita:{t:"Mi alleno in grammatica, pagina 5",p:"Apri il libro «Mi alleno in grammatica» a pagina 5: «Doppie e sillabe». Fai gli esercizi direttamente sul libro.",
    it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: cerchia le parole con le doppie.","Esercizio 3: riordina le sillabe e forma le parole.","Esercizio 4: dividi in sillabe le parole."],
    simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 4: dividi in sillabe le parole della prima colonna."]},
-  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe… Sul quaderno disegna una tabella con il righello e completala.",it:["Disegna una tabella con 3 colonne: OGGETTO, MATERIALE, È FRAGILE? (sì o no), e 6 righe.","Completa la tabella con i 6 oggetti che hai trovato.","Sotto la tabella scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."],
+  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe… Sul quaderno disegna una tabella con il righello e completala.",it:["Disegna una tabella con 3 colonne: OGGETTO, MATERIALE, È FRAGILE? (sì o no), e 6 righe.","Completa la tabella con i 6 oggetti che hai trovato.","Sotto la tabella scrivi quale materiale hai trovato più spesso. Per esempio: «Il materiale che ho trovato più spesso è la plastica.»","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."],ex:{h:["OGGETTO","MATERIALE","È FRAGILE?"],r:[["pallina dell'albero","vetro","sì"],["","",""],["","",""]],n:"La prima riga in rosso è l'esempio: poi continua tu con i tuoi oggetti."},
    few:["Disegna una tabella con 3 colonne: OGGETTO, MATERIALE, È FRAGILE? (sì o no).","Completala con 4 oggetti delle feste che hai trovato."]},
-  simple:{p:"Cerca in casa 3 oggetti delle feste. Sul quaderno disegna una tabella con il righello.",it:["Disegna una tabella con 2 colonne: OGGETTO e MATERIALE.","Scrivi i 3 oggetti e il materiale di ognuno: vetro, carta, plastica, stoffa o legno."]}},
+  simple:{p:"Cerca in casa 3 oggetti delle feste. Sul quaderno disegna una tabella con il righello.",it:["Disegna una tabella con 2 colonne: OGGETTO e MATERIALE.","Scrivi i 3 oggetti e il materiale di ognuno: vetro, carta, plastica, stoffa o legno."],ex:{h:["OGGETTO","MATERIALE"],r:[["pallina","vetro"],["",""],["",""]],n:"La prima riga è l'esempio: poi scrivi tu i tuoi 3 oggetti."}}},
  {d:"01-05",festa:"Vigilia della Befana",ic:"🧹",t:"La Befana e i camini",game:"befana",p:"Stanotte la Befana vola sui tetti! Tocca lo schermo quando è sopra un camino: la calza cade giù. Riempi tutti i camini, ma attento al gatto sul tetto!"},
  {d:"01-06",festa:"Epifania",ic:"🔍",t:"Indovina lo zoom della Befana",game:"zoom",p:"Dentro la lente c'è una figura delle feste vista da vicinissimo. Che cosa sarà? Prima indovini, più stelle prendi!"}
 ];
@@ -457,6 +458,11 @@ function renderCal(){
 function vidHTML(k){const u=((CQ.settings||{}).calVideo||{})[k];if(!u)return "";const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
   if(!m)return `<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ Guarda il video della festa</a></p>`;
   return `<h3 style="margin-top:16px">Il video della festa</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video della festa" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="hint"><a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener">Se il video non parte, aprilo qui</a></p>`}
+function exTab(e){
+  return `<div class="extab"><p style="margin:10px 0 4px;font-weight:700" data-read>👀 Esempio: copia sul quaderno una tabella così</p>
+   <table><thead><tr>${e.h.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${e.r.map(r=>`<tr>${r.map(c=>`<td${c?"":' class="vuoto"'}>${c?esc(c):"&nbsp;"}</td>`).join("")}</tr>`).join("")}</tbody></table>
+   ${e.n?`<p class="hint" style="margin:6px 0 0" data-read>${esc(e.n)}</p>`:""}</div>`;
+}
 function alboKey(){
   if(isT())return `<p class="quad">🔑 Qui ogni bambino vede il codice segreto del suo gruppo di albi (si sceglie in «Per la maestra»).</p>`;
   const id=CQ.who&&CQ.who(),ac=id&&((CQ.settings||{}).alboCode||{})[id];
@@ -467,15 +473,16 @@ function openDay(k){
   let h=`<div class="dayh"><span class="chipx${x.festa?" f":""}">${x.festa?"🎉 "+esc(x.festa):esc(x.m)}</span><span class="hint">${GG[dt.getDay()]} ${dt.getDate()} ${MESI[dt.getMonth()]}</span></div><h2 style="margin:8px 0">${x.ic} ${esc(x.t)}</h2>`;
   if(!x.festa){
     const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?(v.few||v.it.slice(0,2)):v.it;
-    h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${v.href?`<p style="margin:8px 0"><a class="btn" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.btn||"Apri ▶")}</a></p>`:""}</div>
+    if(x.xg&&x.q==="app")h+=`<div class="task"><h3 style="margin:0 0 6px" data-read>🎮 ${esc(({rosa:"La rosa dei venti",countdown:"Il conto alla rovescia"})[x.xg]||"Il gioco del giorno")}</h3><p class="cons">${esc(v.p)}</p><div id="xg"></div></div>`;
+    else{h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${v.ex?exTab(v.ex):""}${v.href?`<p style="margin:8px 0"><a class="btn" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.btn||"Apri ▶")}</a></p>`:""}</div>
       <div class="quad">${x.q==="app"?`🎮 Gioca qui sotto. Quando hai finito il gioco, premi «Ho finito».`:x.q==="mat"?`📗 Fai gli esercizi sul libro «Mi alleno in matematica» e portalo a scuola al rientro.`:x.q==="libro"?`📘 Fai gli esercizi sul libro «Mi alleno in grammatica» e portalo a scuola al rientro.`:x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno ${/Matematica|Geometria/.test(x.m)?"di matematica ":""}scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
+    if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🎮 ${esc(({rosa:"La rosa dei venti",countdown:"Il conto alla rovescia"})[x.xg]||"Il gioco del giorno")}</h3><div id="xg"></div></div>`;}
 
   }else{
     h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
   }
   [].concat(x.ita||[]).forEach(I=>{const ii=SIMPLE()?I.simple:FEW()?(I.few||I.it.slice(0,2)):I.it;
     h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>${I.ic||"📘"} Italiano: ${esc(I.t)}</h3><p class="cons">${esc(I.p)}</p><ol>${ii.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${I.href?alboKey():""}${I.href?`<p style="margin:8px 0"><a class="btn" href="${esc(I.href)}" target="_blank" rel="noopener">${esc(I.btn||"Apri ▶")}</a></p>`:""}</div><div class="quad">${esc(I.q||"📘 Porta il libro «Mi alleno in grammatica» a scuola al rientro.")}</div>`})
-  if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🎮 Il gioco del giorno: ${({rosa:"la rosa dei venti",countdown:"il conto alla rovescia"})[x.xg]||""}</h3><div id="xg"></div></div>`;
   if(STORIE[k])h+=`<div class="lett" id="lett"></div>`;
   h+=`<div id="donebox" style="margin-top:16px"></div><div class="row"><button class="btn ghost" type="button" id="back">← Torna al calendario</button></div>`;
   host.innerHTML=h;
@@ -874,6 +881,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1220c"></script>
-<script src="valuta.js?v=1220c"></script>
+<script src="land.js?v=1220d"></script>
+<script src="valuta.js?v=1220d"></script>
 </body></html>
