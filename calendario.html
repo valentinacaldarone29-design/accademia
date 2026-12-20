@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1220d">
-<link rel="stylesheet" href="land.css?v=1220d">
+<link rel="stylesheet" href="cuccioli.css?v=1220e">
+<link rel="stylesheet" href="land.css?v=1220e">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -224,6 +224,13 @@
       <div><dt>Controllo</dt><dd>Nei Risultati dell'Accademia, foglio «Il calendario delle feste», vedi per ogni bambino le caselle completate e le faccine. Quaderni e fogli li controlli al rientro.</dd></div>
     </dl>
   </div>
+  <div class="panel" id="prova-panel">
+    <p class="eyebrow">Prova in classe</p>
+    <h3>Fai provare il calendario ai bambini</h3>
+    <p>Durante la prova i bambini possono aprire tutte le caselle e provare i giochi, anche se le date non sono ancora arrivate. Niente viene salvato: quando la prova finisce le caselle si richiudono e il calendario riparte da zero.</p>
+    <div class="row"><button class="btn" type="button" id="pv-dom">🧪 Domani dalle 14:30 alle 18:00</button><button class="btn ghost" type="button" id="pv-now">Adesso, per 2 ore</button><button class="btn ghost" type="button" id="pv-off">Chiudi la prova</button></div>
+    <p class="hint" id="pv-msg" aria-live="polite"></p>
+  </div>
   <div class="panel">
     <p class="eyebrow">La classe</p>
     <h3>Gli avatar natalizi dei bambini</h3>
@@ -291,8 +298,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1220d"></script>
-<script src="cuccioli.js?v=1220d"></script>
+<script src="registro.js?v=1220e"></script>
+<script src="cuccioli.js?v=1220e"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -375,10 +382,12 @@ function yearDec(){const n=new Date();return n.getMonth()>=8?n.getFullYear():n.g
 function dateOf(k){const [mm,dd]=k.split("-").map(Number),y=yearDec()+(mm===1?1:0);return new Date(y,mm-1,dd)}
 function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 const isT=()=>!!(CQ.teacher&&CQ.teacher());
-const open=k=>isT()||dateOf(k)<=today();
+function PV(){const v=(CQ.settings||{}).calProva;return !!(v&&Date.now()>=+v.from&&Date.now()<+v.to)}
+const NS=()=>isT()||PV();/* maestra o prova in classe: niente si salva */
+const open=k=>NS()||dateOf(k)<=today();
 function C0(){const S=L.state();S.extra.cal=S.extra.cal||{done:{},face:{},game:{}};const c=S.extra.cal;c.lett=c.lett||{};return c}
 const TD={done:{},face:{},lett:{}};/* prova della maestra: niente si salva */
-const nDone=()=>Object.keys((isT()?TD:C0()).done).length;
+const nDone=()=>Object.keys((NS()?TD:C0()).done).length;
 let PREV=0,CUR=null;
 
 /* ---------- l'avatar natalizio: ogni casella aggiunge qualcosa ---------- */
@@ -445,10 +454,10 @@ function stageHTML(n){
 
 /* ---------- il calendario ---------- */
 function renderCal(){
-  const p=pupil(),n=nDone(),c=isT()?TD:C0(),t=today();
+  const p=pupil(),n=nDone(),c=NS()?TD:C0(),t=today();
   $("#scene").innerHTML=scene(p,n);runVis($("#scene"));placeHats($("#scene"));$("#stage").innerHTML=stageHTML(n);
   const first=dateOf(DAYS[0].d);
-  $("#cal-msg").innerHTML=isT()?`<div class="fb info"><b>Prova della maestra</b><ul><li>Apri le caselle e tocca «Ho finito» o completa i giochi: vedrai l'avatar${p?" di "+esc(p.n):""} evolversi. Niente viene salvato.</li></ul><div class="row" style="margin-top:8px">${Object.keys(CQ.pupils||{}).length>1?`<label for="tp">Avatar di</label><select id="tp" style="min-height:40px;border-radius:10px">${(CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils)).map(id=>`<option value="${esc(id)}"${p&&CQ.pupils[id]===p?" selected":""}>${esc(CQ.pupils[id].n)}</option>`).join("")}</select>`:""}<button class="btn ghost" type="button" id="treset">↺ Ricomincia la prova</button><button class="btn ghost" type="button" id="tall">Completa tutto</button></div></div>`:!isT()&&t<first?L.fb("info",`Il calendario si apre il 23 dicembre.`,[`Mancano ${Math.round((first-t)/864e5)} giorni. Intanto guarda le caselle: si aprono una al giorno!`]):"";
+  $("#cal-msg").innerHTML=!isT()&&PV()?`<div class="fb info"><b>🧪 Oggi proviamo il calendario!</b><ul><li data-read>Puoi aprire tutte le caselle e provare i giochi. È solo una prova: niente viene salvato. Dal 23 dicembre si fa sul serio!</li></ul></div>`:isT()?`<div class="fb info"><b>Prova della maestra</b><ul><li>Apri le caselle e tocca «Ho finito» o completa i giochi: vedrai l'avatar${p?" di "+esc(p.n):""} evolversi. Niente viene salvato.</li></ul><div class="row" style="margin-top:8px">${Object.keys(CQ.pupils||{}).length>1?`<label for="tp">Avatar di</label><select id="tp" style="min-height:40px;border-radius:10px">${(CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils)).map(id=>`<option value="${esc(id)}"${p&&CQ.pupils[id]===p?" selected":""}>${esc(CQ.pupils[id].n)}</option>`).join("")}</select>`:""}<button class="btn ghost" type="button" id="treset">↺ Ricomincia la prova</button><button class="btn ghost" type="button" id="tall">Completa tutto</button></div></div>`:!isT()&&t<first?L.fb("info",`Il calendario si apre il 23 dicembre.`,[`Mancano ${Math.round((first-t)/864e5)} giorni. Intanto guarda le caselle: si aprono una al giorno!`]):"";
   $("#doors").innerHTML=DAYS.map(x=>{const dt=dateOf(x.d),op=open(x.d),dn=!!c.done[x.d],td=dt.getTime()===t.getTime();
     return `<button type="button" class="door${x.festa?" festa":""}${dn?" done":""}${op?"":" locked"}${td?" today":""}" data-day="${x.d}"${op?"":` aria-disabled="true"`} aria-label="${dt.getDate()} ${MESI[dt.getMonth()]}${x.festa?", "+x.festa:""}${dn?", fatto":op?"":", ancora chiusa"}">
       <span class="dn">${dt.getDate()}</span><span class="dm">${GG[dt.getDay()]} ${MESI[dt.getMonth()].slice(0,3)}</span><span class="di" aria-hidden="true">${op?x.ic:"🔒"}</span><span class="dt">${x.festa?esc(x.festa):op?esc(x.m):"chiusa"}${op&&STORIE[x.d]?`<span class="cbook" title="Storia del giorno">📚</span>`:""}</span></button>`}).join("");
@@ -469,7 +478,7 @@ function alboKey(){
   return ac?`<p class="quad" style="font-size:22px" data-read>🔑 Il tuo codice segreto è: <b style="letter-spacing:.08em">${esc(ac)}</b></p>`:`<p class="quad" data-read>🔑 Chiedi il codice segreto alla maestra.</p>`;
 }
 function openDay(k){
-  stopGame();CUR=k;const x=DAYS.find(z=>z.d===k),dt=dateOf(k),c=isT()?TD:C0(),dn=!!c.done[k],host=$("#day");host.hidden=false;
+  stopGame();CUR=k;const x=DAYS.find(z=>z.d===k),dt=dateOf(k),c=NS()?TD:C0(),dn=!!c.done[k],host=$("#day");host.hidden=false;
   let h=`<div class="dayh"><span class="chipx${x.festa?" f":""}">${x.festa?"🎉 "+esc(x.festa):esc(x.m)}</span><span class="hint">${GG[dt.getDay()]} ${dt.getDate()} ${MESI[dt.getMonth()]}</span></div><h2 style="margin:8px 0">${x.ic} ${esc(x.t)}</h2>`;
   if(!x.festa){
     const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?(v.few||v.it.slice(0,2)):v.it;
@@ -488,12 +497,12 @@ function openDay(k){
   host.innerHTML=h;
   $("#back").addEventListener("click",()=>{stopGame();host.hidden=true;$("#doors").scrollIntoView({behavior:"smooth",block:"center"})});
   if(x.festa)GAMES[x.game]($("#game"),()=>finishDay(k,true));
-  if(x.xg)GAMES[x.xg]($("#xg"),()=>{if(!isT()&&!c.game[x.xg]){c.game[x.xg]=Date.now();L.add(2);L.save();L.toast("Gioco completato: +2 punti!")}});
+  if(x.xg)GAMES[x.xg]($("#xg"),()=>{if(!NS()&&!c.game[x.xg]){c.game[x.xg]=Date.now();L.add(2);L.save();L.toast("Gioco completato: +2 punti!")}});
   lettBox(k);doneBox(k);
   host.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function lettBox(k){
-  const st=STORIE[k],box=$("#lett");if(!st||!box)return;const T=isT(),c=T?TD:C0(),r=c.lett[k]||{},W=st.mode==="scrivi";
+  const st=STORIE[k],box=$("#lett");if(!st||!box)return;const T=NS(),c=T?TD:C0(),r=c.lett[k]||{},W=st.mode==="scrivi";
   const steps=W?(SIMPLE()?["Ripensa al racconto di Rodari che hai letto il 27 dicembre.","Disegna sul quaderno un finale nuovo, tutto tuo.","Sotto il disegno scrivi il titolo del racconto."]:FEW()?["Ripensa al racconto di Rodari che hai letto il 27 dicembre.","Sul quaderno scrivi il titolo e inventa un finale nuovo in 2 frasi.","Fai un disegno del tuo finale."]:["Ripensa al racconto di Rodari che hai letto il 27 dicembre (se serve, riaprilo nell'app).","Sul quaderno scrivi il titolo e inventa un quarto finale, tutto tuo: almeno 3 frasi.","Rileggi quello che hai scritto e fai un disegno del tuo finale."])
    :(SIMPLE()?["Apri l'app e scegli un racconto.","Ascolta la storia (tocca 🔊).","Scegli il finale che ti piace di più."]:["Apri l'app e scegli un racconto.","Leggi o ascolta la storia.","Leggi i tre finali e scegli quello che ti piace di più.","Sul quaderno scrivi il titolo del racconto: il 30 dicembre inventerai il tuo finale!"]);
   box.innerHTML=`<h3 data-read>📚 ${W?"Il mio finale per la storia di Rodari":"Leggiamo una storia di Rodari"}</h3><p class="hint" style="margin:0">Da «Tante storie per giocare» di Gianni Rodari · ${W?"oggi scrivi":"oggi leggi, il 30 dicembre scrivi il finale"}</p>
@@ -507,16 +516,16 @@ function lettBox(k){
   const ok=$("#lettok",box);if(ok)ok.addEventListener("click",()=>{if(!W&&!r.f){L.toast("Prima scegli il finale che ti piace di più.");return}r.ok=Date.now();if(!T){L.add(1)}L.ding();L.toast((W?"Bravo scrittore!":"Bravo lettore!")+" +1 punto");sv()});
 }
 function doneBox(k){
-  const x=DAYS.find(z=>z.d===k),c=isT()?TD:C0(),dn=!!c.done[k],box=$("#donebox");if(!box)return;
+  const x=DAYS.find(z=>z.d===k),c=NS()?TD:C0(),dn=!!c.done[k],box=$("#donebox");if(!box)return;
   const F=[["bene","😀 Facile"],["dubbio","🤔 Un po' difficile"],["aiuto","🆘 Difficile"]];
   if(dn){box.innerHTML=okB(x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
-    $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(isT()){TD.face[k]=b.dataset.face;doneBox(k);return}C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
+    $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(NS()){TD.face[k]=b.dataset.face;doneBox(k);return}C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
   if(x.festa){box.innerHTML="";return}
   box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito ${x.q==="app"?"il gioco":"sul "+(x.q==="libro"?"libro":x.q==="foglio"?"foglio":"quaderno")}${x.ita?" e sul libro":""}</button>`;
   $("#fatto").addEventListener("click",()=>finishDay(k,false));
 }
 function finishDay(k,game){
-  const T=isT(),c=T?TD:C0();if(c.done[k]){doneBox(k);return}
+  const T=NS(),c=T?TD:C0();if(c.done[k]){doneBox(k);return}
   c.done[k]=Date.now();if(!T)L.save();const n=Object.keys(c.done).length;
   L.toast(n>=15?"Hai completato il calendario: Campione delle feste!":"Nuova sorpresa per il tuo avatar: "+ST[n]+"!");
   if(n>=15)L.fanfare();else L.ding();
@@ -681,7 +690,7 @@ const GAMES={
    {k:"pesce",n:"Il pesce",s:[["L",[[2,4],[4,6],[0,6]]],["L",[[0,6],[4,6],[2,8]]],["M",[[4,6],[4+r,6-r],[4+r,6+r]]],["S",[[2,4],[3,5],[4,4]]],["P",[[3,7],[4,6],[4,8],[3,9]]],["Q",[[0,6],[1,7],[0,8],[-1,7]]],["S",[[0,6],[-1,5],[-1,7]]]]}];
   const COL={L:["#E8473C","#2F6FDE"],M:["#2E9E5B"],S:["#F5B731","#8E4FC2"],Q:["#F2862E"],P:["#18A0B0"]};
   const cen=v=>[v.reduce((s,p)=>s+p[0],0)/v.length,v.reduce((s,p)=>s+p[1],0)/v.length];
-  const W=16.4,H=12.4,T=isT(),cs=T?TD:C0();cs.game=cs.game||{};
+  const W=16.4,H=12.4,T=NS(),cs=T?TD:C0();cs.game=cs.game||{};
   const doneF=()=>(cs.game.tgf=cs.game.tgf||[]);
   const hint0=SIMPLE()||FEW();let F=null,pcs=[],slots=[],sel=null,drag=null,help=false,gave=false;
   const pts=v=>v.map(p=>p[0].toFixed(3)+","+p[1].toFixed(3)).join(" ");
@@ -850,10 +859,17 @@ function prevUI(){
   upd();
 }
 function stopPlay(){if(PLAY){clearInterval(PLAY);PLAY=null}const b=$("#prev-play");if(b)b.textContent="▶ Guarda l'evoluzione"}
+let PVW=null;function checkPV(){const v=PV();if(PVW!==null&&v!==PVW&&!isT()){if(!v){TD.done={};TD.face={};TD.lett={};TD.game={}}const d=$("#day");if(d){stopGame();d.hidden=true}PVW=v;if(location.hash==="#calendario")try{renderCal()}catch(e){};return true}PVW=v;return false}setInterval(checkPV,20000);
 function teacherUI(){
   {const AC=(CQ.settings||{}).alboCode||{},G=["STELLA","LUNA","SOLE","COMETA"],ids=CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils||{});
    $("#alboc").innerHTML=ids.length?ids.map(id=>`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="ac-${esc(id)}" style="min-width:150px">${esc(CQ.pupils[id].n)}</label><select id="ac-${esc(id)}" data-acid="${esc(id)}" style="min-height:44px;border-radius:12px;border:2px solid var(--line);padding:6px 10px;font:600 16px var(--font-body)"><option value="">— nessun gruppo —</option>${G.map(g=>`<option${AC[id]===g?" selected":""}>${g}</option>`).join("")}</select></div>`).join(""):'<p class="hint">Ancora nessun alunno.</p>';
    $("#alsave").onclick=()=>{const o={};$$("[data-acid]").forEach(x=>{if(x.value)o[x.dataset.acid]=x.value});CQ.saveSettings({alboCode:o});$("#almsg").textContent="Salvato: "+Object.keys(o).length+" bambini con il codice."}}
+  {const show=()=>{const v=(CQ.settings||{}).calProva,f=d=>d.toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+     $("#pv-msg").textContent=!v||Date.now()>=+v.to?"Nessuna prova programmata.":PV()?"Prova in corso fino a "+f(new Date(+v.to))+".":"Prova programmata: da "+f(new Date(+v.from))+" a "+f(new Date(+v.to))+"."};
+   const set=(a,b)=>{CQ.saveSettings({calProva:a?{from:a,to:b}:null});show()};
+   $("#pv-dom").onclick=()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(14,30,0,0);const e=new Date(d);e.setHours(18,0,0,0);set(d.getTime(),e.getTime())};
+   $("#pv-now").onclick=()=>{const n=Date.now();set(n,n+2*3600e3)};
+   $("#pv-off").onclick=()=>set(0,0);show()}
   prevUI();classUI();$("#cl-reload").onclick=()=>classUI().then(prevUI);
   const V=(CQ.settings||{}).calVideo||{};
   $("#vlinks").innerHTML=DAYS.filter(x=>x.festa).map(x=>{const dt=dateOf(x.d);return `<div><label for="v-${x.d}">${x.ic} ${dt.getDate()} ${MESI[dt.getMonth()]} · ${esc(x.festa)}</label><input id="v-${x.d}" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" value="${esc(V[x.d]||"")}"></div>`}).join("");
@@ -878,9 +894,9 @@ L.init({
   onLeave:()=>stopGame(),
   onRoute:h=>{if(h==="calendario")renderCal();else stopGame();if(h==="lezione")teacherUI();else stopPlay()}
 });
-CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
+CQ.on&&CQ.on(()=>{if(checkPV())return;if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1220d"></script>
-<script src="valuta.js?v=1220d"></script>
+<script src="land.js?v=1220e"></script>
+<script src="valuta.js?v=1220e"></script>
 </body></html>
