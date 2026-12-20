@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1220g">
-<link rel="stylesheet" href="land.css?v=1220g">
+<link rel="stylesheet" href="cuccioli.css?v=1220h">
+<link rel="stylesheet" href="land.css?v=1220h">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -299,8 +299,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1220g"></script>
-<script src="cuccioli.js?v=1220g"></script>
+<script src="registro.js?v=1220h"></script>
+<script src="cuccioli.js?v=1220h"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -468,8 +468,8 @@ function renderCal(){
 function vidHTML(k){const u=((CQ.settings||{}).calVideo||{})[k];if(!u)return "";const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
   if(!m)return `<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ Guarda il video della festa</a></p>`;
   return `<h3 style="margin-top:16px">Il video della festa</h3><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video della festa" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="hint"><a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener">Se il video non parte, aprilo qui</a></p>`}
-function aiutoHTML(x){const a=SIMPLE()&&x.aiutoS?x.aiutoS:x.aiuto;if(!a)return "";
-  return `<details class="aiuto"><summary>💡 Aiuto: guarda un esempio</summary><div class="aiutob">${a.map(z=>typeof z==="string"?`<p data-read>${esc(z)}</p>`:z.svg?`<div class="asvg">${z.svg}</div>`:z.pre?`<pre class="acol">${esc(z.pre)}</pre>`:z.tab?exTab({h:z.tab.h,r:z.tab.r,n:z.n},1):"").join("")}</div></details>`}
+function aiutoHTML(x){const a=SIMPLE()&&x.aiutoS?x.aiutoS:x.aiuto;if(!a||!(FEW()||isT()))return "";/* solo per i bambini con versione semplificata o con meno esercizi */
+  return `<details class="aiuto"><summary>💡 Aiuto: guarda un esempio${isT()?" <small>(solo per chi ha la versione semplificata o meno esercizi)</small>":""}</summary><div class="aiutob">${a.map(z=>typeof z==="string"?`<p data-read>${esc(z)}</p>`:z.svg?`<div class="asvg">${z.svg}</div>`:z.pre?`<pre class="acol">${esc(z.pre)}</pre>`:z.tab?exTab({h:z.tab.h,r:z.tab.r,n:z.n},1):"").join("")}</div></details>`}
 function exTab(e,noHead){
   return `<div class="extab${noHead?" plain":""}">${noHead?"":`<p style="margin:10px 0 4px;font-weight:700" data-read>👀 Esempio: copia sul quaderno una tabella così</p>`}
    <table><thead><tr>${e.h.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${e.r.map(r=>`<tr>${r.map(c=>`<td${c?"":' class="vuoto"'}>${c?esc(c):"&nbsp;"}</td>`).join("")}</tr>`).join("")}</tbody></table>
@@ -900,6 +900,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(checkPV())return;if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1220g"></script>
-<script src="valuta.js?v=1220g"></script>
+<script src="land.js?v=1220h"></script>
+<script src="valuta.js?v=1220h"></script>
 </body></html>
