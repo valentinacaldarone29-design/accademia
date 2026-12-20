@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1220b">
-<link rel="stylesheet" href="land.css?v=1220b">
+<link rel="stylesheet" href="cuccioli.css?v=1220c">
+<link rel="stylesheet" href="land.css?v=1220c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -290,8 +290,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1220b"></script>
-<script src="cuccioli.js?v=1220b"></script>
+<script src="registro.js?v=1220c"></script>
+<script src="cuccioli.js?v=1220c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -322,7 +322,7 @@ const DAYS=[
  {d:"12-27",m:"Matematica",q:"mat",ic:"📐",t:"Gli angoli di Babbo Natale",
   full:{p:"Apri il libro «Mi alleno in matematica» a pagina 62, «Gli angoli», e fai gli esercizi direttamente sul libro.",it:["Esercizio 1: rispondi alle domande sugli angoli (retto, piatto, giro, ottuso).","Esercizio 2: nella quadrettatura disegna un angolo retto (viola), acuto (verde), ottuso (giallo), piatto (blu) e giro (rosso).","Esercizio 3: osserva la strada di Plus verso la medusa e colora di rosa gli angoli retti, di blu gli acuti e di giallo gli ottusi."]},
   simple:{p:"Apri il libro «Mi alleno in matematica» a pagina 62, «Gli angoli».",it:["Esercizio 2: disegna un angolo retto e coloralo di viola, poi un angolo acuto e coloralo di verde.","Esercizio 3: sulla strada di Plus colora di rosa gli angoli retti."]}},
- {d:"12-28",m:"Geografia e Italiano",q:"foglio",ic:"🧭",t:"Esploratori di Natale",
+ {d:"12-28",m:"Geografia e Italiano",q:"app",xg:"rosa",ic:"🧭",t:"La rosa dei venti di Natale",
   ita:[{t:"Mi alleno in grammatica, pagina 2",p:"Apri il libro «Mi alleno in grammatica» a pagina 2: «GN, NI, GLI, LI». Fai gli esercizi direttamente sul libro.",
    it:["Esercizio 1: completa le parole con gn o ni.","Esercizio 3: completa le parole con gli o li.","Esercizio 2: colora le parole scritte in modo sbagliato e poi riscrivile giuste.","Esercizio 4: scrivi un pensierino con ciascuna parola: globo, glicine, inglese."],
    simple:["Esercizio 1: completa le parole con gn o ni.","Esercizio 3: completa le parole con gli o li."]},
@@ -330,9 +330,8 @@ const DAYS=[
    it:["Prendi un foglio e piegalo a metà.","Da una parte disegna una copertina per l'albo.","Dall'altra scrivi: titolo, autore (scrittore), illustratore, editore.","Scrivi di che cosa parla il libro.","Scrivi se lo consigli e perché."],
    few:["Prendi un foglio e piegalo a metà: da una parte disegna una copertina per l'albo.","Dall'altra scrivi il titolo, l'autore e se lo consigli."],
    simple:["Prendi un foglio e piegalo a metà.","Da una parte disegna la copertina, dall'altra scrivi il titolo.","Scrivi se ti è piaciuto: sì o no."]}],
-  full:{p:"Esploratori di Natale! Orientati in casa con i punti di riferimento, il Sole e le stelle. Lavora sul foglio.",it:["I punti di riferimento: scrivi quali punti di riferimento usi per andare dalla tua cameretta all'albero di Natale (vicino a…, dietro a…, a sinistra di…).","Orientarsi di giorno: al mattino mettiti con il braccio destro verso il punto in cui sorge il Sole. Disegna te stesso con le quattro frecce e scrivi dove sono Nord, Sud, Est e Ovest.","Laboratorio: prepara quattro cartellini con i nomi dei punti cardinali e appendili alle pareti giuste della tua stanza.","Orientarsi di notte: di sera, con un adulto, cerca in cielo il Grande Carro. Disegnalo e traccia la linea che porta alla Stella Polare: lì è il Nord."],
-   few:["I punti di riferimento: scrivi quali punti di riferimento usi per andare dalla tua cameretta all'albero di Natale.","Orientarsi di giorno: al mattino mettiti con il braccio destro verso il punto in cui sorge il Sole. Disegna te stesso con le quattro frecce e scrivi Nord, Sud, Est e Ovest."]},
-  simple:{p:"Esploratori di Natale! Lavora sul foglio.",it:["Scrivi che cosa c'è vicino all'albero di Natale.","Al mattino metti il braccio destro verso il Sole che sorge: lì è l'Est. Disegnati con le frecce e scrivi N, S, E, O."]}},
+  full:{p:"Babbo Natale ha perso la strada! Aiutalo con i punti cardinali: gioca alla rosa dei venti qui sotto.",it:["Rispondi a tutte le domande toccando il punto cardinale giusto."]},
+  simple:{p:"Babbo Natale ha perso la strada! Aiutalo con i punti cardinali: gioca qui sotto.",it:["Tocca il punto cardinale giusto."]}},
  {d:"12-29",m:"Scienze e Italiano",q:"foglio",ic:"🧊",t:"Il cubetto che sparisce",
   ita:{t:"Mi alleno in grammatica, pagina 3",p:"Apri il libro «Mi alleno in grammatica» a pagina 3: «QU, CU, CUO, CQU». Fai gli esercizi direttamente sul libro.",
    it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: leggi le frasi e metti le parole al posto giusto.","Esercizio 4: completa le parole."],
@@ -359,12 +358,13 @@ const DAYS=[
   full:{p:"Disegna sul quaderno, usando il righello dove serve.",it:["Un pupazzo di neve fatto solo di linee curve chiuse.","Un albero di Natale fatto con una linea spezzata chiusa, con il suo tronco.","Accanto disegna una retta, una semiretta e un segmento (le rette con il tratteggio alle estremità) e scrivi i nomi.","Poi apri il libro «Mi alleno in matematica» e completa le pagine 38 e 39, «Problemi»: per ogni problema segna con una X la domanda adatta, poi scrivi l'operazione e la risposta."],
    few:["Un pupazzo di neve fatto solo di linee curve chiuse e un albero di Natale fatto con una linea spezzata chiusa.","Poi apri il libro «Mi alleno in matematica» a pagina 38: segna con una X la domanda adatta a ogni problema e risolvi."]},
   simple:{p:"Disegna sul quaderno.",it:["Un pupazzo di neve con tre cerchi: sono linee curve chiuse.","Un albero con una linea spezzata chiusa.","Poi apri il libro «Mi alleno in matematica» e completa le pagine 38 e 39, «Problemi»: per ogni problema segna con una X la domanda adatta, poi scrivi l'operazione e la risposta."]}},
- {d:"01-04",m:"Tecnologia e Italiano",q:"gsheet",ic:"🧶",t:"Di che cosa sono fatti?",
+ {d:"01-04",m:"Tecnologia e Italiano",ic:"🧶",t:"Di che cosa sono fatti?",
   ita:{t:"Mi alleno in grammatica, pagina 5",p:"Apri il libro «Mi alleno in grammatica» a pagina 5: «Doppie e sillabe». Fai gli esercizi direttamente sul libro.",
    it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: cerchia le parole con le doppie.","Esercizio 3: riordina le sillabe e forma le parole.","Esercizio 4: dividi in sillabe le parole."],
    simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 4: dividi in sillabe le parole della prima colonna."]},
-  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe… Poi apri la tabella di Google qui sotto: si crea una copia tutta tua.",it:["Scrivi il tuo nome in alto.","Completa la tabella: oggetto, materiale, è fragile? (sì o no).","Scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno.","Quando hai finito, premi «Condividi» e manda la tabella alla maestra."],few:["Completa la tabella con il tuo nome e 6 oggetti: oggetto, materiale, è fragile? (sì o no).","Quando hai finito, premi «Condividi» e manda la tabella alla maestra."],href:"https://docs.google.com/spreadsheets/d/17ogDdZ_6YAyCz16fm54AZOagD1KWTToYZlpvv-bHwAY/copy",btn:"📊 Apri la tabella da completare ▶"},
-  simple:{p:"Cerca in casa 3 oggetti delle feste. Poi, con un adulto, apri la tabella di Google qui sotto.",it:["Scrivi il tuo nome in alto.","Scrivi i 3 oggetti e il materiale di ognuno: vetro, carta, plastica, stoffa o legno.","Premi «Condividi» e manda la tabella alla maestra."],href:"https://docs.google.com/spreadsheets/d/17ogDdZ_6YAyCz16fm54AZOagD1KWTToYZlpvv-bHwAY/copy",btn:"📊 Apri la tabella da completare ▶"}},
+  full:{p:"Cerca in casa 6 oggetti delle feste: palline, carta regalo, calza, statuine del presepe… Sul quaderno disegna una tabella con il righello e completala.",it:["Disegna una tabella con 3 colonne: OGGETTO, MATERIALE, È FRAGILE? (sì o no), e 6 righe.","Completa la tabella con i 6 oggetti che hai trovato.","Sotto la tabella scrivi quale materiale hai trovato più spesso.","Scrivi quali oggetti si possono riciclare e in quale bidone vanno."],
+   few:["Disegna una tabella con 3 colonne: OGGETTO, MATERIALE, È FRAGILE? (sì o no).","Completala con 4 oggetti delle feste che hai trovato."]},
+  simple:{p:"Cerca in casa 3 oggetti delle feste. Sul quaderno disegna una tabella con il righello.",it:["Disegna una tabella con 2 colonne: OGGETTO e MATERIALE.","Scrivi i 3 oggetti e il materiale di ognuno: vetro, carta, plastica, stoffa o legno."]}},
  {d:"01-05",festa:"Vigilia della Befana",ic:"🧹",t:"La Befana e i camini",game:"befana",p:"Stanotte la Befana vola sui tetti! Tocca lo schermo quando è sopra un camino: la calza cade giù. Riempi tutti i camini, ma attento al gatto sul tetto!"},
  {d:"01-06",festa:"Epifania",ic:"🔍",t:"Indovina lo zoom della Befana",game:"zoom",p:"Dentro la lente c'è una figura delle feste vista da vicinissimo. Che cosa sarà? Prima indovini, più stelle prendi!"}
 ];
@@ -468,14 +468,14 @@ function openDay(k){
   if(!x.festa){
     const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?(v.few||v.it.slice(0,2)):v.it;
     h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${v.href?`<p style="margin:8px 0"><a class="btn" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.btn||"Apri ▶")}</a></p>`:""}</div>
-      <div class="quad">${x.q==="gsheet"?`📊 Completa la tabella al computer o sul tablet, con l'aiuto di un adulto, e inviala alla maestra Valentina (valentina.caldarone@iclevi-montalcini.edu.it).`:x.q==="mat"?`📗 Fai gli esercizi sul libro «Mi alleno in matematica» e portalo a scuola al rientro.`:x.q==="libro"?`📘 Fai gli esercizi sul libro «Mi alleno in grammatica» e portalo a scuola al rientro.`:x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno di matematica scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
+      <div class="quad">${x.q==="app"?`🎮 Gioca qui sotto. Quando hai finito il gioco, premi «Ho finito».`:x.q==="mat"?`📗 Fai gli esercizi sul libro «Mi alleno in matematica» e portalo a scuola al rientro.`:x.q==="libro"?`📘 Fai gli esercizi sul libro «Mi alleno in grammatica» e portalo a scuola al rientro.`:x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno ${/Matematica|Geometria/.test(x.m)?"di matematica ":""}scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
 
   }else{
     h+=`<p class="cons task">${esc(x.p)}</p><div id="game"></div>`+vidHTML(k);
   }
   [].concat(x.ita||[]).forEach(I=>{const ii=SIMPLE()?I.simple:FEW()?(I.few||I.it.slice(0,2)):I.it;
     h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>${I.ic||"📘"} Italiano: ${esc(I.t)}</h3><p class="cons">${esc(I.p)}</p><ol>${ii.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${I.href?alboKey():""}${I.href?`<p style="margin:8px 0"><a class="btn" href="${esc(I.href)}" target="_blank" rel="noopener">${esc(I.btn||"Apri ▶")}</a></p>`:""}</div><div class="quad">${esc(I.q||"📘 Porta il libro «Mi alleno in grammatica» a scuola al rientro.")}</div>`})
-  if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🎮 Il gioco del giorno: il conto alla rovescia</h3><div id="xg"></div></div>`;
+  if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🎮 Il gioco del giorno: ${({rosa:"la rosa dei venti",countdown:"il conto alla rovescia"})[x.xg]||""}</h3><div id="xg"></div></div>`;
   if(STORIE[k])h+=`<div class="lett" id="lett"></div>`;
   h+=`<div id="donebox" style="margin-top:16px"></div><div class="row"><button class="btn ghost" type="button" id="back">← Torna al calendario</button></div>`;
   host.innerHTML=h;
@@ -505,7 +505,7 @@ function doneBox(k){
   if(dn){box.innerHTML=okB(x.festa?"Festa completata!":"Fatto! Bravo!",["Il tuo avatar ha una sorpresa in più."])+`<p style="margin:10px 0 4px;font-weight:700">Com'è andata?</p><div class="faces">${F.map(f=>`<button type="button" data-face="${f[0]}" aria-pressed="${c.face[k]===f[0]}">${f[1]}</button>`).join("")}</div>`;
     $$("[data-face]",box).forEach(b=>b.addEventListener("click",()=>{if(isT()){TD.face[k]=b.dataset.face;doneBox(k);return}C0().face[k]=b.dataset.face;L.save();doneBox(k)}));return}
   if(x.festa){box.innerHTML="";return}
-  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito sul ${x.q==="libro"?"libro":x.q==="foglio"?"foglio":"quaderno"}${x.ita?" e sul libro":""}</button>`;
+  box.innerHTML=`<button class="btn" type="button" id="fatto" style="font-size:20px;min-height:56px">✓ Ho finito ${x.q==="app"?"il gioco":"sul "+(x.q==="libro"?"libro":x.q==="foglio"?"foglio":"quaderno")}${x.ita?" e sul libro":""}</button>`;
   $("#fatto").addEventListener("click",()=>finishDay(k,false));
 }
 function finishDay(k,game){
@@ -710,6 +710,28 @@ const GAMES={
     if(!gave){gave=true;done()}}
   host.__tg={get pcs(){return pcs},get slots(){return slots},place,start:i=>start(FIGS[i])};menu();
  },
+ rosa(host,done){
+  const NM={N:"Nord",S:"Sud",E:"Est",O:"Ovest",NE:"Nord-Est",NO:"Nord-Ovest",SE:"Sud-Est",SO:"Sud-Ovest"};
+  const EASY=[["Dove sorge il Sole?","E"],["Dove tramonta il Sole?","O"],["La Stella Polare indica il…","N"],["Il Mezzogiorno è il…","S"],["Il Levante è l'…","E"],["Il Ponente è l'…","O"]];
+  const BANK=[["Il Sole sorge a…","E"],["Il Sole tramonta a…","O"],["La Stella Polare indica il…","N"],["Settentrione e Mezzanotte sono altri nomi del…","N"],["Meridione e Mezzogiorno sono altri nomi del…","S"],["Oriente e Levante sono altri nomi dell'…","E"],["Occidente e Ponente sono altri nomi dell'…","O"],["Babbo Natale apre il braccio destro verso il Sole che sorge. Davanti a lui c'è il…","N"],["Babbo Natale apre il braccio destro verso il Sole che sorge. Alle sue spalle c'è il…","S"],["Babbo Natale apre il braccio destro verso il Sole che sorge. Il braccio sinistro indica l'…","O"]];
+  const MID=[["Tocca il punto tra Nord ed Est.","NE"],["Tocca il punto tra Sud e Ovest.","SO"],["Tocca il punto tra Nord e Ovest.","NO"],["Tocca il punto tra Sud ed Est.","SE"]];
+  const qs=SIMPLE()?L.shuffle(EASY).slice(0,4):FEW()?L.shuffle(BANK).slice(0,5):L.shuffle(BANK).slice(0,6).concat(L.shuffle(MID).slice(0,2));
+  const D8=!SIMPLE()&&!FEW(),PTS=D8?["N","NE","E","SE","S","SO","O","NO"]:["N","E","S","O"];
+  let i=0,ok=0;
+  function pos(d){const a={N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315}[d]*Math.PI/180,r=d.length>1?36:42;return [50+r*Math.sin(a),50-r*Math.cos(a)]}
+  function draw(fb){
+    if(i>=qs.length){host.innerHTML=`<div class="cd"><div class="big">🎅🛷 Babbo Natale ha ritrovato la strada!</div>${okB(`Risposte giuste: ${ok} su ${qs.length}`,[ok===qs.length?"Sei un vero esploratore!":"Ripassa i punti cardinali e riprova quando vuoi."])}<p><button class="btn ghost" type="button" id="rragain">🔁 Gioca ancora</button></p></div>`;$("#rragain",host).addEventListener("click",()=>{i=0;ok=0;L.shuffle(qs);draw("")});done();return}
+    const [q]=qs[i];
+    host.innerHTML=`<div class="cd"><p class="rq" data-read>${esc(q)}</p>
+      <div style="position:relative;width:min(340px,86vw);aspect-ratio:1;margin:6px auto">
+        <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#E3F2E8" stroke="#1f6b45" stroke-width="1"/>
+        <polygon points="50,22 54,50 50,78 46,50" fill="#b3172f"/><polygon points="22,50 50,46 78,50 50,54" fill="#1f6b45"/><circle cx="50" cy="50" r="3" fill="#f2b632"/><text x="50" y="53" font-size="5" text-anchor="middle">🎅</text></svg>
+        ${PTS.map(d=>{const [x,y]=pos(d);return `<button type="button" data-d="${d}" aria-label="${NM[d]}" style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);min-width:${d.length>1?54:64}px;min-height:${d.length>1?44:56}px;border-radius:14px;border:3px solid var(--xg);background:#fff;font:700 ${d.length>1?16:22}px var(--font-display);cursor:pointer;color:var(--ink)">${SIMPLE()?NM[d]:d}</button>`}).join("")}
+      </div>${fb||""}<p class="hint">Domanda ${i+1} di ${qs.length} · ⭐ ${ok}</p></div>`;
+    $$("[data-d]",host).forEach(b=>b.addEventListener("click",()=>{const r=qs[i][1];if(b.dataset.d===r){ok++;L.ding();i++;draw(`<div class="gfb"><b>Giusto: ${NM[r]}!</b></div>`)}else{L.buzz();i++;draw(`<div class="gfb ko"><b>Era: ${NM[r]}</b><span>Ricorda: ${r==="E"?"il Sole sorge a Est":r==="O"?"il Sole tramonta a Ovest":r==="N"?"la Stella Polare indica il Nord":r==="S"?"il Sud è il Mezzogiorno":"guarda la rosa dei venti"}.</span></div>`)}}));
+  }
+  draw("");
+ },
  countdown(host,done){
   const ROUNDS=SIMPLE()?[[10,1]]:FEW()?[[10,1],[100,10]]:[[10,1],[100,10],[1000,100]];let ri=0,cur=0,step=1,t0=0,tid=0,errs=0;
   const fx=["🎆","🎇","✨","🎉"];
@@ -852,6 +874,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1220b"></script>
-<script src="valuta.js?v=1220b"></script>
+<script src="land.js?v=1220c"></script>
+<script src="valuta.js?v=1220c"></script>
 </body></html>
