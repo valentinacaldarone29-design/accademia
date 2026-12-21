@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1220h">
-<link rel="stylesheet" href="land.css?v=1220h">
+<link rel="stylesheet" href="cuccioli.css?v=1221a">
+<link rel="stylesheet" href="land.css?v=1221a">
 <link rel="stylesheet" href="lab.css">
 <style>
 :root{--mb:#3B7DC4;--mb-d:#1F4F86;--mb-soft:#E6F0FA}
@@ -32,6 +32,36 @@
 .scard{appearance:none;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 2px #C9D7E8;font:700 14px var(--font-body);color:#1B2430;cursor:pointer;min-height:86px}
 .scard span{font-size:32px;line-height:1.1}
 .scard[aria-pressed="true"]{box-shadow:0 0 0 4px var(--mb-d)}
+.oleg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 12px}
+.oleg div{border:2px solid #1B2430;border-radius:12px;padding:8px 6px;text-align:center;font:700 15px/1.2 var(--font-body)}
+.oleg b{display:block;font-size:28px}
+.c-w{background:#fff}
+.omode{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.omode button,.oteam button,.ospeed button{appearance:none;border:3px solid #C9D7E8;background:#fff;border-radius:99px;padding:8px 14px;font:700 16px var(--font-body);cursor:pointer;min-height:48px}
+.omode button[aria-pressed="true"],.oteam button[aria-pressed="true"],.ospeed button[aria-pressed="true"]{border-color:var(--mb-d);box-shadow:0 0 0 2px var(--mb-d)}
+.oteam{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.oteam button{border-color:#1B2430}
+.osec{display:grid;grid-template-columns:48px 1fr 44px;gap:8px;align-items:center;margin:8px 0}
+.osec .ol{font:700 22px var(--font-display);text-align:center}
+.osec .ox{font:700 18px var(--font-body);color:#33475E}
+.omeas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:0;border:2px solid #1B2430;border-radius:4px;overflow:hidden}
+.omeas.wrap6{grid-template-columns:repeat(4,minmax(0,1fr))}
+.obar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;border-right:2px solid #1B2430;border-bottom:0;padding:6px 2px;transition:opacity .15s}
+.obar:nth-child(4n){border-right:0}
+.omeas.wrap6 .obar:nth-child(n+5){border-top:2px solid #1B2430}
+.obar .cell{padding:2px 0;min-width:0}
+.obar .sym{width:clamp(16px,3.3vw,40px);height:clamp(16px,3.3vw,40px)}
+.obar .cell.on{background:rgba(255,255,255,.85);box-shadow:0 0 0 3px #1B2430;transform:scale(1.12)}
+.dim .obar:not(.mine){opacity:.35}
+@media(max-width:560px){.omeas,.omeas.wrap6{grid-template-columns:repeat(2,minmax(0,1fr))}.obar{border-right:2px solid #1B2430}.obar:nth-child(2n){border-right:0}.omeas .obar:nth-child(n+3){border-top:2px solid #1B2430}.obar .sym{width:30px;height:30px}.osec{grid-template-columns:44px 1fr 34px}}
+.obar.mine{outline:4px solid #1B2430;outline-offset:-4px}
+.onow{position:sticky;top:8px;z-index:3;display:flex;align-items:center;gap:12px;justify-content:center;min-height:76px;border-radius:18px;border:3px solid #1B2430;font:700 clamp(20px,3.4vw,32px) var(--font-display);margin:10px 0;padding:6px 12px;text-align:center}
+.onow.idle{background:#F4F8FC;border-style:dashed;font-size:18px;font-family:var(--font-body)}
+.onow.me{animation:opulse .4s ease-in-out infinite alternate}
+@keyframes opulse{to{transform:scale(1.03)}}
+.osym{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.osym .lg{display:flex;align-items:center;gap:6px}
+.osym .sym{width:34px;height:34px}
 .c-r{background:#F26B6B}.c-b{background:#A9DBF5}.c-g{background:#8CC152}.c-y{background:#F5E04A}.c-m{background:conic-gradient(#F26B6B 0 25%,#A9DBF5 0 50%,#F5E04A 0 75%,#8CC152 0)}
 /* passi */
 .step{border-radius:20px;border:3px solid var(--sc,#3B7DC4);background:var(--surface);padding:14px 16px;margin:0 0 16px}
@@ -110,6 +140,7 @@
     <a href="#cap2">PO-O, forte e piano</a>
     <a href="#cap3">TITTI</a>
     <a href="#cap4">TEKETEKE</a>
+    <a href="#orch">Piccola orchestra</a>
     <a href="#indagini">Giochi</a>
     <a href="#valuta">Come è andata?</a>
   </div></div>
@@ -181,6 +212,8 @@
 <section class="view" id="sec-cap3" hidden><div class="panel"><div id="c3"></div></div></section>
 <section class="view" id="sec-cap4" hidden><div class="panel"><div id="c4"></div></div></section>
 
+<section class="view" id="sec-orch" hidden><div class="panel"><div id="orch"></div></div></section>
+
 <section class="view" id="sec-indagini" hidden>
   <div class="panel">
     <p class="eyebrow">I giochi</p>
@@ -207,8 +240,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1220h"></script>
-<script src="cuccioli.js?v=1220h"></script>
+<script src="registro.js?v=1221a"></script>
+<script src="cuccioli.js?v=1221a"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -409,6 +442,67 @@ function renderCap(k){
 }
 const STEP={};
 const CQ=window.Cuccioli;
+/* ---------- Piccola orchestra: La Danza Russa (Čajkovskij) ---------- */
+/* colori come nella legenda: r rosso, g verde, b azzurro, y giallo, w bianco (tutti) */
+const OC={r:{c:"c-r",n:"Rossi",s:["tamb","mani"],e:["🥁","👏"],t:["Tamburi","Mani"]},
+  g:{c:"c-g",n:"Verdi",s:["mara","petto"],e:["🪇","🫁"],t:["Maracas","Petto"]},
+  b:{c:"c-b",n:"Azzurri",s:["legni","cosce"],e:["🥢","🦵"],t:["Legnetti","Cosce"]},
+  y:{c:"c-y",n:"Gialli",s:["tria","piedi"],e:["🔺","🦶"],t:["Triangoli","Piedi"]},
+  w:{c:"c-w",n:"Tutti",s:null,e:["🎶","🙌"],t:["Tutti quanti","Tutti quanti"]}};
+const DANZA=[
+ {k:"A",x:2,m:[["r","PSSS"],["r","PSSS"],["b","PSPS"],["b","PSPS"]]},
+ {k:"A2",x:2,m:[["r","PSSS"],["r","PSSS"],["b","PPPP"],["b","PPPP"]]},
+ {k:"B",x:2,m:[["y","PSPS"],["y","PSPS"],["g","TTTT"],["g","TTPS"]]},
+ {k:"C",x:1,m:[["y","PSSS"],["y","PSSS"],["y","PSPS"],["g","TTTT"]]},
+ {k:"A3",x:2,m:[["w","PSSS"],["w","PSSS"],["w","PPPP"],["w","PPPP"]]},
+ {k:"D",x:1,m:[["w","KKKK"],["w","KKKK"],["w","KKKK"],["w","KKKK"],["w","KKKK"],["w","KKKP"]]}];
+let OMODE=0,OTEAM="",OBPM=90;
+function orchSeq(only){const q=[];DANZA.forEach((sec,si)=>{if(only!=null&&only!==si)return;for(let r=0;r<sec.x;r++)sec.m.forEach((mm,mi)=>q.push({si,mi,r,col:mm[0],row:mm[1].split("")}))});return q}
+function orchNow(col,rep,x){const o=OC[col],me=OTEAM&&(OTEAM===col||col==="w");return `<span style="font-size:1.5em">${o.e[OMODE]}</span><span>${col==="w"?"Tutti insieme!":"Suonano i "+o.n.toLowerCase()+": "+o.t[OMODE].toLowerCase()}${me?" · tocca a te!":""}${x>1?` <small style="font-size:.6em;font-weight:700">(volta ${rep+1} di ${x})</small>`:""}</span>`}
+function renderOrch(){
+  const host=$("#orch");
+  host.innerHTML=`<div class="intro"><span class="face" aria-hidden="true">🎻</span><div><h2 style="margin:0">Piccola orchestra: La Danza Russa</h2><p class="lead" style="margin:4px 0 0">Di Pëtr Il'ič Čajkovskij, dallo «Schiaccianoci». Ogni colore è un gruppo dell'orchestra: suona solo quando arriva il tuo colore!</p></div></div>
+   <div class="osym">${["P","S","T","K"].map(LEG).join("")}</div>
+   <p class="eyebrow" style="margin:10px 0 0">Suoniamo con</p>
+   <div class="omode" role="group" aria-label="Strumenti o corpo"><button type="button" data-om="0" aria-pressed="${OMODE===0}">🥁 Gli strumenti</button><button type="button" data-om="1" aria-pressed="${OMODE===1}">👐 Il corpo</button></div>
+   <div class="oleg" id="oleg"></div>
+   <p class="eyebrow" style="margin:6px 0 0">Il mio colore</p>
+   <div class="oteam" role="group" aria-label="Il mio colore"><button type="button" data-ot="" aria-pressed="${!OTEAM}">Tutti i colori</button>${["r","g","b","y"].map(c=>`<button type="button" style="background:${{r:"#F26B6B",g:"#8CC152",b:"#A9DBF5",y:"#F5E04A"}[c]}" data-ot="${c}" aria-pressed="${OTEAM===c}">${OC[c].n}</button>`).join("")}</div>
+   <div class="bar"><button class="btn" type="button" id="oplay">▶ Suona tutta la danza</button><span class="ospeed" role="group" aria-label="Velocità">${[[90,"Lento"],[120,"Medio"],[150,"Come la musica"]].map(z=>`<button type="button" data-ob="${z[0]}" aria-pressed="${OBPM===z[0]}">${z[1]}</button>`).join("")}</span></div>
+   <div class="onow idle" id="onow" aria-live="polite">Premi ▶ e preparati: prima del via c'è il conto «4, 3, 2, 1».</div>
+   <div id="oscore"></div>
+   <div class="mtip">👉 Prima provate una parte alla volta con i pulsanti ▶ accanto alle lettere, in «Lento». Il segno <b>x2</b> vuol dire che la riga si suona due volte. Quando siete pronti, suonate tutta la danza «Come la musica».</div>`;
+  const leg=()=>{$("#oleg").innerHTML=["r","g","b","y","w"].map(c=>`<div class="${OC[c].c}"><b aria-hidden="true">${OC[c].e[OMODE]}</b>${OC[c].t[OMODE]}</div>`).join("")};
+  const score=()=>{$("#oscore").innerHTML=DANZA.map((sec,si)=>`<div class="osec"><button type="button" class="ol btn ghost" data-os="${si}" aria-label="Suona la parte ${sec.k}" style="min-height:48px;padding:4px">${sec.k}</button>
+     <div class="omeas${sec.m.length>4?" wrap6":""}${OTEAM?" dim":""}">${sec.m.map((mm,mi)=>`<div class="obar ${OC[mm[0]].c}${OTEAM&&(mm[0]===OTEAM||mm[0]==="w")?" mine":""}" data-s="${si}" data-m="${mi}">${mm[1].split("").map((t,bi)=>`<div class="cell" data-b="${bi}">${svg(t)}</div>`).join("")}</div>`).join("")}</div>
+     <span class="ox">${sec.x>1?"x"+sec.x:""}</span></div>`).join("")};
+  leg();score();
+  $$("[data-om]",host).forEach(b=>b.addEventListener("click",()=>{OMODE=+b.dataset.om;$$("[data-om]",host).forEach(z=>z.setAttribute("aria-pressed",String(z===b)));leg()}));
+  $$("[data-ot]",host).forEach(b=>b.addEventListener("click",()=>{OTEAM=b.dataset.ot;$$("[data-ot]",host).forEach(z=>z.setAttribute("aria-pressed",String(z===b)));score();wireSec()}));
+  $$("[data-ob]",host).forEach(b=>b.addEventListener("click",()=>{OBPM=+b.dataset.ob;$$("[data-ob]",host).forEach(z=>z.setAttribute("aria-pressed",String(z===b)))}));
+  const now=$("#onow");
+  function play(only,btn){
+    stopAll();const a=ac();if(!a){L.toast("Il suono non è disponibile su questo dispositivo.");return}
+    const out=a.createGain();out.gain.value=.85;out.connect(a.destination);
+    const d=60/OBPM,t0=a.currentTime+.2,pre=4,seq=orchSeq(only),timers=[];
+    for(let i=0;i<pre;i++){click(a,t0+i*d,i===0,out);timers.push(setTimeout(()=>{now.className="onow idle";now.textContent=String(4-i)},(t0+i*d-a.currentTime)*1000))}
+    seq.forEach((m,k)=>{const base=t0+(pre+k*4)*d,o=OC[m.col],snd=o.s?[o.s[OMODE]]:["r","g","b","y"].map(c=>OC[c].s[OMODE]);
+      onsets(m.row).forEach(([b])=>snd.forEach(sk=>srcPlay(sk,a,base+b*d,o.s?1:.5,out)));
+      m.row.forEach((t,bi)=>timers.push(setTimeout(()=>{
+        $$("#oscore .cell.on").forEach(c=>c.classList.remove("on"));
+        const bar=$(`#oscore [data-s="${m.si}"][data-m="${m.mi}"]`);if(!bar)return;const c=$(`[data-b="${bi}"]`,bar);c&&c.classList.add("on");
+        if(bi===0){const me=OTEAM&&(OTEAM===m.col||m.col==="w");now.className="onow "+o.c+(me?" me":"");now.innerHTML=orchNow(m.col,m.r,DANZA[m.si].x);if(m.mi===0||m.mi===4)bar.scrollIntoView({block:"nearest",behavior:"smooth"})}
+      },(base+bi*d-a.currentTime)*1000)));});
+    const end=t0+(pre+seq.length*4)*d;
+    timers.push(setTimeout(()=>{stopAll();now.className="onow idle";now.textContent=only==null?"👏 Bravissimi! Avete suonato tutta la Danza Russa!":"Fine della parte "+DANZA[only].k+". Provatela ancora o passate alla prossima!";if(only==null&&markDone("orch",1,"Tutta la danza suonata: una stella!")){}},(end-a.currentTime)*1000+200));
+    PLAY={timers,out,btn,t0,pre,d};if(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent=only==null?"■ Ferma":"■"}
+  }
+  function wireSec(){$$("[data-os]",host).forEach(b=>b.addEventListener("click",()=>{if(PLAY){stopAll();now.className="onow idle";now.textContent="Fermato.";return}play(+b.dataset.os,b)}))}
+  wireSec();
+  $("#oplay").addEventListener("click",e=>{if(PLAY){stopAll();now.className="onow idle";now.textContent="Fermato.";return}play(null,e.currentTarget)});
+  CQ.addSayButtons&&CQ.addSayButtons(host);
+}
+
 
 /* ---------- giochi a carte ---------- */
 const SETS={
@@ -428,7 +522,7 @@ const SETS={
 
 L.init({
   key:"suoni-silenzi-v1",col:"suoni",subj:"mus",src:"suoni",title:"Suoni e Silenzi",
-  tabs:["lezione","cap1","cap2","cap3","cap4","indagini","valuta"],home:"cap1",sets:SETS,
+  tabs:["lezione","cap1","cap2","cap3","cap4","orch","indagini","valuta"],home:"cap1",sets:SETS,
   badges:[
     {id:"amico",n:"Amico dei pallini",d:"Suona 2 righe a tempo nel capitolo 1",ok:S=>!!S.extra.mu&&Object.keys(S.extra.mu.rows).filter(k=>k.indexOf("c1")===0).length>=2},
     {id:"silenzio",n:"Re del silenzio",d:"Almeno 4 su 5 nel dettato PA e SH",ok:S=>(S.best["d-c1e2"]||0)>=4},
@@ -441,10 +535,10 @@ L.init({
   vq:["🔇 So distinguere un suono da un silenzio.", "🥁 So leggere i ritmi PA, SH, PO-O, TITTI e TEKETEKE.", "👏 So battere un ritmo a tempo con mani e piedi.", "🔊 So riconoscere un suono forte e un suono piano.", "✏️ So scrivere un ritmo di 4 tempi."],
   likes:["Suona a tempo","Il dettato ritmico","Le case dei pallini","Le statue sonore","Il treno TEKETEKE","I giochi a carte"],
   imprevisti:[["Cambio strumento!","Si pesca una carta «Cosa suoniamo?» a caso e si suona la riga con quella."],["Tutto piano","La prossima riga si suona sottovoce, piano piano."],["Al contrario","La riga si legge da destra a sinistra."],["Il direttore","Un bambino fa il direttore d'orchestra e decide la velocità."],["Silenzio d'oro","Chi suona su uno SH dà la mano al compagno, che diventa il prossimo direttore."],["Eco","La maestra suona la riga, la classe ripete come un'eco."]],
-  onRoute:h=>{stopAll();if(/^cap\d$/.test(h||""))renderCap("c"+h.slice(3));if(h==="indagini")L.sortChooser($("#sort"),["silenzio","forte","rumore","durata"])}
+  onRoute:h=>{stopAll();if(/^cap\d$/.test(h||""))renderCap("c"+h.slice(3));if(h==="orch")renderOrch();if(h==="indagini")L.sortChooser($("#sort"),["silenzio","forte","rumore","durata"])}
 });
 })();
 </script>
-<script src="land.js?v=1220h"></script>
-<script src="valuta.js?v=1220h"></script>
+<script src="land.js?v=1221a"></script>
+<script src="valuta.js?v=1221a"></script>
 </body></html>
