@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1223b">
-<link rel="stylesheet" href="land.css?v=1223b">
+<link rel="stylesheet" href="cuccioli.css?v=1223c">
+<link rel="stylesheet" href="land.css?v=1223c">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -300,15 +300,15 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1223b"></script>
-<script src="cuccioli.js?v=1223b"></script>
+<script src="registro.js?v=1223c"></script>
+<script src="cuccioli.js?v=1223c"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
 "use strict";
 const L=window.Lab,$=L.$,$$=L.$$,esc=L.esc,CQ=window.Cuccioli;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const need=k=>!!(CQ.need&&CQ.need(k));
+const need=k=>{if(isT()){try{const p=pupil();return !!(p&&p[k])}catch(e){return false}}/* maestra: vede il calendario come il bambino scelto */return !!(CQ.need&&CQ.need(k))};
 const SIMPLE=()=>need("simple"),FEW=()=>need("few")||need("simple");
 
 /* ---------- le storie di Rodari legate ai giorni ---------- */
@@ -459,7 +459,7 @@ function renderCal(){
   const p=pupil(),n=nDone(),c=NS()?TD:C0(),t=today();
   $("#scene").innerHTML=scene(p,n);runVis($("#scene"));placeHats($("#scene"));$("#stage").innerHTML=stageHTML(n);
   const first=dateOf(DAYS[0].d);
-  $("#cal-msg").innerHTML=!isT()&&PV()?`<div class="fb info"><b>🧪 Oggi proviamo il calendario!</b><ul><li data-read>Puoi aprire tutte le caselle e provare i giochi. È solo una prova: niente viene salvato. Dal 23 dicembre si fa sul serio!</li></ul></div>`:isT()?`<div class="fb info"><b>Prova della maestra</b><ul><li>Apri le caselle e tocca «Ho finito» o completa i giochi: vedrai l'avatar${p?" di "+esc(p.n):""} evolversi. Niente viene salvato.</li></ul><div class="row" style="margin-top:8px">${Object.keys(CQ.pupils||{}).length>1?`<label for="tp">Avatar di</label><select id="tp" style="min-height:40px;border-radius:10px">${(CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils)).map(id=>`<option value="${esc(id)}"${p&&CQ.pupils[id]===p?" selected":""}>${esc(CQ.pupils[id].n)}</option>`).join("")}</select>`:""}<button class="btn ghost" type="button" id="treset">↺ Ricomincia la prova</button><button class="btn ghost" type="button" id="tall">Completa tutto</button></div></div>`:!isT()&&t<first?L.fb("info",`Il calendario si apre il 23 dicembre.`,[`Mancano ${Math.round((first-t)/864e5)} giorni. Intanto guarda le caselle: si aprono una al giorno!`]):"";
+  $("#cal-msg").innerHTML=!isT()&&PV()?`<div class="fb info"><b>🧪 Oggi proviamo il calendario!</b><ul><li data-read>Puoi aprire tutte le caselle e provare i giochi. È solo una prova: niente viene salvato. Dal 23 dicembre si fa sul serio!</li></ul></div>`:isT()?`<div class="fb info"><b>Prova della maestra</b><ul><li>Apri le caselle e tocca «Ho finito» o completa i giochi: vedrai l'avatar${p?" di "+esc(p.n):""} evolversi. Niente viene salvato.</li></ul><div class="row" style="margin-top:8px">${Object.keys(CQ.pupils||{}).length>1?`<label for="tp">Guarda il calendario come</label><select id="tp" style="min-height:40px;border-radius:10px">${(CQ.sortedIds?CQ.sortedIds():Object.keys(CQ.pupils)).map(id=>`<option value="${esc(id)}"${p&&CQ.pupils[id]===p?" selected":""}>${esc(CQ.pupils[id].n)}</option>`).join("")}</select>`:""}<button class="btn ghost" type="button" id="treset">↺ Ricomincia la prova</button><button class="btn ghost" type="button" id="tall">Completa tutto</button></div></div>`:!isT()&&t<first?L.fb("info",`Il calendario si apre il 23 dicembre.`,[`Mancano ${Math.round((first-t)/864e5)} giorni. Intanto guarda le caselle: si aprono una al giorno!`]):"";
   $("#doors").innerHTML=DAYS.map(x=>{const dt=dateOf(x.d),op=open(x.d),dn=!!c.done[x.d],td=dt.getTime()===t.getTime();
     return `<button type="button" class="door${x.festa?" festa":""}${dn?" done":""}${op?"":" locked"}${td?" today":""}" data-day="${x.d}"${op?"":` aria-disabled="true"`} aria-label="${dt.getDate()} ${MESI[dt.getMonth()]}${x.festa?", "+x.festa:""}${dn?", fatto":op?"":", ancora chiusa"}">
       <span class="dn">${dt.getDate()}</span><span class="dm">${GG[dt.getDay()]} ${MESI[dt.getMonth()].slice(0,3)}</span><span class="di" aria-hidden="true">${op?x.ic:"🔒"}</span><span class="dt">${x.festa?esc(x.festa):op?esc(x.m):"chiusa"}${op&&STORIE[x.d]?`<span class="cbook" title="Storia del giorno">📚</span>`:""}</span></button>`}).join("");
@@ -901,6 +901,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(checkPV())return;if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1223b"></script>
-<script src="valuta.js?v=1223b"></script>
+<script src="land.js?v=1223c"></script>
+<script src="valuta.js?v=1223c"></script>
 </body></html>
