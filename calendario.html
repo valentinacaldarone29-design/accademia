@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="cuccioli.css?v=1223a">
-<link rel="stylesheet" href="land.css?v=1223a">
+<link rel="stylesheet" href="cuccioli.css?v=1223b">
+<link rel="stylesheet" href="land.css?v=1223b">
 <link rel="stylesheet" href="lab.css">
 <style>
 /* colori delle feste: rosso, verde abete, oro, neve */
@@ -106,6 +106,7 @@
 .cd .big{font:700 clamp(40px,9vw,72px)/1 var(--font-display);color:var(--xr)}
 .cdo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .extab table{border-collapse:collapse;width:100%;max-width:520px;background:#fff;font:600 18px var(--font-display)}.extab th,.extab td{border:2px solid var(--ink);padding:8px 10px;text-align:left}.extab th{background:var(--xo-soft)}.extab td.vuoto{height:30px}.extab.plain tbody tr:first-child td{color:inherit}.extab:not(.plain) tbody tr:first-child td{color:var(--xr)}
+.almeno{margin-top:12px;padding:10px 14px;border:3px solid var(--xg);border-radius:16px;background:#eef8f1}.almeno p{margin:0 0 4px}.almeno ul{margin:4px 0 0;padding-left:22px}
 .aiuto{margin-top:12px}.aiuto summary{display:inline-block;cursor:pointer;padding:10px 18px;border-radius:99px;background:var(--xo-soft);border:3px solid var(--xo);font:700 18px var(--font-display);color:var(--ink);list-style:none}.aiuto summary::-webkit-details-marker{display:none}.aiuto[open] summary{background:var(--xo)}.aiutob{margin-top:10px;padding:12px 14px;border:3px dashed var(--xo);border-radius:16px;background:#fffdf5}.aiutob p{margin:6px 0}.asvg svg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto}.acol{font:700 22px/1.25 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;display:inline-block;margin:6px 8px 6px 0;vertical-align:top}
 .cdo button{min-width:110px;min-height:56px;border-radius:16px;border:3px solid var(--xg);background:#fff;font:700 24px var(--font-display);cursor:pointer;color:var(--ink)}
 .sky{position:relative;width:100%;max-width:560px;height:160px;border-radius:18px;background:#0e1a33;overflow:hidden}
@@ -299,8 +300,8 @@
 </main>
 
 <script src="config.js"></script>
-<script src="registro.js?v=1223a"></script>
-<script src="cuccioli.js?v=1223a"></script>
+<script src="registro.js?v=1223b"></script>
+<script src="cuccioli.js?v=1223b"></script>
 <script src="lab.js"></script>
 <script>
 (function(){
@@ -341,7 +342,7 @@ const DAYS=[
    simple:["Prendi un foglio e piegalo a metà.","Da una parte disegna la copertina, dall'altra scrivi il titolo.","Scrivi se ti è piaciuto: sì o no."]}],
   full:{p:"Babbo Natale ha perso la strada! Aiutalo con i punti cardinali: gioca alla rosa dei venti qui sotto.",it:["Rispondi a tutte le domande toccando il punto cardinale giusto."]},
   simple:{p:"Babbo Natale ha perso la strada! Aiutalo con i punti cardinali: gioca qui sotto.",it:["Tocca il punto cardinale giusto."]},aiuto:["Il Sole sorge a Est (Levante, Oriente) e tramonta a Ovest (Ponente, Occidente).", "Nord si chiama anche Settentrione o Mezzanotte. Sud si chiama anche Meridione o Mezzogiorno.", "Se apri il braccio destro verso il Sole che sorge: davanti a te c'è il Nord, dietro di te il Sud, il braccio sinistro indica l'Ovest.", "La Stella Polare indica sempre il Nord.", "Tra Nord ed Est c'è il Nord-Est (NE); tra Sud e Ovest c'è il Sud-Ovest (SO)."]},
- {d:"12-29",m:"Scienze e Italiano",q:"foglio",ic:"🧊",t:"Il cubetto che sparisce",
+ {d:"12-29",tutto:1,m:"Scienze e Italiano",q:"foglio",ic:"🧊",t:"Il cubetto che sparisce",
   ita:{t:"Mi alleno in grammatica, pagina 3",p:"Apri il libro «Mi alleno in grammatica» a pagina 3: «QU, CU, CUO, CQU». Fai gli esercizi direttamente sul libro.",
    it:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno.","Esercizio 2: leggi le frasi e metti le parole al posto giusto.","Esercizio 4: completa le parole."],
    simple:["Esercizio 1: osserva i disegni e scrivi il nome di ognuno.","Esercizio 3: osserva i disegni e scrivi il nome di ognuno."]},
@@ -484,9 +485,9 @@ function openDay(k){
   stopGame();CUR=k;const x=DAYS.find(z=>z.d===k),dt=dateOf(k),c=NS()?TD:C0(),dn=!!c.done[k],host=$("#day");host.hidden=false;
   let h=`<div class="dayh"><span class="chipx${x.festa?" f":""}">${x.festa?"🎉 "+esc(x.festa):esc(x.m)}</span><span class="hint">${GG[dt.getDay()]} ${dt.getDate()} ${MESI[dt.getMonth()]}</span></div><h2 style="margin:8px 0">${x.ic} ${esc(x.t)}</h2>`;
   if(!x.festa){
-    const v=SIMPLE()?x.simple:x.full,it=FEW()&&!SIMPLE()?(v.few||v.it.slice(0,2)):v.it;
+    const v=SIMPLE()?x.simple:x.full,G=FEW()&&!SIMPLE(),LIB=G&&x.q==="mat",it=G&&!LIB&&!x.tutto?(v.few||v.it.slice(0,2)):v.it;/* Giona: sul libro tutto con un minimo consigliato; esperimento e giochi completi */
     if(x.xg&&x.q==="app")h+=`<div class="task"><h3 style="margin:0 0 6px" data-read>🎮 ${esc(({rosa:"La rosa dei venti",countdown:"Il conto alla rovescia"})[x.xg]||"Il gioco del giorno")}</h3><p class="cons">${esc(v.p)}</p>${aiutoHTML(x)}<div id="xg"></div></div>`;
-    else{h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${v.ex?exTab(v.ex):""}${aiutoHTML(x)}${v.href?`<p style="margin:8px 0"><a class="btn" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.btn||"Apri ▶")}</a></p>`:""}</div>
+    else{h+=`<div class="task"><p class="cons">${esc(v.p)}</p><ol>${it.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ol>${v.ex?exTab(v.ex):""}${LIB&&v.few?`<div class="almeno"><p data-read><b>💪 Se riesci, fai tutti gli esercizi!</b> Altrimenti ti consiglio di fare almeno:</p><ul>${v.few.map(s=>`<li data-read>${esc(s)}</li>`).join("")}</ul></div>`:""}${aiutoHTML(x)}${v.href?`<p style="margin:8px 0"><a class="btn" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.btn||"Apri ▶")}</a></p>`:""}</div>
       <div class="quad">${x.q==="app"?`🎮 Gioca qui sotto. Quando hai finito il gioco, premi «Ho finito».`:x.q==="mat"?`📗 Fai gli esercizi sul libro «Mi alleno in matematica» e portalo a scuola al rientro.`:x.q==="libro"?`📘 Fai gli esercizi sul libro «Mi alleno in grammatica» e portalo a scuola al rientro.`:x.q==="foglio"?`📄 Lavora sul foglio: scrivi in alto il tuo nome, la data e il titolo «${esc(x.t)}». Portalo a scuola al rientro.`:`✏️ Sul quaderno ${/Matematica|Geometria/.test(x.m)?"di matematica ":""}scrivi la data e il titolo: «${esc(x.t)}».`}</div>`;
     if(x.xg)h+=`<div class="task" style="margin-top:18px"><h3 style="margin:0 0 6px" data-read>🎮 ${esc(({rosa:"La rosa dei venti",countdown:"Il conto alla rovescia"})[x.xg]||"Il gioco del giorno")}</h3><div id="xg"></div></div>`;}
 
@@ -554,7 +555,7 @@ function opsSet(n){
 const GAMES={
  albero(host,done){
   const SL=new Image();SL.src=window.SLITTA||((CQ.base||"")+"img/slitta.webp?v=1");
-  const GOAL=FEW()?10:15,SPD=SIMPLE()?.75:FEW()?.85:1;
+  const GOAL=SIMPLE()?10:15,SPD=SIMPLE()?.75:SIMPLE()?.85:1;
   const SOL=[["cubo","il cubo","#E8473C","#F5B731"],["parallelepipedo","il parallelepipedo","#2F6FDE","#ffffff"],["cilindro","il cilindro","#2E9E5B","#F5B731"],["cono","il cono","#8E4FC2","#ffffff"],["sfera","la sfera","#F2862E","#2F6FDE"],["piramide","la piramide","#18A0B0","#E8473C"]];
   const shade=(c,f)=>{const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return`rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`};
   function solid(k,c,rb){const S=128,o=document.createElement("canvas");o.width=o.height=S;const q=o.getContext("2d");q.lineJoin="round";q.lineWidth=3;q.strokeStyle="rgba(0,0,0,.35)";
@@ -611,7 +612,7 @@ const GAMES={
  },
  memory(host,done){
   const ALL=[["🎄","l'albero"],["⛄","il pupazzo di neve"],["🦌","la renna"],["🎅","Babbo Natale"],["🔔","la campanella"],["🍪","il biscotto"],["🧦","la calza"],["🌟","la stella"],["🛷","la slitta"],["🎁","il regalo"],["🕯️","la candela"],["🧤","i guanti"]];
-  const n=FEW()?4:6,PICS=L.shuffle(ALL).slice(0,n);
+  const n=SIMPLE()?4:6,PICS=L.shuffle(ALL).slice(0,n);
   let cards=L.shuffle(PICS.flatMap((p,i)=>[{k:i},{k:i}])),up=[],moves=0,found=0,lock=false,got=[];
   const face=c=>`<span><span class="pic" aria-hidden="true">${PICS[c.k][0]}</span><span class="sm">${esc(PICS[c.k][1])}</span></span>`;
   function draw(){host.innerHTML=`<p class="hint" style="text-align:center;margin:0 0 8px" data-read>Apri i pacchetti e trova le coppie di figure di Natale uguali!</p><div class="mem">${cards.map((c,i)=>`<button type="button" class="mc${c.ok?" ok":up.includes(i)?" up":""}" data-c="${i}"${c.ok?" disabled":""} aria-label="${c.ok||up.includes(i)?esc(PICS[c.k][1]):"Pacchetto chiuso"}">${c.ok||up.includes(i)?face(c):""}</button>`).join("")}</div>
@@ -624,7 +625,7 @@ const GAMES={
  zoom(host,done){
   const ALL=[["🎄","l'albero di Natale"],["🎅","Babbo Natale"],["⛄","il pupazzo di neve"],["🦌","la renna"],["🎁","il regalo"],["🔔","la campana"],["🕯️","la candela"],["🍪","il biscotto"],["🧦","la calza"],["⭐","la stella"],["🛷","la slitta"],["🧤","i guanti"],["❄️","il fiocco di neve"],["🧣","la sciarpa"],["🧹","la scopa della Befana"],["🍬","la caramella"],["🐫","il cammello"],["👑","la corona"]];
   const ORG=["58% 42%","50% 72%","44% 30%","30% 22%","50% 22%","52% 86%","50% 12%","38% 40%","36% 20%","50% 12%","22% 52%","42% 30%","66% 30%","40% 40%","30% 30%","40% 40%","50% 30%","50% 30%"];
-  const N=FEW()?5:8,Z=[6,3.4,1.9,1],PT=[3,2,1],ord=L.shuffle(ALL.map((x,i)=>i)).slice(0,N);let r=0,lv=0,tot=0,stars=[],fb="";
+  const N=SIMPLE()?5:8,Z=[6,3.4,1.9,1],PT=[3,2,1],ord=L.shuffle(ALL.map((x,i)=>i)).slice(0,N);let r=0,lv=0,tot=0,stars=[],fb="";
   function draw(){
     if(r>=N){host.innerHTML=`<div class="cd"><div class="boomx">⭐ ${tot}</div>${okB(`Hai preso ${tot} stelle su ${N*3}!`,[stars.map(x=>ALL[x[0]][0]+" "+"⭐".repeat(x[1])).join("  ")])}</div>`;done();return}
     const it=ord[r],opts=L.shuffle([it].concat(L.shuffle(ALL.map((x,i)=>i).filter(i=>i!==it)).slice(0,SIMPLE()?2:3))),sol=lv>=3;
@@ -644,9 +645,9 @@ const GAMES={
  bomba(host,done){
   const FAC="CA CO CU GA GO PA PE PI PO MA ME MI MO NA NE NO LA LE LI LO TA TE TI TO RA RE RI RO SA SE SO VA VE DA DO FA FI BA BO".split(" "),DIF="CHI CHE GHI GHE GLI GNA GNO SCI SCE SCA QUA QUE CIA CIO GIA GIO".split(" ");
   const POS=[[0,"all'inizio"],[1,"in mezzo"],[2,"alla fine"],[-1,"dove vuoi"]];
-  const N=FEW()?3:4,pool=L.shuffle(FAC),faces=SIMPLE()?[POS[3]]:[POS[0],POS[3],POS[3]];
+  const N=SIMPLE()?3:4,pool=L.shuffle(FAC),faces=SIMPLE()?[POS[3]]:[POS[0],POS[3],POS[3]];
   let r=0,saved=0,words=[],used=new Set(),boom=false,tLeft=0,tMax=0,syl="",pos=null,msg="";
-  function newRound(){syl=pool[r%pool.length];pos=pick(faces);tMax=tLeft=SIMPLE()?60:FEW()?50:40;boom=false;msg="";draw();run()}
+  function newRound(){syl=pool[r%pool.length];pos=pick(faces);tMax=tLeft=SIMPLE()?60:SIMPLE()?50:40;boom=false;msg="";draw();run()}
   function run(){later(()=>{if(boom||r>=N||!host.isConnected)return;tLeft-=.5;if(tLeft<=0){boom=true;words.push({w:"💥",ok:false});L.buzz();draw();return}upd();run()},500)}
   function upd(){const f=$("#fuse",host);if(f)f.setAttribute("stroke-dashoffset",String(120*(1-tLeft/tMax)));const sp=$("#spk",host);if(sp){const t=1-tLeft/tMax;sp.setAttribute("transform",`translate(${-70*t} ${45*t})`)}}
   function check(w){w=w.trim().toUpperCase().replace(/[^A-ZÀÈÉÌÒÙ']/g,"");const sy=syl;
@@ -734,8 +735,8 @@ const GAMES={
   const EASY=[["Dove sorge il Sole?","E"],["Dove tramonta il Sole?","O"],["La Stella Polare indica il…","N"],["Il Mezzogiorno è il…","S"],["Il Levante è l'…","E"],["Il Ponente è l'…","O"]];
   const BANK=[["Il Sole sorge a…","E"],["Il Sole tramonta a…","O"],["La Stella Polare indica il…","N"],["Settentrione e Mezzanotte sono altri nomi del…","N"],["Meridione e Mezzogiorno sono altri nomi del…","S"],["Oriente e Levante sono altri nomi dell'…","E"],["Occidente e Ponente sono altri nomi dell'…","O"],["Babbo Natale apre il braccio destro verso il Sole che sorge. Davanti a lui c'è il…","N"],["Babbo Natale apre il braccio destro verso il Sole che sorge. Alle sue spalle c'è il…","S"],["Babbo Natale apre il braccio destro verso il Sole che sorge. Il braccio sinistro indica l'…","O"]];
   const MID=[["Tocca il punto tra Nord ed Est.","NE"],["Tocca il punto tra Sud e Ovest.","SO"],["Tocca il punto tra Nord e Ovest.","NO"],["Tocca il punto tra Sud ed Est.","SE"]];
-  const qs=SIMPLE()?L.shuffle(EASY).slice(0,4):FEW()?L.shuffle(BANK).slice(0,5):L.shuffle(BANK).slice(0,6).concat(L.shuffle(MID).slice(0,2));
-  const D8=!SIMPLE()&&!FEW(),PTS=D8?["N","NE","E","SE","S","SO","O","NO"]:["N","E","S","O"];
+  const qs=SIMPLE()?L.shuffle(EASY).slice(0,4):SIMPLE()?L.shuffle(BANK).slice(0,5):L.shuffle(BANK).slice(0,6).concat(L.shuffle(MID).slice(0,2));
+  const D8=!SIMPLE()&&!SIMPLE(),PTS=D8?["N","NE","E","SE","S","SO","O","NO"]:["N","E","S","O"];
   let i=0,ok=0;
   function pos(d){const a={N:0,NE:45,E:90,SE:135,S:180,SO:225,O:270,NO:315}[d]*Math.PI/180,r=d.length>1?36:42;return [50+r*Math.sin(a),50-r*Math.cos(a)]}
   function draw(fb){
@@ -752,7 +753,7 @@ const GAMES={
   draw("");
  },
  countdown(host,done){
-  const ROUNDS=SIMPLE()?[[10,1]]:FEW()?[[10,1],[100,10]]:[[10,1],[100,10],[1000,100]];let ri=0,cur=0,step=1,t0=0,tid=0,errs=0;
+  const ROUNDS=SIMPLE()?[[10,1]]:SIMPLE()?[[10,1],[100,10]]:[[10,1],[100,10],[1000,100]];let ri=0,cur=0,step=1,t0=0,tid=0,errs=0;
   const fx=["🎆","🎇","✨","🎉"];
   function round(){const [st,sp]=ROUNDS[ri];cur=st;step=sp;const nums=[];for(let v=st;v>=0;v-=sp)nums.push(v);
     const cells=L.shuffle(nums.map((v,i)=>i));
@@ -765,12 +766,12 @@ const GAMES={
         if(cur<0){clearInterval(tid);const sec=Math.floor((Date.now()-t0)/1000);ri++;
           if(ri<ROUNDS.length){$("#cfb",host).innerHTML=okB(`Giro finito in ${sec} secondi!`,[])+`<p><button class="btn" type="button" id="cnx">Prossimo giro: da ${fmt(ROUNDS[ri][0])} di ${fmt(ROUNDS[ri][1])} in ${fmt(ROUNDS[ri][1])} ➡️</button></p>`;$("#cnx",host).addEventListener("click",round)}
           else{host.innerHTML=`<div class="cd"><div class="big">3… 2… 1… 0! BUON ANNO!</div><div class="sky" aria-hidden="true">${["🎆","🎇","✨","🎆","🎇"].map((e,i)=>`<span style="left:${8+i*18}%;top:${20+(i%2)*40}px;animation-delay:${i*.25}s">${e}</span>`).join("")}</div>${okB("Hai fatto partire tutti i fuochi d'artificio!",[errs?`Razzi toccati per sbaglio: ${errs}.`:"Nemmeno un razzo sbagliato!"])}</div>`;done()}}}
-      else{errs++;L.buzz();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#cfb",host).innerHTML=`<div class="gfb ko"><b>Non ancora!</b><span>Dopo ${fmt(cur+step)} viene ${SIMPLE()||FEW()?fmt(cur):"… conta all'indietro di "+fmt(step)+"!"}</span></div>`}}));
+      else{errs++;L.buzz();b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#cfb",host).innerHTML=`<div class="gfb ko"><b>Non ancora!</b><span>Dopo ${fmt(cur+step)} viene ${SIMPLE()||SIMPLE()?fmt(cur):"… conta all'indietro di "+fmt(step)+"!"}</span></div>`}}));
   }
   round();
  },
  befana(host,done){
-  const GOAL=FEW()?6:10,SPD=SIMPLE()?.7:FEW()?.85:1;
+  const GOAL=SIMPLE()?6:10,SPD=SIMPLE()?.7:SIMPLE()?.85:1;
   host.innerHTML=`<div class="cd"><div class="sled"><canvas id="bc" aria-label="Gioco: la Befana lascia cadere le calze nei camini"></canvas><div class="shud"><span id="bgot">🧦 0 / ${GOAL}</span></div></div>
     <button class="btn" type="button" id="bdrop" style="min-width:220px">🧦 Lascia cadere la calza!</button><p class="hint" style="margin:0">Tocca il cielo o il pulsante quando la Befana sta per passare sopra un camino.</p><div id="bfb"></div></div>`;
   const cv=$("#bc",host),cx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
@@ -814,7 +815,7 @@ const GAMES={
  calza(host,done){
   const BANK=[["Ho due pallini: un inizio e una fine. Chi sono?",["il segmento","la retta","la semiretta"]],["Sono il numero che viene subito dopo 999.",["1.000","1.001","990"]],["In 4.582 valgo 500. Che cifra sono?",["5","4","8"]],["Torno sempre al punto di partenza: sono una linea…",["chiusa","aperta","spezzata"]],["Quanto fa 6 × 7?",["42","48","36"]],["Quanto fa 1.000 − 1?",["999","900","1.001"]],["Siamo due rette che non si incontrano mai.",["parallele","perpendicolari","incidenti"]],["L'acqua diventa ghiaccio: è nello stato…",["solido","liquido","gassoso"]]];
   const EASY=[["Che numero viene dopo 99?",["100","90","98"]],["Una linea che torna al punto di partenza è…",["chiusa","aperta"]],["Quanto fa 5 + 5?",["10","55","15"]],["Il ghiaccio è…",["solido","liquido"]],["Quanto fa 20 + 30?",["50","23","60"]]];
-  const qs=L.shuffle(SIMPLE()?EASY:BANK).slice(0,FEW()?4:6);let i=0,sweet=0,coal=0;
+  const qs=L.shuffle(SIMPLE()?EASY:BANK).slice(0,SIMPLE()?4:6);let i=0,sweet=0,coal=0;
   function sock(){let s=`<svg class="sock" viewBox="0 0 120 150" role="img" aria-label="La calza con ${sweet} dolcetti"><path d="M35 10 H85 V85 C 85 95, 95 100, 105 105 C 120 112, 115 140, 95 140 H55 C 35 140, 30 120, 35 100 Z" fill="#b3172f" stroke="#8f0f24" stroke-width="3"/><rect x="30" y="6" width="60" height="18" rx="6" fill="#fff"/>`;
     for(let j=0;j<sweet;j++)s+=`<text x="${42+(j%3)*18}" y="${48+Math.floor(j/3)*22}" font-size="16">${["🍬","🍭","🍫"][j%3]}</text>`;
     for(let j=0;j<coal;j++)s+=`<circle cx="${60+j*10}" cy="125" r="6" fill="#222"/>`;return s+"</svg>"}
@@ -900,6 +901,6 @@ L.init({
 CQ.on&&CQ.on(()=>{if(checkPV())return;if(location.hash==="#calendario"&&!$("#day").hidden)return;if(location.hash==="#calendario")renderCal()});
 })();
 </script>
-<script src="land.js?v=1223a"></script>
-<script src="valuta.js?v=1223a"></script>
+<script src="land.js?v=1223b"></script>
+<script src="valuta.js?v=1223b"></script>
 </body></html>
